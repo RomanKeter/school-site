@@ -1,0 +1,6 @@
+{# D-904: две необязательные кнопки под объяснением. skill обязателен; target — куда вставлять. #}
+<div class="xp-btns" role="group" aria-label="Объяснить по-другому">
+  <button type="button" class="btn secondary small xp-btn xp-btn-simpler" hx-get="{% url 'explain' skill.id 'simpler' %}" hx-target="#xp-{{ skill.id }}" hx-swap="innerHTML">💡 Понятнее</button>
+  <button type="button" class="btn secondary small xp-btn xp-btn-more" hx-get="{% url 'explain' skill.id 'more' %}" hx-target="#xp-{{ skill.id }}" hx-swap="innerHTML">📚 Подробнее</button>
+</div>
+<div id="xp-{{ skill.id }}" class="xp-slot" aria-live="polite"></div>
