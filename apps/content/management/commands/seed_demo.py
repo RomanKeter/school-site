@@ -15,7 +15,7 @@ RU_FILES = ("ru_repeat.json", "ru_grammar.json", "ru_text.json", "ru_phonetics.j
 
 
 class Command(BaseCommand):
-    help = "seed_demo — родитель roman / ChildPass123!, ребёнок alesya (apple,cat,star,ball)"
+    help = "seed_demo — родитель roman / ChildPass123!, ребёнок alesya, PIN 1234"
 
     def handle(self, **kw):
         seed_badges()
@@ -39,10 +39,14 @@ class Command(BaseCommand):
             parent = create_parent("roman", "ChildPass123!", email="roman@example.com", family_name="Семья Дацких")
         else:
             parent = User.objects.get(username="roman").parent_profile
-        if not parent.family.children.filter(display_name="Алеся").exists():
-            create_child(parent.family, "alesya", "Алеся", ["apple", "cat", "star", "ball"], avatar_code="fox", grade=5)
+        alesya = parent.family.children.filter(user__username="alesya").first()
+        if alesya is None:
+            create_child(parent.family, "alesya", "Алеся", avatar_code="fox", grade=5, pin="1234")
+        else:
+            alesya.set_pin("1234")
+            alesya.save(update_fields=["pin_hash"])
         if not User.objects.filter(username="admin").exists():
             User.objects.create_superuser("admin", "admin@example.com", "AdminPass123!", role="admin")
         self.stdout.write(self.style.SUCCESS(
-            "Готово. Родитель: roman / ChildPass123!  Ребёнок: alesya, пароль 🍎🐱⭐⚽  Админ: admin / AdminPass123!"
+            "Готово. Родитель: roman / ChildPass123!  Ребёнок: alesya, PIN 1234  Админ: admin / AdminPass123!"
         ))

@@ -47,8 +47,9 @@ SHELL_ASSETS = [
 def _settings_payload(child) -> dict:
     s = child.settings
     return {
-        "quiet_from": s.quiet_from.strftime("%H:%M") if s.quiet_from else "",
-        "quiet_to": s.quiet_to.strftime("%H:%M") if s.quiet_to else "",
+        # Режим сна отключён: пустые границы, чтобы офлайн-клиент тоже не блокировал занятия.
+        "quiet_from": "",
+        "quiet_to": "",
         "daily_limit_min": s.daily_limit_min,
         "break_every_min": s.break_every_min,
         "days_off": list(s.days_off or []),

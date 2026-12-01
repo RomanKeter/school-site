@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .models import ChildProfile
-from .utils import get_child, get_parent, trusted_family_id
+from .utils import get_child, get_parent
 
 
 def root(request):
@@ -18,23 +18,22 @@ def root(request):
 
 
 def child_start(request):
-    """Э1: «Кто сегодня учится?» — аватарки только на доверенном устройстве."""
-    family_id = trusted_family_id(request)
-    if family_id:
-        children = ChildProfile.objects.filter(family_id=family_id).order_by("id")
-        return render(request, "accounts/child_pick.html", {"children": children})
-    return render(request, "accounts/child_login_name.html")
+    """Э1: «Кто сегодня учится?» — аватарки сразу, на любом устройстве."""
+    children = ChildProfile.objects.order_by("id")
+    return render(request, "accounts/child_pick.html", {"children": children})
 
 
-def child_pictures(request, child_id):
-    """Вход ребёнка: на доверенном устройстве достаточно нажать аватарку (D-1100)."""
-    family_id = trusted_family_id(request)
-    if not family_id:
-        return redirect("child_start")
-    child = get_object_or_404(ChildProfile.objects.filter(family_id=family_id), pk=child_id)
-    login(request, child.user, backend="django.contrib.auth.backends.ModelBackend")
-    request.session.set_expiry(settings.CHILD_SESSION_SECONDS)
-    return redirect("home")
+def child_pin(request, child_id):
+    """Вход ребёнка: аватарка + 4-значный PIN."""
+    child = get_object_or_404(ChildProfile, pk=child_id)
+    if request.method == "POST":
+        pin = (request.POST.get("pin") or "").strip()
+        if child.check_pin(pin):
+            login(request, child.user, backend="django.contrib.auth.backends.ModelBackend")
+            request.session.set_expiry(settings.CHILD_SESSION_SECONDS)
+            return redirect("home")
+        return render(request, "accounts/child_pin.html", {"child": child, "retry": True})
+    return render(request, "accounts/child_pin.html", {"child": child})
 
 
 class ParentLoginView(LoginView):
