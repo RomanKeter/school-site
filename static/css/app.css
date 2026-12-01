@@ -292,6 +292,15 @@ body.subj-ru{--subj:var(--c-ru);--subj-bg:var(--c-ru-bg)}
 .dict-play{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
 .dict-in{width:100%;min-height:120px;font-size:26px;line-height:1.4;padding:12px 16px;resize:vertical}
 .sea-unit{flex-basis:100%;margin:8px 0 0;font-size:20px;color:var(--muted)}
+/* Белорусский язык (D-800): цвет предмета — уже заложенный токен --c-by */
+:root{--c-by-bg:#E3EFEC}
+body.subj-by{--subj:var(--c-by);--subj-bg:var(--c-by-bg)}
+.tile .ico.by{background:var(--c-by-bg);color:var(--c-by)}
+
+/* Человек и мир (этап 3-cim): цвет предмета */
+:root{--c-cim:#5E7A52;--c-cim-bg:#EAF0E6}
+body.subj-cim{--subj:var(--c-cim);--subj-bg:var(--c-cim-bg)}
+.tile .ico.cim{background:var(--c-cim-bg);color:var(--c-cim)}
 
 /* Офлайн-режим (этап 2, IMP-OFF-6) */
 .offline-banner{position:sticky;top:0;z-index:20;margin:0 auto 12px;max-width:920px;padding:10px 16px;border-radius:14px;background:#E7EDF2;color:#3A536A;font-weight:700;font-size:16px;text-align:center}
