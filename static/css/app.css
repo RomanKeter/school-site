@@ -328,3 +328,21 @@ body.subj-ru{--subj:var(--c-ru);--subj-bg:var(--c-ru-bg)}
 a.needs-net,button.needs-net{opacity:.45;pointer-events:none;filter:grayscale(.2)}
 a.needs-net{position:relative}
 a.needs-net::after,button.needs-net::after{content:"Нужен интернет";display:block;font-size:12px;font-weight:700;color:#5F6663;margin-top:4px;filter:none;opacity:1}
+
+/* Фени — директор (кот-сфинкс). Рисунок на кремовом фоне: даём рамку и скругление, чтобы не «плавал» на белом/синем */
+.fenya{display:flex;align-items:center;gap:16px}
+.fenya img{width:120px;height:120px;flex:none;border-radius:24px;object-fit:cover;object-position:50% 20%;border:3px solid #F3E9D3;background:#F3E9D3;box-shadow:var(--shadow)}
+.fenya.small{margin:0 0 12px}
+.fenya.small img{border-radius:50%}
+.fenya.big img{width:190px;height:190px}
+.fenya.full{justify-content:center;margin:20px 0 24px;text-align:left}
+.fenya.full img{width:160px;height:213px;object-fit:contain;object-position:50% 50%}
+.fenya-say{font-size:20px}
+.fenya.small img{width:64px;height:64px}
+.fenya.small .fenya-say{font-size:18px;font-weight:700;padding:0;background:transparent;box-shadow:none;border-radius:0}
+.fenya-name{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.hero .fenya{flex-direction:row-reverse;position:relative;z-index:1}
+.hero .fenya .bubble{border-radius:20px 20px 6px 20px;max-width:300px;font-size:18px}
+@media (max-width:820px){.hero .fenya{flex-direction:column;justify-content:center;text-align:left}.hero .fenya .bubble{max-width:none;width:100%;border-radius:20px}}
+@media (max-width:520px){.fenya.big img{width:120px;height:120px}.fenya.full img{width:120px;height:160px}.hero .fenya .bubble{font-size:16px}.fenya-say{font-size:17px}}
+.fenya.full .fenya-say{background:#FBF6EA;border:2px solid #F3E9D3;box-shadow:none}

@@ -1,0 +1,4 @@
+{% load static %}<div class="fenya {{ size|default:'' }}">
+<img src="{% get_static_prefix %}img/fenya/{% if size == 'full' %}fullbody{% else %}portrait{% endif %}.svg" alt="Директор Фени" width="{% if size == 'full' %}160{% else %}120{% endif %}" height="{% if size == 'full' %}213{% else %}120{% endif %}" loading="lazy">
+{% if say %}<div class="bubble fenya-say"><span class="fenya-name">Директор Фени</span>{{ say }}</div>{% endif %}
+</div>
