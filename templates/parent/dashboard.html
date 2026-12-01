@@ -10,7 +10,7 @@
 <div class="card">
   <h2>Сегодня</h2>
   <p>Миссия: <b>{% if mission.status == "done" %}выполнена ✓{% elif mission %}в процессе{% else %}ещё не начата{% endif %}</b>
-  · звёзд всего: <b>{{ stars }}</b> · лимит: {{ settings.daily_limit_min }} мин</p>
+  · звёзд всего: <b>{{ stars }}</b> · лимит: {{ settings.daily_limit_min }} мин{% if family_prize %} · приз «{{ family_prize.title }}»: {{ family_prize.have }} из {{ family_prize.need }}{% if family_prize.done %} — можно вручать!{% endif %}{% endif %}</p>
   <div class="week">{% for d in week %}<div class="d {% if d in done_days %}ok{% endif %}">{{ d|date:"D" }}<b>{% if d in done_days %}✓{% else %}·{% endif %}</b></div>{% endfor %}</div>
 </div>
 
