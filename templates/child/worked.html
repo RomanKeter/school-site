@@ -4,10 +4,15 @@
 <div class="task card" id="worked">
   <div class="muted">{% include "partials/icon.html" with n="eye" %} Разбор примера</div>
   <h1>{{ example.title|default:skill.title }}</h1>
-  {% if skill.rule_card %}<p class="hint">{% include "partials/icon.html" with n="rule" %} {{ skill.rule_card }}</p>{% endif %}
+  {% if skill.rule_card %}
+  <div class="rule-box">
+    <div class="lbl">Запомни правило</div>
+    {{ skill.rule_card|rich_text }}
+  </div>
+  {% endif %}
   {% visual_model example.model %}
-  <ol class="steps-list" style="font-size:22px">
-    {% for s in example.steps %}<li class="wstep">{{ s }}</li>{% endfor %}
+  <ol class="steps-rich">
+    {% for s in example.steps %}<li class="wstep{% if forloop.last %} step-final{% endif %}"><span class="step-num">{{ forloop.counter }}</span><div>{{ s|rich_text }}</div></li>{% endfor %}
   </ol>
   <div class="actions">
     <span></span>
