@@ -346,3 +346,73 @@ a.needs-net::after,button.needs-net::after{content:"Нужен интернет"
 @media (max-width:820px){.hero .fenya{flex-direction:column;justify-content:center;text-align:left}.hero .fenya .bubble{max-width:none;width:100%;border-radius:20px}}
 @media (max-width:520px){.fenya.big img{width:120px;height:120px}.fenya.full img{width:120px;height:160px}.hero .fenya .bubble{font-size:16px}.fenya-say{font-size:17px}}
 .fenya.full .fenya-say{background:#FBF6EA;border:2px solid #F3E9D3;box-shadow:none}
+/* Белорусский язык (D-800): цвет предмета — уже заложенный токен --c-by */
+:root{--c-by-bg:#E3EFEC}
+body.subj-by{--subj:var(--c-by);--subj-bg:var(--c-by-bg)}
+.tile .ico.by{background:var(--c-by-bg);color:var(--c-by)}
+/* Человек и мир (D-900): цвет предмета */
+:root{--c-cim:#5E7A52;--c-cim-bg:#EAF0E6}
+body.subj-cim{--subj:var(--c-cim);--subj-bg:var(--c-cim-bg)}
+.tile .ico.cim{background:var(--c-cim-bg);color:var(--c-cim)}
+.fenya-sign{margin-top:16px;padding:12px 16px;background:#FBF6EA;border:2px solid #F3E9D3;border-radius:20px}
+.fenya-sign .fenya.small{margin:0}
+.fenya-sign p{margin:6px 0 0;font-size:14px}
+/* Мася: «коротко» — одна мысль на 10 секунд перед правилом (D-901) */
+.kid-short{display:flex;align-items:flex-start;gap:12px;margin:8px 0 16px}
+.kid-short img{width:56px;height:56px;flex:none}
+.kid-short .bubble{font-size:19px;line-height:1.4;max-width:none;flex:1;min-width:0;overflow-wrap:anywhere}
+.kid-short-name{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+/* D-904: «Понятнее» / «Подробнее» — два разных вида одного правила */
+.kid-hook{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#FFF4D6,#FFE9F0);border-radius:16px;padding:10px 14px;margin:6px 0 12px;font-size:18px;font-weight:700;line-height:1.35}
+.kid-hook .ic{font-size:24px;flex:none}
+.xp-btns{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 8px}
+.xp-btn{min-height:44px;flex:1 1 140px}
+.xp-slot:empty{display:none}
+.xp{border-radius:20px;padding:14px 16px;margin:8px 0 16px;overflow-wrap:anywhere}
+.xp .lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#6B5B2E;margin-bottom:6px}
+.xp-close{margin-top:10px}
+.xp-simple{background:#FFF8E6;border:2px dashed #F2C94C}
+.xp-simple-head{display:flex;gap:12px;align-items:flex-start}
+.xp-simple-head img{width:64px;height:64px;flex:none}
+.xp-simple-say{font-size:20px;line-height:1.45;font-weight:600;flex:1;min-width:0}
+.xp-tag{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#9A6B00;margin-bottom:4px}
+.xp-quest{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.xp-card{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.4;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.xp-ic{font-size:22px;flex:none}
+.xp-goal{border-left:5px solid #56CCF2}.xp-cheat{border-left:5px solid #27AE60}.xp-trap{border-left:5px solid #EB5757}.xp-check{border-left:5px solid #9B51E0}
+.xp-check{display:block}.xp-check summary{display:flex;gap:10px;cursor:pointer;list-style:none}
+.xp-check summary::-webkit-details-marker{display:none}
+.xp-check-a{margin-top:8px;padding-left:32px}
+.xp-more{background:#F3F6FB;border:2px solid #D5E1F0}
+.xp-more-title{margin:0 0 10px;font-size:19px}
+.xp-book{background:#fff;border-left:5px solid #2F80ED;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.55}
+.xp-ex-lbl{margin-top:14px}
+.xp-examples{margin:0;padding-left:22px}
+.xp-examples li{margin:0 0 10px;padding:8px 10px;background:#fff;border-radius:12px}
+.xp-q{font-weight:600}.xp-a{margin-top:4px}.xp-why{margin-top:4px;font-size:15px;color:#3C4858}
+.xp-tip{margin:12px 0 0;font-size:15px;background:#EAF7EE;border-radius:12px;padding:8px 12px}
+@media (max-width:560px){.xp-quest{grid-template-columns:1fr}.xp-simple-say{font-size:18px}.xp{padding:12px}}
+
+/* Телефон: верхняя панель ребёнка помещается в 360–390px (кнопки «Домой»/«Выйти» уезжали за край) */
+@media (max-width:560px){
+  .topbar{gap:8px;padding:8px 10px}
+  .topbar .who{font-size:17px;gap:8px;min-width:0}
+  .topbar .avatar img{width:36px;height:36px}
+  .topbar .stat{font-size:16px;padding:6px 10px;gap:4px}
+  .topbar .stat .ico-svg{width:18px;height:18px}
+  .topbar .iconbtn{width:40px;height:40px;min-width:40px}
+}
+@media (max-width:560px){
+  .ptop{flex-wrap:wrap;gap:8px 14px;padding:10px 12px}
+  .ptop > b{flex-basis:100%}
+  .ptop .spacer{display:none}
+  .ptop .btn{padding:6px 12px;min-height:36px}
+}
+/* Телефон: пузырь Маси на праздничном экране не уезжает за край */
+@media (max-width:560px){
+  .mascot.big{flex-direction:column;gap:8px}
+  .mascot.big img{width:140px;height:168px}
+  .mascot .bubble{max-width:100%;min-width:0;overflow-wrap:anywhere;font-size:19px;border-radius:20px}
+  .kid-short .bubble{padding:12px 14px}
+}
