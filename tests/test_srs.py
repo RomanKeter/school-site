@@ -2,7 +2,7 @@
 import datetime as dt
 
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import HealthCheck, given, settings, strategies as st
 
 from apps.srs.algorithm import CardState, SrsParams, apply_fuzz, new_card, quality, schedule, update_ef
 from apps.srs.interleave import interleave, max_run
@@ -108,6 +108,7 @@ def test_quality_table(kw, q):
     assert quality(**kw) == q
 
 
+@settings(suppress_health_check=[HealthCheck.too_slow])  # генерация 40-дневного ряда медленная на слабых машинах (как D-043)
 @given(
     qs=st.lists(st.integers(min_value=0, max_value=5), min_size=1, max_size=40),
     gaps=st.lists(st.integers(min_value=0, max_value=90), min_size=40, max_size=40),
