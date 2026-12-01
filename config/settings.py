@@ -79,7 +79,7 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": Path(os.environ.get("DJANGO_SQLITE_PATH", BASE_DIR / "db.sqlite3")),
         }
     }
 
@@ -110,7 +110,10 @@ SESSION_COOKIE_AGE = 14 * 24 * 3600  # родитель: 14 дней; ребён
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
-if not DEBUG:
+# DJANGO_HTTPS=1 enables Secure cookies/HSTS. Default: off in DEBUG, on otherwise.
+# Set DJANGO_HTTPS=0 for HTTP-only deploys (e.g. by IP) so login/CSRF work.
+USE_HTTPS = os.environ.get("DJANGO_HTTPS", "0" if DEBUG else "1") == "1"
+if USE_HTTPS:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

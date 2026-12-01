@@ -92,10 +92,6 @@ def settings_view(request):
     if request.method == "POST":
         s.daily_limit_min = int(request.POST.get("daily_limit_min", s.daily_limit_min))
         s.break_every_min = int(request.POST.get("break_every_min", s.break_every_min))
-        qf = request.POST.get("quiet_from", "20:30")
-        qt = request.POST.get("quiet_to", "07:30")
-        s.quiet_from = dt.time.fromisoformat(qf)
-        s.quiet_to = dt.time.fromisoformat(qt)
         s.srs_daily_limit = int(request.POST.get("srs_daily_limit", s.srs_daily_limit))
         days = request.POST.getlist("days_off")
         s.days_off = [int(d) for d in days]
@@ -104,6 +100,14 @@ def settings_view(request):
             s.extra_minutes_date = today
             s.extra_minutes = 15
         s.save()
+        pin = (request.POST.get("pin") or "").strip()
+        if pin:
+            try:
+                child.set_pin(pin)
+                child.save(update_fields=["pin_hash"])
+            except ValueError:
+                messages.error(request, "PIN-код должен состоять из 4 цифр.")
+                return redirect(f"/parent/settings/?child={child.pk}")
         messages.success(request, "Настройки сохранены.")
         return redirect(f"/parent/settings/?child={child.pk}")
     days = list(enumerate(["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]))
@@ -133,8 +137,8 @@ def add_child(request):
             form.add_error("login", "Такой логин уже есть.")
         else:
             create_child(
-                parent.family, cd["login"], cd["display_name"], cd["picture_password"],
-                avatar_code=cd["avatar_code"], grade=cd["grade"],
+                parent.family, cd["login"], cd["display_name"],
+                avatar_code=cd["avatar_code"], grade=cd["grade"], pin=cd["pin"],
             )
             messages.success(request, f"Профиль «{cd['display_name']}» создан.")
             return redirect("parent_dashboard")
