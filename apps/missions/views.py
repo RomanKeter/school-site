@@ -9,6 +9,29 @@ from . import builder
 from .models import DailyMission
 
 
+SUBJECT_GEN = {"math": "математики", "ru": "русского языка", "en": "английского", "by": "белорусского языка"}
+
+
+def fenya_mission_line(blocks):
+    """Фени называет сегодняшние шаги — только из реальных блоков миссии (не диагностика)."""
+    if not blocks or any(b.kind == "diagnostic" for b in blocks):
+        return ""
+    parts = []
+    for b in blocks:
+        if b.kind == "warmup":
+            parts.append("разминка")
+        elif b.kind == "review":
+            parts.append("повторение")
+        elif b.kind == "lesson":
+            subj = SUBJECT_GEN.get(b.subject_code)
+            parts.append(f"урок {subj}" if subj else "урок")
+        elif b.kind == "words":
+            parts.append("5 английских слов")
+    if not parts:
+        return ""
+    return "Миссия дня: " + ", ".join(parts) + ". Начинаем."
+
+
 @child_required
 def home(request):
     child = request.child
@@ -33,6 +56,7 @@ def home(request):
     word = "шаг" if n % 10 == 1 and n % 100 != 11 else ("шага" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "шагов")
     return render(request, "child/home.html", {
         "greeting": f"{hello} Сегодня {n} {word}",
+        "fenya_say": fenya_mission_line(blocks) if mission.status == "pending" else "",
         "mission": mission,
         "blocks": blocks,
         "current": current,

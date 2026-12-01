@@ -140,6 +140,7 @@ def check_exercise(request, block_id, exercise_id):
 
     return render(request, "partials/feedback.html", {
         "fb": fb, "exercise": ex, "blk": block,
+        "show_fenya": bool(fb["is_final"] and not fb["correct"] and block.kind != "diagnostic"),
         "attempt_no": attempt_no, "hints_used": hints_used,
         "next_url": f"/play/{block.id}/" if fb["is_final"] else None,
     })
