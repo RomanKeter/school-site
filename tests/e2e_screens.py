@@ -62,7 +62,7 @@ with sync_playwright() as p:
     page.wait_for_load_state()
 
     page.goto(f"{BASE}/start/")
-    shot("01_child_login_pictures.png")
+    shot("01_child_login_pin.png")
     page.click("text=Алеся")
     page.wait_for_url("**/home/")
     shot("02_home_mission.png")
