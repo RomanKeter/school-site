@@ -147,10 +147,22 @@ def _file_uri(rel: str) -> str:
     return (Path(settings.BASE_DIR) / "static" / rel).resolve().as_uri()
 
 
+def fenya_week_line(stats: dict) -> str:
+    """Подпись директора Фени под недельным отчётом: строго, но справедливо, без упрёков."""
+    n = int(stats.get("missions_done") or 0)
+    if n >= 5:
+        return f"Неделя засчитана: {n} из 7. Прекрасный ритм. Так держать."
+    if n >= 1:
+        return f"Неделя засчитана: {n} из 7. Каждый день — шаг вперёд. Продолжаем."
+    return "На этой неделе занятий не было. Ничего страшного: начнём с понедельника."
+
+
 def card_context(stats: dict, tip: str) -> dict:
     return {
         **stats,
         "tip": tip,
+        "fenya_line": fenya_week_line(stats),
+        "fenya": _file_uri("img/fenya/portrait.svg"),
         "mascot": _file_uri("img/mascot/zubrik-party.svg"),
         "font_cyr_500": _file_uri("fonts/manrope-cyrillic-500-normal.woff2"),
         "font_lat_500": _file_uri("fonts/manrope-latin-500-normal.woff2"),
@@ -175,6 +187,7 @@ def make_caption(stats: dict, tip: str) -> str:
     if stats["ai_count"]:
         parts.append(f"Вопросов к Масе: {stats['ai_count']} (из них отказов: {stats['ai_refused']}).")
     parts.append(f"Совет за ужином: {tip}")
+    parts.append(f"Подпись — директор Фени: {fenya_week_line(stats)}")
     parts.append(f"Подробности — {link}")
     text = " ".join(parts)
     return text[:1024]  # лимит подписи Telegram
@@ -195,6 +208,7 @@ def make_text_report(stats: dict, tip: str) -> str:
     if stats["ai_count"]:
         lines.append(f"Вопросов к Масе: {stats['ai_count']}, отказов: {stats['ai_refused']}.")
     lines.append("За ужином: " + tip)
+    lines.append("Директор Фени: " + fenya_week_line(stats))
     site = getattr(settings, "TELEGRAM_REPORT", {}).get("SITE_URL", "").rstrip("/")
     if site:
         lines.append(f"{site}/parent/")
@@ -225,7 +239,7 @@ def send_weekly_report(child, *, sender=None, week_start: dt.date | None = None,
     tip = pick_dinner_tip(child, stats)
     caption = make_caption(stats, tip)
     text = make_text_report(stats, tip)
-    assert_kind_language(caption, text, tip, *(m["title"] for m in stats["mastered"]),
+    assert_kind_language(caption, text, tip, fenya_week_line(stats), *(m["title"] for m in stats["mastered"]),
                          stats["practice"]["title"] if stats.get("practice") else "")
     html = html_for_card(card_context(stats, tip))
     png = render_png(html)

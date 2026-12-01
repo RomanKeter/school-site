@@ -86,6 +86,24 @@ def play_block(request, block_id):
     return redirect("home")
 
 
+EXPLAIN_MODES = {"more": "partials/explain_more.html", "simpler": "partials/explain_simpler.html"}
+
+
+@child_required
+def explain(request, skill_id, mode):
+    """D-904: кнопки «Подробнее» / «Понятнее» — HTMX-фрагмент с другим объяснением того же правила."""
+    from apps.content.models import Skill
+
+    skill = get_object_or_404(Skill, pk=skill_id, status="published")
+    if mode == "close":
+        return HttpResponse("")
+    if mode not in EXPLAIN_MODES:
+        return HttpResponseBadRequest("bad mode")
+    we = skill.worked_example or {}
+    data = we.get("deeper" if mode == "more" else "simpler") or {}
+    return render(request, EXPLAIN_MODES[mode], {"skill": skill, "x": data, "hook": we.get("hook", "")})
+
+
 @child_required
 @require_POST
 def worked_next(request, block_id):
