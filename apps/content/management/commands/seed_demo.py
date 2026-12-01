@@ -12,6 +12,19 @@ from apps.rewards.badges import seed_badges
 # Русский язык, 5 класс РБ: порядок юнитов — по учебной программе (D-206)
 RU_FILES = ("ru_repeat.json", "ru_grammar.json", "ru_text.json", "ru_phonetics.json", "ru_orthography.json",
             "ru_orthography2.json", "ru_lexis.json", "ru_dictation.json")
+MATH_FILES = (
+    "math_divisibility.json", "math_fractions.json",
+    "math_naturals.json", "math_divisibility_more.json",
+    "math_expressions.json", "math_fractions_more.json",
+    "math_fractions_q3.json", "math_geometry.json",
+)
+EN_FILES = ("en_words.json", "en_program.json")
+# Белорусский: порядок — по программе (D-800): повторение, текст, фонетика, лексика, синтаксис, диктанты.
+BY_FILES = ("by_repeat.json", "by_text.json", "by_phonetics.json", "by_lexis.json", "by_syntax.json", "by_dictation.json")
+# «Человек и мир»: 4 раздела программы 2023 (cim_program.json, D-900) + 2 юнита-дополнения (природа края, безопасность).
+CIM_FILES = ("cim_program.json", "cim_nature.json", "cim_safety.json")
+ALL_CONTENT_FILES = (*MATH_FILES, *EN_FILES, *RU_FILES, *BY_FILES, *CIM_FILES)
+SAMPLES = Path(__file__).resolve().parents[4] / "content_samples"
 
 
 class Command(BaseCommand):
@@ -22,15 +35,9 @@ class Command(BaseCommand):
         Subject.objects.get_or_create(code="math", defaults={"title": "Математика", "color_token": "math", "icon": "🔢", "order": 1})
         Subject.objects.get_or_create(code="en", defaults={"title": "Английский", "color_token": "en", "icon": "🔤", "order": 2})
         Subject.objects.get_or_create(code="ru", defaults={"title": "Русский язык", "color_token": "ru", "icon": "📝", "order": 3})
-        samples = Path(__file__).resolve().parents[4] / "content_samples"
-        math_full = (
-            "math_divisibility.json", "math_fractions.json",
-            "math_naturals.json", "math_divisibility_more.json",
-            "math_expressions.json", "math_fractions_more.json",
-            "math_fractions_q3.json", "math_geometry.json",
-        )
-        for name in (*math_full, "en_words.json", "en_program.json", *RU_FILES):
-            call_command("import_content", str(samples / name), update=True)
+        Subject.objects.get_or_create(code="by", defaults={"title": "Белорусский язык", "color_token": "by", "icon": "🌾", "order": 4})
+        for name in ALL_CONTENT_FILES:
+            call_command("import_content", str(SAMPLES / name), update=True)
         call_command("seed_feynman")
         call_command("seed_homework")
         call_command("seed_dinner_tips")
