@@ -1,0 +1,14 @@
+{% load learn %}
+<section class="xp xp-more" data-mode="more">
+  <h3 class="xp-more-title">📚 Подробнее: копаем глубже</h3>
+  {% if x.rule %}<div class="xp-book"><div class="lbl">Как в учебнике</div>{{ x.rule|rich_text }}</div>
+  {% else %}<div class="xp-book"><div class="lbl">Главное правило</div>{{ skill.rule_card|rich_text }}</div>{% endif %}
+  {% if x.examples %}
+  <div class="lbl xp-ex-lbl">Ещё {{ x.examples|length }} решённых примера</div>
+  <ol class="xp-examples">
+    {% for e in x.examples %}<li><div class="xp-q">{{ e.q }}</div><div class="xp-a">→ <span class="hl-good">{{ e.a }}</span></div>{% if e.why %}<div class="xp-why">{{ e.why|rich_text }}</div>{% endif %}</li>{% endfor %}
+  </ol>
+  {% endif %}
+  {% if x.tip %}<p class="xp-tip">🧠 {{ x.tip }}</p>{% endif %}
+  <button type="button" class="btn secondary small xp-close" hx-get="{% url 'explain' skill.id 'close' %}" hx-target="#xp-{{ skill.id }}" hx-swap="innerHTML">Свернуть</button>
+</section>

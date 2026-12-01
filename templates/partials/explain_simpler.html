@@ -1,0 +1,15 @@
+{% load learn static %}
+<section class="xp xp-simple" data-mode="simpler">
+  <div class="xp-simple-head">
+    <img src="{% get_static_prefix %}img/mascot/zubrik-think-face.svg" alt="" width="64" height="64">
+    <div class="xp-simple-say"><span class="xp-tag">Мася: скажу по-другому</span>{% if x.analogy %}{{ x.analogy|rich_text }}{% else %}{{ skill.description|rich_text }}{% endif %}</div>
+  </div>
+  <div class="xp-quest">
+    {% if x.goal %}<div class="xp-card xp-goal"><span class="xp-ic" aria-hidden="true">🎯</span><div><b>Задание-квест</b><br>{{ x.goal|rich_text }}</div></div>{% endif %}
+    {% if x.cheat %}<div class="xp-card xp-cheat"><span class="xp-ic" aria-hidden="true">🔑</span><div><b>Чит-код</b><br>{{ x.cheat|rich_text }}</div></div>{% endif %}
+    {% if x.trap %}<div class="xp-card xp-trap"><span class="xp-ic" aria-hidden="true">⚠️</span><div><b>Ловушка</b><br>{{ x.trap|rich_text }}</div></div>{% endif %}
+    {% if x.check %}<details class="xp-card xp-check"><summary><span class="xp-ic" aria-hidden="true">✅</span><span><b>Проверь себя</b><br>{{ x.check.q }}</span></summary>
+      <div class="xp-check-a">Ответ: <span class="hl-good">{{ x.check.a }}</span>{% if x.check.why %}<div class="muted">{{ x.check.why }}</div>{% endif %}</div></details>{% endif %}
+  </div>
+  <button type="button" class="btn secondary small xp-close" hx-get="{% url 'explain' skill.id 'close' %}" hx-target="#xp-{{ skill.id }}" hx-swap="innerHTML">Понятно, свернуть</button>
+</section>
