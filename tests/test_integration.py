@@ -90,7 +90,7 @@ def test_child_cannot_open_parent_pages(client, family):
 
 def test_child_cannot_play_foreign_block(client, family, content):
     parent, child = family
-    other = create_child(parent.family, "kid2", "Миша", ["fish"] * 4)
+    other = create_child(parent.family, "kid2", "Миша", avatar_code="fox", pin="1234")
     m = ensure_mission(other)
     b = m.blocks.first()
     login_child(client, child)

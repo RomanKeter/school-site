@@ -459,7 +459,7 @@
         {
           "key": "en.gr.have_got",
           "title": "have got / has got",
-          "rule_card": "Чтобы сказать «у меня/тебя/нас/них есть», используй ==have got==. Для he/she/it — ==has got==.\nПримеры: ++I have got a brother++ (у меня есть брат). ++She has got a dog++ (у неё есть собака).\nОтрицание: ==haven’t got / hasn’t got==. Вопрос: ==Have you got…?== ==Has she got…?==",
+          "rule_card": "++I / you / we / they have got++ a dog.\n++He / she / it has got++ a dog.\nКоротко: **I've got**, **she's got**.\nНет: ==haven't got / hasn't got==. Вопрос: ==Have you got…?==",
           "worked_example": {
             "title": "Как сказать: «У неё есть сестра (sister)»?",
             "steps": [
@@ -467,7 +467,40 @@
               "Для he/she/it пишем ==has got==.",
               "Получается: ++She has got a sister++.",
               "Для I/you/we/they — ==have got==: ++I have got a brother++."
-            ]
+            ],
+            "hook": "I have got a cat! А как сказать про друга?",
+            "simpler": {
+              "analogy": "Have got — как инвентарь в игре: «что у меня в рюкзаке». Про одного другого человека — has got.",
+              "goal": "Цель: have got / has got (иметь)",
+              "cheat": "Tom = he (он).",
+              "trap": "«We … got a cat (кошка — cat).» — легко выбрать «has», а верно ++have++.",
+              "check": {
+                "q": "We … got a cat (кошка — cat).",
+                "a": "have",
+                "why": "We have got. Have got (иметь) с I/you/we/they."
+              }
+            },
+            "deeper": {
+              "rule": "Чтобы сказать «у меня/тебя/нас/них есть», используй ==have got==. Для he/she/it — ==has got==.\nПримеры: ++I have got a brother++ (у меня есть брат). ++She has got a dog++ (у неё есть собака).\nОтрицание: ==haven’t got / hasn’t got==. Вопрос: ==Have you got…?== ==Has she got…?==",
+              "examples": [
+                {
+                  "q": "My mum (мама) … got a car (машина — car).",
+                  "a": "has",
+                  "why": "She has got."
+                },
+                {
+                  "q": "Впиши have или has: Tom … got a dog (собака — dog).",
+                  "a": "has",
+                  "why": "He has got."
+                },
+                {
+                  "q": "Впиши have или has: You and I … got a plan (план — plan).",
+                  "a": "have",
+                  "why": "We have got."
+                }
+              ],
+              "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+            }
           },
           "exercises": [
             {
@@ -494,7 +527,7 @@
                 "hints": [
                   {
                     "level": 1,
-                    "text": "I — это «я». С I используем have."
+                    "text": "++I++ — это «я». С I используем have."
                   }
                 ]
               },
@@ -646,7 +679,8 @@
                 "value": "apple"
               }
             }
-          ]
+          ],
+          "description": "==have got== — «у меня есть». Для **he / she / it** — ==has got==."
         }
       ]
     }
