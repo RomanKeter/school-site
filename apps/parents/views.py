@@ -12,6 +12,7 @@ from apps.content.models import Skill, Subject
 from apps.learning.models import AssignedSkill, Attempt, SkillMastery
 from apps.missions.models import DailyMission
 from apps.rewards.models import StarTransaction
+from apps.rewards.prize import for_child as family_prize
 from apps.rewards.stars import balance
 from apps.srs.models import ReviewItem
 from apps.reports.models import WeeklyReport
@@ -37,7 +38,7 @@ def dashboard(request):
         )
         # прогресс по предметам
         subjects = []
-        for subj in Subject.objects.filter(code__in=("math", "en", "ru")):
+        for subj in Subject.objects.order_by("order", "id"):
             if subj.code == "en":
                 total = ReviewItem.objects.filter(child=child, item_type="word").count()
                 learned = ReviewItem.objects.filter(child=child, item_type="word", interval_days__gte=7).count()
@@ -79,6 +80,7 @@ def dashboard(request):
             "subjects": subjects,
             "weak": weak,
             "stars": balance(child),
+            "family_prize": family_prize(child),
             "settings": child.settings,
         })
     return render(request, "parent/dashboard.html", ctx)
@@ -95,6 +97,19 @@ def settings_view(request):
         s.srs_daily_limit = int(request.POST.get("srs_daily_limit", s.srs_daily_limit))
         days = request.POST.getlist("days_off")
         s.days_off = [int(d) for d in days]
+        s.prize_title = (request.POST.get("prize_title") or "").strip()[:80]
+        raw_stars = (request.POST.get("prize_stars") or "").strip()
+        if raw_stars:
+            try:
+                n = int(raw_stars)
+            except ValueError:
+                n = None
+            if n is None or n < 1 or n > 10000:
+                messages.error(request, "Число звёзд для приза — целое число от 1 до 10000.")
+                return redirect(f"/parent/settings/?child={child.pk}")
+            s.prize_stars = n
+        else:
+            s.prize_stars = None
         if request.POST.get("extend15"):
             today = local_today(parent.family)
             s.extra_minutes_date = today

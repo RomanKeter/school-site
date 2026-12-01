@@ -31,8 +31,13 @@ def home(request):
     hello = "Доброе утро!" if hour < 12 else ("Добрый день!" if hour < 18 else "Добрый вечер!")
     n = len(blocks)
     word = "шаг" if n % 10 == 1 and n % 100 != 11 else ("шага" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "шагов")
+    greeting = f"{hello} Сегодня {n} {word}"
+    from apps.rewards.models import Streak
+    st = Streak.objects.filter(child=child).first()
+    if st and st.welcome_date == today:
+        greeting = "С возвращением! Рада снова тебя видеть."
     return render(request, "child/home.html", {
-        "greeting": f"{hello} Сегодня {n} {word}",
+        "greeting": greeting,
         "mission": mission,
         "blocks": blocks,
         "current": current,
