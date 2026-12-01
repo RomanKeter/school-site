@@ -4,12 +4,14 @@
 {% elif fb.correct %}
 <div class="fb ok" data-final="1"><span class="ic">{% include "partials/icon.html" with n="check-circle" %}</span><div>{{ fb.phrase }}{% if fb.stars %} <span class="stars-earned">{% include "partials/icon.html" with n="star" %} +{{ fb.stars }}</span>{% endif %}
   {% if fb.explain %}<div class="fb-explain">{{ fb.explain|rich_text }}</div>{% endif %}
+  {% if exercise.skill.worked_example.deeper %}{% include "partials/explain_buttons.html" with skill=exercise.skill %}{% endif %}
   {% if next_url %}<div style="margin-top:12px"><a class="btn next" href="{{ next_url }}">Дальше {% include "partials/icon.html" with n="arrow-right" %}</a></div>{% endif %}</div></div>
 {% elif fb.is_final %}
 <div class="fb almost" data-final="1"><span class="ic">{% include "partials/icon.html" with n="hint" %}</span><div>{% if blk.kind == "diagnostic" %}Записал! Идём дальше.{% else %}{% if show_fenya %}{% include "partials/fenya.html" with size="small" say="Спокойно. Разберём по шагам — и ты увидишь, как это решается." %}{% endif %}{{ fb.phrase }}{% if fb.stars %} <span class="stars-earned">{% include "partials/icon.html" with n="star" %} +{{ fb.stars }} за упорство</span>{% endif %}
   {% if fb.correct_answer %}<div>Ответ: <span class="hl-good">{{ fb.correct_answer }}</span></div>{% endif %}
   {% if fb.solution_steps %}<ol class="steps-rich">{% for s in fb.solution_steps %}<li{% if forloop.last %} class="step-final"{% endif %}><span class="step-num">{{ forloop.counter }}</span><div>{{ s|rich_text }}</div></li>{% endfor %}</ol>{% endif %}
-  <div class="muted">Повторим завтра</div>{% endif %}
+  <div class="muted">Повторим завтра</div>
+  {% if exercise.skill.worked_example.simpler %}{% include "partials/explain_buttons.html" with skill=exercise.skill %}{% endif %}{% endif %}
   {% if next_url %}<div style="margin-top:12px"><a class="btn next" href="{{ next_url }}">Понятно, дальше {% include "partials/icon.html" with n="arrow-right" %}</a></div>{% endif %}</div></div>
 {% else %}
 <div class="fb almost" data-final="0" data-autohint="{% if attempt_no >= 2 %}1{% else %}0{% endif %}"><span class="ic">{% include "partials/icon.html" with n="hint" %}</span><div>{{ fb.phrase }}</div></div>
