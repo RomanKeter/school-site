@@ -21,7 +21,7 @@
               "key": "en.gr.have_got",
               "title": "have got / has got (иметь)",
               "order": 0,
-              "rule_card": "Чтобы сказать «у меня/тебя/нас/них есть», используй ==have got==. Для he/she/it — ==has got==.\nПримеры: ++I have got a brother++ (у меня есть брат). ++She has got a dog++ (у неё есть собака).\nОтрицание: ==haven’t got / hasn’t got==. Вопрос: ==Have you got…?== ==Has she got…?==",
+              "rule_card": "++I / you / we / they have got++ a dog.\n++He / she / it has got++ a dog.\nКоротко: **I've got**, **she's got**.\nНет: ==haven't got / hasn't got==. Вопрос: ==Have you got…?==",
               "worked_example": {
                 "title": "Как сказать: «У неё есть сестра (sister)»?",
                 "steps": [
@@ -29,7 +29,40 @@
                   "Для he/she/it пишем ==has got==.",
                   "Получается: ++She has got a sister++.",
                   "Для I/you/we/they — ==have got==: ++I have got a brother++."
-                ]
+                ],
+                "hook": "I have got a cat! А как сказать про друга?",
+                "simpler": {
+                  "analogy": "Have got — как инвентарь в игре: «что у меня в рюкзаке». Про одного другого человека — has got.",
+                  "goal": "Цель: have got / has got (иметь)",
+                  "cheat": "Tom = he (он).",
+                  "trap": "«We … got a cat (кошка — cat).» — легко выбрать «has», а верно ++have++.",
+                  "check": {
+                    "q": "We … got a cat (кошка — cat).",
+                    "a": "have",
+                    "why": "We have got. Have got (иметь) с I/you/we/they."
+                  }
+                },
+                "deeper": {
+                  "rule": "Чтобы сказать «у меня/тебя/нас/них есть», используй ==have got==. Для he/she/it — ==has got==.\nПримеры: ++I have got a brother++ (у меня есть брат). ++She has got a dog++ (у неё есть собака).\nОтрицание: ==haven’t got / hasn’t got==. Вопрос: ==Have you got…?== ==Has she got…?==",
+                  "examples": [
+                    {
+                      "q": "My mum (мама) … got a car (машина — car).",
+                      "a": "has",
+                      "why": "She has got."
+                    },
+                    {
+                      "q": "Впиши have или has: Tom … got a dog (собака — dog).",
+                      "a": "has",
+                      "why": "He has got."
+                    },
+                    {
+                      "q": "Впиши have или has: You and I … got a plan (план — plan).",
+                      "a": "have",
+                      "why": "We have got."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -56,7 +89,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "We (мы) — как I/you/they."
+                        "text": "++We (мы)++ — как I/you/they."
                       },
                       {
                         "level": 2,
@@ -95,7 +128,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "He (он) — как she/it."
+                        "text": "++He (он)++ — как she/it."
                       },
                       {
                         "level": 2,
@@ -239,7 +272,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "It (оно) — как he/she: has got."
+                        "text": "++It (оно)++ — как he/she: has got."
                       }
                     ]
                   },
@@ -345,7 +378,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "I/you/we/they — have got; he/she/it — has got."
+                        "text": "++I/you/we/they++ — have got; he/she/it — has got."
                       }
                     ]
                   },
@@ -404,7 +437,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "He/she/it — has; остальные — have."
+                        "text": "++He/she/it++ — has; остальные — have."
                       }
                     ]
                   },
@@ -423,7 +456,8 @@
                     }
                   }
                 }
-              ]
+              ],
+              "description": "==have got== — «у меня есть». Для **he / she / it** — ==has got==."
             }
           ]
         }
@@ -699,7 +733,7 @@
               "key": "en.gr.was_were",
               "title": "was / were — Past Simple глагола to be (быть)",
               "order": 1,
-              "rule_card": "В прошедшем времени глагол ==to be== (быть) выглядит так: I/he/she/it/there — ==was==; we/you/they/there — ==were==.\nЗапомни замены: ==I am → was==, ==he is → was==, ==they are → were==.\nСлова-подсказки: ++yesterday++ (вчера), ++last summer++ (прошлым летом).",
+              "rule_card": "++I was++ at home. ++She was++ happy.\n++We were++ at the park. ++They were++ tired.\nam / is → ==was==, are → ==were==.\nСлова-маячки: **yesterday, last week, ago**.",
               "worked_example": {
                 "title": "Как сказать: «Я был на море (at the seaside)»?",
                 "steps": [
@@ -707,7 +741,40 @@
                   "Подлежащее — ==I== (я). Для I в прошедшем времени — ==was==.",
                   "Пишем: ++I was at the seaside++.",
                   "Для we/you/they — ==were==: ++We were in town++ (мы были в городе)."
-                ]
+                ],
+                "hook": "Вчера ты был дома или в парке? По-английски это was или were!",
+                "simpler": {
+                  "analogy": "am и is в прошлом превращаются в was, а are — в were. Одно «превращение» — и ты уже в прошлом.",
+                  "goal": "Цель: was / were — Past Simple глагола to be (быть)",
+                  "cheat": "He (он) → was.",
+                  "trap": "замены: I am → was, he is → was, they are → were",
+                  "check": {
+                    "q": "I … at home (дома) in June (июнь).",
+                    "a": "was",
+                    "why": "I (я) в прошлом — was (был)."
+                  }
+                },
+                "deeper": {
+                  "rule": "В прошедшем времени глагол ==to be== (быть) выглядит так: I/he/she/it/there — ==was==; we/you/they/there — ==were==.\nЗапомни замены: ==I am → was==, ==he is → was==, ==they are → were==.\nСлова-подсказки: ++yesterday++ (вчера), ++last summer++ (прошлым летом).",
+                  "examples": [
+                    {
+                      "q": "My parents and I … abroad (за границей).",
+                      "a": "were",
+                      "why": "My parents and I = we (мы) → were."
+                    },
+                    {
+                      "q": "There … lots of books to read.",
+                      "a": "were",
+                      "why": "Lots of books (много книг) — множественное число → there were."
+                    },
+                    {
+                      "q": "There … lots of food to eat.",
+                      "a": "was",
+                      "why": "Food (еда) неисчисляемое → there was."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -734,7 +801,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "I (я) в прошлом — was (был)."
+                        "text": "++I (я) в прошлом++ — was (был)."
                       }
                     ]
                   },
@@ -802,7 +869,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "She (она) как I/he/it — was."
+                        "text": "++She (она) как I/he/it++ — was."
                       }
                     ]
                   },
@@ -1198,7 +1265,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "I/he/she/it — was; we/you/they — were."
+                        "text": "++I/he/she/it++ — was; we/you/they — were."
                       }
                     ]
                   },
@@ -1251,13 +1318,14 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "==was== — для **I, he, she, it**. ==were== — для **you, we, they**."
             },
             {
               "key": "en.gr.was_were_neg_q",
               "title": "wasn’t / weren’t и вопросы с to be (быть)",
               "order": 2,
-              "rule_card": "Отрицание to be в прошлом: ==was not = wasn’t==, ==were not = weren’t==.\nПримеры: ++I wasn’t at the seaside++ (я не был на море). ++We weren’t abroad++ (мы не были за границей).\nОбщий вопрос: ==Was I / he / she…?== ==Were you / we / they…?== Краткие ответы: ++Yes, I was. / No, I wasn’t.++ Спецвопрос: ++Where were you?++ (Где ты был?)",
+              "rule_card": "Нет: ++I wasn't++ at school. ++They weren't++ at home.\nВопрос: ==Were you== at the cinema? ==Was she== happy?\nОтвет: ++Yes, I was. / No, I wasn't.++",
               "worked_example": {
                 "title": "Как сказать: «Я не был на море» и спросить «Ты был на море?»",
                 "steps": [
@@ -1265,7 +1333,40 @@
                   "Предложение: ++I wasn’t at the seaside++.",
                   "Вопрос: ++Were you at the seaside?++",
                   "Краткие ответы: ++Yes, I was. / No, I wasn’t.++"
-                ]
+                ],
+                "hook": "Как спросить «Ты был в кино?» — просто поменяй слова местами!",
+                "simpler": {
+                  "analogy": "В вопросе was и were «выпрыгивают вперёд»: You were → Were you…? Как будто встают в начало очереди.",
+                  "goal": "Цель: wasn’t / weren’t и вопросы с to be (быть)",
+                  "cheat": "She → wasn’t.",
+                  "trap": "«I … at the seaside (на море). (отрицание)» — легко выбрать «weren't», а верно ++wasn't++.",
+                  "check": {
+                    "q": "I … at the seaside (на море). (отрицание)",
+                    "a": "wasn't",
+                    "why": "I (я) → wasn’t (не был)."
+                  }
+                },
+                "deeper": {
+                  "rule": "Отрицание to be в прошлом: ==was not = wasn’t==, ==were not = weren’t==.\nПримеры: ++I wasn’t at the seaside++ (я не был на море). ++We weren’t abroad++ (мы не были за границей).\nОбщий вопрос: ==Was I / he / she…?== ==Were you / we / they…?== Краткие ответы: ++Yes, I was. / No, I wasn’t.++ Спецвопрос: ++Where were you?++ (Где ты был?)",
+                  "examples": [
+                    {
+                      "q": "… was the weather like? — It was sunny (солнечно).",
+                      "a": "What",
+                      "why": "What was the weather like? (Какая была погода?) — устойчивый вопрос."
+                    },
+                    {
+                      "q": "Впиши wasn’t или weren’t: They … at the library (библиотека).",
+                      "a": "weren't",
+                      "why": "They → weren’t."
+                    },
+                    {
+                      "q": "Впиши Was или Were: … it rainy (дождливо) in July?",
+                      "a": "Was",
+                      "why": "It → Was it…?"
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -1530,7 +1631,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Ответ — место, значит Where (где)."
+                        "text": "++Ответ++ — место, значит Where (где)."
                       }
                     ]
                   },
@@ -1739,7 +1840,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Where — где; What … like — какая (погода)."
+                        "text": "++Where++ — где; What … like — какая (погода)."
                       }
                     ]
                   },
@@ -1790,13 +1891,14 @@
               ],
               "prerequisites": [
                 "en.gr.was_were"
-              ]
+              ],
+              "description": "Отрицание: ==wasn't / weren't==. Вопрос: **was / were — вперёд**."
             },
             {
               "key": "en.gr.past_regular",
               "title": "Past Simple правильных глаголов (regular verbs, -ed)",
               "order": 3,
-              "rule_card": "У правильных глаголов в ==Past Simple== к инфинитиву добавляют ==-ed==: ++visit → visited++, ++play → played++, ++like → liked++.\nФорма одинакова для всех лиц: ++I/he/we visited++.\nПравописание: like + d = ++liked++; stop → ++stopped++; study → ++studied++; после гласной y не меняется: ++played++.",
+              "rule_card": "++play → played, watch → watched++.\nНа **-e**: только **-d**: ++like → liked++.\nСогласная + **y** → ==-ied==: ++study → studied++.\nКороткие: удвой букву: ++stop → stopped++.",
               "worked_example": {
                 "title": "Как сказать: «Я навестил бабушку» (visit — посещать)?",
                 "steps": [
@@ -1804,7 +1906,40 @@
                   "К visit добавляем -ed → ==visited==.",
                   "Пишем: ++I visited my granny++.",
                   "Так же: ++We played football every day.++ ++She liked the giraffe.++"
-                ]
+                ],
+                "hook": "Play → played. Одна приставка -ed — и действие уже в прошлом!",
+                "simpler": {
+                  "analogy": "-ed — как кнопка «перемотать назад». Нажал — и play стал played.",
+                  "goal": "Цель: Past Simple правильных глаголов (regular verbs, -ed)",
+                  "cheat": "cook + ed.",
+                  "trap": "«I … my granny (бабушка) last Sunday (в прошлое воскресенье).» — легко выбрать «visit», а верно ++visited++.",
+                  "check": {
+                    "q": "I … my granny (бабушка) last Sunday (в прошлое воскресенье).",
+                    "a": "visited",
+                    "why": "Past Simple правильного глагола: visit + ed."
+                  }
+                },
+                "deeper": {
+                  "rule": "У правильных глаголов в ==Past Simple== к инфинитиву добавляют ==-ed==: ++visit → visited++, ++play → played++, ++like → liked++.\nФорма одинакова для всех лиц: ++I/he/we visited++.\nПравописание: like + d = ++liked++; stop → ++stopped++; study → ++studied++; после гласной y не меняется: ++played++.",
+                  "examples": [
+                    {
+                      "q": "Выбери верную форму: stop (останавливаться).",
+                      "a": "stopped",
+                      "why": "Короткий гласный + согласная: удваиваем p → stopped."
+                    },
+                    {
+                      "q": "The children … the Christmas tree (ёлку).",
+                      "a": "decorated",
+                      "why": "decorate (украшать) → decorated."
+                    },
+                    {
+                      "q": "Выбери верную форму Past Simple (прошедшее простое): study (учиться).",
+                      "a": "studied",
+                      "why": "y после согласной → ied: study → studied."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -2313,13 +2448,14 @@
               ],
               "prerequisites": [
                 "en.gr.was_were"
-              ]
+              ],
+              "description": "Правильные глаголы в прошлом: просто добавь ==-ed==."
             },
             {
               "key": "en.gr.past_irregular",
               "title": "Past Simple неправильных глаголов (irregular verbs, V2)",
               "order": 4,
-              "rule_card": "У неправильных глаголов в ==Past Simple== особая форма ==V2== — её нужно запомнить.\nПримеры: ++go → went++, ++have → had++, ++drink → drank++, ++see → saw++, ++take → took++, ++eat → ate++, ++come → came++.\nФорма одинакова для всех лиц: ++I went, she went, they went++.",
+              "rule_card": "++go → went, see → saw, have → had, eat → ate, swim → swam, buy → bought++.\nЗапоминай **парами**, вслух, по 5 в день.\n!!Не добавляй -ed!!: не goed.",
               "worked_example": {
                 "title": "Как сказать: «Я ходил в парк» (go — идти)?",
                 "steps": [
@@ -2327,7 +2463,40 @@
                   "Вторая форма (V2) глагола go — ==went==.",
                   "Пишем: ++I went to the park++.",
                   "Ещё примеры: ++Elfin drank orange juice.++ ++The friends had a lot of fun.++"
-                ]
+                ],
+                "hook": "Go → went?! У некоторых глаголов «секретная» форма прошлого.",
+                "simpler": {
+                  "analogy": "Неправильные глаголы — как персонажи со скином: в прошлом у них совсем другой облик. go надевает «скин» went.",
+                  "goal": "Цель: Past Simple неправильных глаголов (irregular verbs, V2)",
+                  "cheat": "go → went.",
+                  "trap": "Не добавляй -ed",
+                  "check": {
+                    "q": "I … to the park (парк) last summer (прошлым летом).",
+                    "a": "went",
+                    "why": "go (идти) — неправильный: went."
+                  }
+                },
+                "deeper": {
+                  "rule": "У неправильных глаголов в ==Past Simple== особая форма ==V2== — её нужно запомнить.\nПримеры: ++go → went++, ++have → had++, ++drink → drank++, ++see → saw++, ++take → took++, ++eat → ate++, ++come → came++.\nФорма одинакова для всех лиц: ++I went, she went, they went++.",
+                  "examples": [
+                    {
+                      "q": "Как НЕЛЬЗЯ сказать Past Simple от go (идти)?",
+                      "a": "He goed to town.",
+                      "why": "++Go++ — неправильный, goed не существует. Нужно went."
+                    },
+                    {
+                      "q": "Напиши V2 (Past Simple) глагола go (идти).",
+                      "a": "went",
+                      "why": "++go++ — went."
+                    },
+                    {
+                      "q": "Напиши V2 глагола see (видеть).",
+                      "a": "saw",
+                      "why": "++see++ — saw."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -2354,7 +2523,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "go (идти) — неправильный: went."
+                        "text": "++go (идти)++ — неправильный: went."
                       }
                     ]
                   },
@@ -2626,7 +2795,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Go — неправильный, goed не существует. Нужно went."
+                        "text": "++Go++ — неправильный, goed не существует. Нужно went."
                       }
                     ]
                   },
@@ -2646,7 +2815,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "go — went."
+                        "text": "++go++ — went."
                       }
                     ]
                   },
@@ -2667,7 +2836,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "see — saw."
+                        "text": "++see++ — saw."
                       }
                     ]
                   },
@@ -2783,7 +2952,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Если есть -ed — скорее правильный; went/saw/drank — неправильные."
+                        "text": "++Если есть -ed++ — скорее правильный; went/saw/drank — неправильные."
                       }
                     ]
                   },
@@ -2866,7 +3035,8 @@
               ],
               "prerequisites": [
                 "en.gr.past_regular"
-              ]
+              ],
+              "description": "==Неправильные== глаголы имеют **свою** форму прошлого (V2). Их **запоминаем**."
             }
           ]
         }
@@ -3102,7 +3272,7 @@
               "key": "en.gr.past_did",
               "title": "Past Simple: didn’t и вопросы Did…?",
               "order": 5,
-              "rule_card": "Отрицание в Past Simple (кроме to be): ==did not + V== (инфинитив). ==did not = didn’t==.\nПримеры: ++I didn’t wear jeans.++ ++They didn’t live in houses.++\n!!После didn’t глагол без -ed и не в форме V2!!: ++didn’t go++, а не didn’t went. Вопрос: ==Did I/he/she/we/you/they + V…?== ++Did you go to the country? Yes, I did. / No, I didn’t.++",
+              "rule_card": "Нет: ++I didn't go.++\nВопрос: ++Did you go?++ — ++Yes, I did. / No, I didn't.++\n!!После did — без -ed и без V2!!: не didn't went.",
               "worked_example": {
                 "title": "Как сказать «Я не ходил в деревню» и спросить «Ты ходил?»",
                 "steps": [
@@ -3110,7 +3280,40 @@
                   "Вопрос: ==Did + you + go…?== → ++Did you go to the country?++",
                   "Краткий ответ: ++Yes, I did. / No, I didn’t.++",
                   "!!Не пиши didn’t went и Did you went!! — после did только инфинитив."
-                ]
+                ],
+                "hook": "I didn't went? Нет! Есть одна ловушка — сейчас покажу.",
+                "simpler": {
+                  "analogy": "did — как «машина времени»: она уже переносит в прошлое, поэтому глагол после неё снова обычный.",
+                  "goal": "Цель: Past Simple: didn’t и вопросы Did…?",
+                  "cheat": "Слышно Did you go…",
+                  "trap": "После did — без -ed и без V2",
+                  "check": {
+                    "q": "I … go to the country (в деревню).",
+                    "a": "didn't",
+                    "why": "Отрицание Past Simple — didn’t + инфинитив (V)."
+                  }
+                },
+                "deeper": {
+                  "rule": "Отрицание в Past Simple (кроме to be): ==did not + V== (инфинитив). ==did not = didn’t==.\nПримеры: ++I didn’t wear jeans.++ ++They didn’t live in houses.++\n!!После didn’t глагол без -ed и не в форме V2!!: ++didn’t go++, а не didn’t went. Вопрос: ==Did I/he/she/we/you/they + V…?== ++Did you go to the country? Yes, I did. / No, I didn’t.++",
+                  "examples": [
+                    {
+                      "q": "She didn't … jeans (джинсы).",
+                      "a": "wear",
+                      "why": "После didn’t ставим инфинитив wear, не wore."
+                    },
+                    {
+                      "q": "He didn't … to the museum (музей).",
+                      "a": "go",
+                      "why": "didn’t + go, не went."
+                    },
+                    {
+                      "q": "Какое предложение верное?",
+                      "a": "I didn't go to the cinema.",
+                      "why": "++После didn’t++ — инфинитив go."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -3137,7 +3340,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Отрицание Past Simple — didn’t + инфинитив (V)."
+                        "text": "++Отрицание Past Simple++ — didn’t + инфинитив (V)."
                       }
                     ]
                   },
@@ -3375,7 +3578,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "После didn’t — инфинитив go."
+                        "text": "++После didn’t++ — инфинитив go."
                       }
                     ]
                   },
@@ -3429,7 +3632,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Watch — смысловой глагол, не to be → didn’t."
+                        "text": "++Watch++ — смысловой глагол, не to be → didn’t."
                       }
                     ]
                   },
@@ -3451,7 +3654,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "like — смысловой глагол → Did you like…?"
+                        "text": "++like++ — смысловой глагол → Did you like…?"
                       }
                     ]
                   },
@@ -3550,7 +3753,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "did / didn’t — вспомогательный глагол Past Simple."
+                        "text": "++did / didn’t++ — вспомогательный глагол Past Simple."
                       }
                     ]
                   },
@@ -3635,13 +3838,14 @@
               ],
               "prerequisites": [
                 "en.gr.past_irregular"
-              ]
+              ],
+              "description": "Нет и вопрос в прошлом: ==didn't / Did== + **обычная форма** глагола."
             },
             {
               "key": "en.gr.past_wh",
               "title": "Past Simple: специальные вопросы (Wh-questions)",
               "order": 6,
-              "rule_card": "Специальный вопрос в Past Simple: ==вопросительное слово + did + подлежащее + V== (инфинитив).\nПримеры: ++What did you do?++ (Что ты делал?) ++Where did she go?++ (Куда она пошла?) ++Why did they make a fire?++\nВопросительные слова: what, where, when, who, why, how. !!Для to be вспомогательный did не нужен!!: ++Where were you?++",
+              "rule_card": "==Wh + did + подлежащее + V?==\n++Where did you go?++ ++What did she buy?++\nwhere — где/куда, when — когда, what — что, who — кто, why — почему.",
               "worked_example": {
                 "title": "Как спросить: «Что она делала утром?»",
                 "steps": [
@@ -3649,7 +3853,40 @@
                   "Схема: ==What + did + she + do== (инфинитив).",
                   "Пишем: ++What did she do in the morning?++",
                   "!!Так нельзя!!: What did she did? и What she did?"
-                ]
+                ],
+                "hook": "Where did you go? What did you see? Задаём вопросы, как журналист!",
+                "simpler": {
+                  "analogy": "Схема вопроса — как формула: Вопрос-слово + did + you + go? Подставляй разные слова — и вопрос готов.",
+                  "goal": "Цель: Past Simple: специальные вопросы (Wh-questions)",
+                  "cheat": "did + make, не made.",
+                  "trap": "«… did you do in the morning (утром)?» — легко выбрать «Where (где)», а верно ++What (что)++.",
+                  "check": {
+                    "q": "… did you do in the morning (утром)?",
+                    "a": "What (что)",
+                    "why": "Спрашиваем о действии — What did you do?"
+                  }
+                },
+                "deeper": {
+                  "rule": "Специальный вопрос в Past Simple: ==вопросительное слово + did + подлежащее + V== (инфинитив).\nПримеры: ++What did you do?++ (Что ты делал?) ++Where did she go?++ (Куда она пошла?) ++Why did they make a fire?++\nВопросительные слова: what, where, when, who, why, how. !!Для to be вспомогательный did не нужен!!: ++Where were you?++",
+                  "examples": [
+                    {
+                      "q": "Who … a fire in the cave? — The woman (женщина).",
+                      "a": "made",
+                      "why": "++Когда who (кто)++ — подлежащее, вопрос: Who made a fire? (без did)."
+                    },
+                    {
+                      "q": "What did he … in the cave (пещера)?",
+                      "a": "do",
+                      "why": "++После did++ — инфинитив do."
+                    },
+                    {
+                      "q": "Where did they … a fire?",
+                      "a": "make",
+                      "why": "did + make, не made."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -3676,7 +3913,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Спрашиваем о действии — What did you do?"
+                        "text": "++Спрашиваем о действии++ — What did you do?"
                       }
                     ]
                   },
@@ -3710,7 +3947,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Ответ — место → Where (где/куда)."
+                        "text": "++Ответ++ — место → Where (где/куда)."
                       }
                     ]
                   },
@@ -3778,7 +4015,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Ответ — время → When."
+                        "text": "++Ответ++ — время → When."
                       }
                     ]
                   },
@@ -3812,7 +4049,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "После did — инфинитив do."
+                        "text": "++После did++ — инфинитив do."
                       }
                     ]
                   },
@@ -3934,7 +4171,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Ответ — место → Where."
+                        "text": "++Ответ++ — место → Where."
                       }
                     ]
                   },
@@ -3956,7 +4193,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "do — смысловой глагол → did."
+                        "text": "++do++ — смысловой глагол → did."
                       }
                     ]
                   },
@@ -4060,7 +4297,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "How — как; who — кто."
+                        "text": "++How++ — как; who — кто."
                       }
                     ]
                   },
@@ -4191,10 +4428,10 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Если who — подлежащее, did часто не ставят: Who made a fire?"
+                        "text": "++Если who++ — подлежащее, did часто не ставят: Who made a fire?"
                       }
                     ],
-                    "explain": "Когда who (кто) — подлежащее, вопрос: Who made a fire? (без did)."
+                    "explain": "++Когда who (кто)++ — подлежащее, вопрос: Who made a fire? (без did)."
                   },
                   "answer": {
                     "correct": [
@@ -4205,7 +4442,8 @@
               ],
               "prerequisites": [
                 "en.gr.past_did"
-              ]
+              ],
+              "description": "Вопрос-слово ==Where / What / When / Who== + ==did== + кто + глагол."
             }
           ]
         }
@@ -4460,7 +4698,7 @@
               "key": "en.gr.object_pronouns",
               "title": "Object pronouns (me, him, her, us, them) — объектные местоимения",
               "order": 1,
-              "rule_card": "==Object pronouns== — форма местоимения после глагола или предлога.\nЗапомни пары: I → ==me==, you → ==you==, he → ==him==, she → ==her==, it → ==it==, we → ==us==, they → ==them==.\nПример: ++I like comedies. I love them.++ !!Нельзя: I love they!!",
+              "rule_card": "I → ==me==, he → ==him==, she → ==her==, we → ==us==, they → ==them==.\n++Help me!++ ++I like him.++ ++Look at them.++",
               "worked_example": {
                 "title": "Как заменить comedies в фразе I love ___?",
                 "steps": [
@@ -4468,7 +4706,40 @@
                   "Comedies = they. Объектная форма — ==them== (их).",
                   "Пишем: ++I love them++. (Я их обожаю.)",
                   "!!Нельзя сказать I love they!!"
-                ]
+                ],
+                "hook": "I like he? Нет! Правильно — I like him.",
+                "simpler": {
+                  "analogy": "I, he, she — «главные» (делают действие). me, him, her — «получатели» (с ними что-то делают).",
+                  "goal": "Цель: Object pronouns (me, him, her, us, them) — объектные местоимения",
+                  "cheat": "he → him.",
+                  "trap": "пары: I → me, you → you, he → him, she → her, it → it, we → us, they → them",
+                  "check": {
+                    "q": "I like comedies (комедии). I love ….",
+                    "a": "them",
+                    "why": "They → them (их) после глагола love."
+                  }
+                },
+                "deeper": {
+                  "rule": "==Object pronouns== — форма местоимения после глагола или предлога.\nЗапомни пары: I → ==me==, you → ==you==, he → ==him==, she → ==her==, it → ==it==, we → ==us==, they → ==them==.\nПример: ++I like comedies. I love them.++ !!Нельзя: I love they!!",
+                  "examples": [
+                    {
+                      "q": "Впиши объектное местоимение для they (они): I see ….",
+                      "a": "them",
+                      "why": "they → them."
+                    },
+                    {
+                      "q": "Впиши объектное местоимение для he (он): I know ….",
+                      "a": "him",
+                      "why": "he → him."
+                    },
+                    {
+                      "q": "The reporter asked … some questions. (они — Moldy and Rotty)",
+                      "a": "them",
+                      "why": "++После asked++ — them (их)."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -4631,7 +4902,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "После to — me (мне)."
+                        "text": "++После to++ — me (мне)."
                       }
                     ]
                   },
@@ -4665,7 +4936,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Films — множественное число → them."
+                        "text": "++Films++ — множественное число → them."
                       }
                     ]
                   },
@@ -4699,7 +4970,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Bag — единственное число, it."
+                        "text": "++Bag++ — единственное число, it."
                       }
                     ]
                   },
@@ -4733,7 +5004,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "После love — them."
+                        "text": "++После love++ — them."
                       }
                     ]
                   },
@@ -4767,7 +5038,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "После at — us."
+                        "text": "++После at++ — us."
                       }
                     ]
                   },
@@ -4924,7 +5195,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "I/he/we — подлежащие; me/him/us — объектные."
+                        "text": "++I/he/we++ — подлежащие; me/him/us — объектные."
                       }
                     ]
                   },
@@ -5002,7 +5273,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "После asked — them (их)."
+                        "text": "++После asked++ — them (их)."
                       }
                     ]
                   },
@@ -5012,13 +5283,14 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "После глагола или предлога: ==me, you, him, her, it, us, them==."
             },
             {
               "key": "en.gr.adverbs_freq",
               "title": "Adverbs of frequency (always, often, sometimes, rarely, never)",
               "order": 2,
-              "rule_card": "Наречия частотности: ==always== (всегда), ==often== (часто), ==sometimes== (иногда), ==rarely== (редко), ==never== (никогда).\nМесто: **после** am/is/are и **перед** смысловым глаголом: ++I always watch the news.++ ++She is always happy.++\nШкала от «всегда» к «никогда»: always — often — sometimes — rarely — never.",
+              "rule_card": "++I always get up at 7.++\n++She never eats meat.++\nС to be — **после**: ++He is often late.++\n==always > usually > often > sometimes > rarely > never==",
               "worked_example": {
                 "title": "Как сказать: «Я всегда смотрю новости»?",
                 "steps": [
@@ -5026,7 +5298,40 @@
                   "Ставим always **перед** глаголом watch.",
                   "Пишем: ++I always watch the news++.",
                   "Порядок по частоте: always — often — sometimes — rarely — never."
-                ]
+                ],
+                "hook": "Как часто ты играешь в игры? always, often или never?",
+                "simpler": {
+                  "analogy": "Шкала: always 100% → usually → often → sometimes → rarely → never 0%. Как батарейка заряда.",
+                  "goal": "Цель: Adverbs of frequency (always, often, sometimes, rarely, never)",
+                  "cheat": "Ни разу = never.",
+                  "trap": "«I … watch the news (новости). (каждый день)» — легко выбрать «never (никогда)», а верно ++always (всегда)++.",
+                  "check": {
+                    "q": "I … watch the news (новости). (каждый день)",
+                    "a": "always (всегда)",
+                    "why": "Каждый день = always."
+                  }
+                },
+                "deeper": {
+                  "rule": "Наречия частотности: ==always== (всегда), ==often== (часто), ==sometimes== (иногда), ==rarely== (редко), ==never== (никогда).\nМесто: **после** am/is/are и **перед** смысловым глаголом: ++I always watch the news.++ ++She is always happy.++\nШкала от «всегда» к «никогда»: always — often — sometimes — rarely — never.",
+                  "examples": [
+                    {
+                      "q": "Где стоит наречие частотности со смысловым глаголом watch (смотреть)?",
+                      "a": "I always watch the news.",
+                      "why": "++Наречие++ — перед смысловым глаголом."
+                    },
+                    {
+                      "q": "Где стоит наречие с глаголом to be (быть)?",
+                      "a": "She is always happy.",
+                      "why": "С am/is/are наречие после to be."
+                    },
+                    {
+                      "q": "Впиши наречие «никогда»: I … eat crisps (чипсы) at night.",
+                      "a": "never",
+                      "why": "++never++ — никогда."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -5121,7 +5426,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Часто — often."
+                        "text": "++Часто++ — often."
                       }
                     ]
                   },
@@ -5223,7 +5528,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Наречие — перед смысловым глаголом."
+                        "text": "++Наречие++ — перед смысловым глаголом."
                       }
                     ]
                   },
@@ -5359,7 +5664,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "rarely — редко."
+                        "text": "++rarely++ — редко."
                       }
                     ]
                   },
@@ -5382,7 +5687,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "never — никогда."
+                        "text": "++never++ — никогда."
                       }
                     ]
                   },
@@ -5403,7 +5708,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "always — всегда."
+                        "text": "++always++ — всегда."
                       }
                     ]
                   },
@@ -5452,7 +5757,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "always и often — частые действия."
+                        "text": "++always и often++ — частые действия."
                       }
                     ]
                   },
@@ -5572,13 +5877,14 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "Слова частоты ставим **перед глаголом**: I ==often== play. Но **после** am/is/are."
             },
             {
               "key": "en.gr.telling_time",
               "title": "What time is it? (Который час?) — o'clock, half past, quarter past/to",
               "order": 3,
-              "rule_card": "Спрашиваем время так: ==What time is it?==\nРовно: ++It's five o'clock++ (5:00). Половина: ++It's half past five++ (5:30). Четверть после: ++It's quarter past three++ (3:15). Без четверти: ++It's quarter to two++ (1:45).\nПредлоги: **at** five o'clock; **past** — half past two; **to** — quarter to two.",
+              "rule_card": "7:00 — ++seven o'clock++.\n7:30 — ++half past seven++.\n7:15 — ++quarter past seven++.\n7:45 — ++quarter to eight++.\n7:10 — ++ten past seven++.",
               "worked_example": {
                 "title": "Как сказать 5:30?",
                 "steps": [
@@ -5586,7 +5892,40 @@
                   "30 минут — это ==half past== (половина после текущего часа).",
                   "Говорим: ++It's half past five++.",
                   "Ещё: 5:00 = ++five o'clock++; 5:15 = ++quarter past five++; 5:45 = ++quarter to six++."
-                ]
+                ],
+                "hook": "Который час? Говорим по-английски, как в Лондоне!",
+                "simpler": {
+                  "analogy": "Циферблат делим пополам: правая половина — «past» (после), левая — «to» (до следующего часа).",
+                  "goal": "Цель: What time is it? (Который час?) — o'clock, half past, quarter past/to",
+                  "cheat": "at half past five.",
+                  "trap": "«5:00 — It's five ….» — легко выбрать «half past», а верно ++o'clock (ровно)++.",
+                  "check": {
+                    "q": "5:00 — It's five ….",
+                    "a": "o'clock (ровно)",
+                    "why": "Ровное время — o'clock."
+                  }
+                },
+                "deeper": {
+                  "rule": "Спрашиваем время так: ==What time is it?==\nРовно: ++It's five o'clock++ (5:00). Половина: ++It's half past five++ (5:30). Четверть после: ++It's quarter past three++ (3:15). Без четверти: ++It's quarter to two++ (1:45).\nПредлоги: **at** five o'clock; **past** — half past two; **to** — quarter to two.",
+                  "examples": [
+                    {
+                      "q": "Как сказать 4:45?",
+                      "a": "It's quarter to five.",
+                      "why": "4:45 — quarter to five."
+                    },
+                    {
+                      "q": "Впиши слово: It's … past five. (5:30)",
+                      "a": "half",
+                      "why": "5:30 = half past five."
+                    },
+                    {
+                      "q": "Впиши слово: It's quarter … two. (1:45)",
+                      "a": "to",
+                      "why": "++Без четверти++ — quarter to."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -5613,7 +5952,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Ровное время — o'clock."
+                        "text": "++Ровное время++ — o'clock."
                       }
                     ]
                   },
@@ -5647,7 +5986,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "30 минут — half past."
+                        "text": "++30 минут++ — half past."
                       }
                     ]
                   },
@@ -5681,7 +6020,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "15 минут — quarter past."
+                        "text": "++15 минут++ — quarter past."
                       }
                     ]
                   },
@@ -5851,7 +6190,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "15 минут после семи — quarter past seven."
+                        "text": "++15 минут после семи++ — quarter past seven."
                       }
                     ]
                   },
@@ -5892,7 +6231,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Без четверти — quarter to."
+                        "text": "++Без четверти++ — quarter to."
                       }
                     ]
                   },
@@ -5949,7 +6288,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "past — после часа; to — до следующего часа."
+                        "text": "++past++ — после часа; to — до следующего часа."
                       }
                     ]
                   },
@@ -6099,7 +6438,8 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "==o'clock== — ровно, ==half past== — половина, ==quarter past / to== — четверть после / до."
             }
           ]
         }
@@ -6314,6 +6654,598 @@
               "example": "Christmas is in December.",
               "example_translation": "Рождество бывает в декабре.",
               "order": 18
+            }
+          ]
+        },
+        {
+          "key": "en.u4.grammar",
+          "title": "Грамматика юнита 4: in / on / at",
+          "order": 2,
+          "textbook_refs": [
+            "Unit 4, Grammar secret"
+          ],
+          "keywords": [
+            "in",
+            "on",
+            "at",
+            "Christmas"
+          ],
+          "synonyms": [],
+          "skills": [
+            {
+              "key": "en.gr.time_prep",
+              "title": "in / on / at со временем и праздниками",
+              "order": 0,
+              "description": "==on== — с днём и датой, ==in== — с месяцем и годом, ==at== — с праздником и временем.",
+              "rule_card": "==in== ++November, in 2026, in winter++.\n==on== ++Monday, on New Year's Day, on 1st January++.\n==at== ++Christmas, at Easter, at 7 o'clock++.\n!!on New Year's Day, но at New Year!!",
+              "worked_example": {
+                "title": "Как сказать «в понедельник», «в мае» и «в 5 часов»?",
+                "steps": [
+                  "Понедельник — это **день** → ==on Monday==.",
+                  "Май — это **месяц** → ==in May==.",
+                  "5 часов — это **точка** на часах → ==at 5 o'clock==."
+                ],
+                "hook": "Когда твой праздник? on, in или at — у каждого свой случай!",
+                "simpler": {
+                  "analogy": "Пирамида: in — большое (месяц, год), on — поменьше (день), at — точка (время, праздник).",
+                  "goal": "Цель: in / on / at со временем и праздниками",
+                  "cheat": "Месяц → ==in==.",
+                  "trap": "on New Year's Day, но at New Year",
+                  "check": {
+                    "q": "My birthday is … May.",
+                    "a": "in",
+                    "why": "Месяц — in May."
+                  }
+                },
+                "deeper": {
+                  "rule": "==in== ++November, in 2026, in winter, in the morning++.\n==on== ++Monday, on New Year's Day, on 1st January, on my birthday++.\n==at== ++Christmas, at Easter, at 7 o'clock, at night++.\n!!on New Year's Day, но at New Year!!",
+                  "examples": [
+                    {
+                      "q": "We go to the cinema … the evening.",
+                      "a": "in",
+                      "why": "++in the evening++ — вечером. Но: !!at night!!."
+                    },
+                    {
+                      "q": "Owls hunt … night.",
+                      "a": "at",
+                      "why": "Запомни: ++at night++ — ночью."
+                    },
+                    {
+                      "q": "Which is correct?",
+                      "a": "on my birthday",
+                      "why": "++on my birthday++ — в мой день рождения."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
+              },
+              "exercises": [
+                {
+                  "key": "en.gr.tp.ex1",
+                  "type": "fill_blank_choice",
+                  "difficulty": 1,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "My birthday is ___ May.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Месяц → ==in==."
+                      }
+                    ],
+                    "explain": "Месяц — ++in May++."
+                  },
+                  "answer": {
+                    "correct": [
+                      "a"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex2",
+                  "type": "fill_blank_choice",
+                  "difficulty": 1,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "We have English ___ Monday.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "День недели → ==on==."
+                      }
+                    ],
+                    "explain": "День недели — ++on Monday++."
+                  },
+                  "answer": {
+                    "correct": [
+                      "b"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex3",
+                  "type": "fill_blank_choice",
+                  "difficulty": 1,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "The party starts ___ 5 o'clock.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Точное время → ==at==."
+                      }
+                    ],
+                    "explain": "Время — ++at 5 o'clock++."
+                  },
+                  "answer": {
+                    "correct": [
+                      "c"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex4",
+                  "type": "fill_blank_choice",
+                  "difficulty": 1,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "We give presents ___ Christmas.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Праздник целиком → ==at==."
+                      }
+                    ],
+                    "explain": "++at Christmas++ — на Рождество."
+                  },
+                  "answer": {
+                    "correct": [
+                      "c"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex5",
+                  "type": "fill_blank_choice",
+                  "difficulty": 1,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "It snows ___ winter.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Время года → ==in==."
+                      }
+                    ],
+                    "explain": "++in winter++ — зимой."
+                  },
+                  "answer": {
+                    "correct": [
+                      "a"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex6",
+                  "type": "fill_blank_choice",
+                  "difficulty": 1,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "My cousin was born ___ 2015.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Год → ==in==."
+                      }
+                    ],
+                    "explain": "Год — ++in 2015++."
+                  },
+                  "answer": {
+                    "correct": [
+                      "a"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex7",
+                  "type": "fill_blank_choice",
+                  "difficulty": 1,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "We celebrate ___ New Year's Day.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Конкретный день праздника (Day) → ==on==."
+                      }
+                    ],
+                    "explain": "++on New Year's Day++ — это день, поэтому on."
+                  },
+                  "answer": {
+                    "correct": [
+                      "b"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex8",
+                  "type": "fill_blank_choice",
+                  "difficulty": 2,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "Mum's birthday is ___ 8th March.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Дата → ==on==."
+                      }
+                    ],
+                    "explain": "Дата — ++on 8th March++."
+                  },
+                  "answer": {
+                    "correct": [
+                      "b"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex9",
+                  "type": "fill_blank_choice",
+                  "difficulty": 2,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "We decorate the tree ___ December.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Месяц → ==in==."
+                      }
+                    ],
+                    "explain": "++in December++."
+                  },
+                  "answer": {
+                    "correct": [
+                      "a"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex10",
+                  "type": "fill_blank_choice",
+                  "difficulty": 2,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "Children get chocolate eggs ___ Easter.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Праздник → ==at==."
+                      }
+                    ],
+                    "explain": "++at Easter++ — на Пасху."
+                  },
+                  "answer": {
+                    "correct": [
+                      "c"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex11",
+                  "type": "single_choice",
+                  "difficulty": 2,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "Which is correct?",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "on Sunday"
+                      },
+                      {
+                        "id": "b",
+                        "text": "in Sunday"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at Sunday"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "День недели → on."
+                      }
+                    ],
+                    "explain": "Правильно: ++on Sunday++."
+                  },
+                  "answer": {
+                    "correct": [
+                      "a"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex12",
+                  "type": "single_choice",
+                  "difficulty": 2,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "Which is correct?",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in 7 o'clock"
+                      },
+                      {
+                        "id": "b",
+                        "text": "at 7 o'clock"
+                      },
+                      {
+                        "id": "c",
+                        "text": "on 7 o'clock"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Время на часах → at."
+                      }
+                    ],
+                    "explain": "Правильно: ++at 7 o'clock++."
+                  },
+                  "answer": {
+                    "correct": [
+                      "b"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex13",
+                  "type": "fill_blank_choice",
+                  "difficulty": 3,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "We go to the cinema ___ the evening.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Часть дня → ==in the morning / in the evening==."
+                      }
+                    ],
+                    "explain": "++in the evening++ — вечером. Но: !!at night!!."
+                  },
+                  "answer": {
+                    "correct": [
+                      "a"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex14",
+                  "type": "fill_blank_choice",
+                  "difficulty": 3,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "Owls hunt ___ night.",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in"
+                      },
+                      {
+                        "id": "b",
+                        "text": "on"
+                      },
+                      {
+                        "id": "c",
+                        "text": "at"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "Исключение: ==at night==."
+                      }
+                    ],
+                    "explain": "Запомни: ++at night++ — ночью."
+                  },
+                  "answer": {
+                    "correct": [
+                      "c"
+                    ]
+                  }
+                },
+                {
+                  "key": "en.gr.tp.ex15",
+                  "type": "single_choice",
+                  "difficulty": 3,
+                  "est_seconds": 30,
+                  "payload": {
+                    "prompt": "Which is correct?",
+                    "options": [
+                      {
+                        "id": "a",
+                        "text": "in my birthday"
+                      },
+                      {
+                        "id": "b",
+                        "text": "at my birthday"
+                      },
+                      {
+                        "id": "c",
+                        "text": "on my birthday"
+                      }
+                    ],
+                    "hints": [
+                      {
+                        "level": 1,
+                        "text": "++«Мой день рождения»++ — это день → on."
+                      }
+                    ],
+                    "explain": "++on my birthday++ — в мой день рождения."
+                  },
+                  "answer": {
+                    "correct": [
+                      "c"
+                    ]
+                  }
+                }
+              ]
             }
           ]
         }
@@ -6588,15 +7520,48 @@
               "key": "en.gr.countable_some_any",
               "title": "Countable / uncountable, there is/are, some / any / no",
               "order": 1,
-              "rule_card": "==Исчисляемые== слова можно посчитать: ++a sandwich, two sandwiches++. ==Неисчисляемые== — нет: ++some jam, some juice, some milk++ (без a/an).\nThere is a sweet. There are some sweets. В утверждении — ==some==, в вопросе и отрицании — ==any==.\nПримеры: ++Is there any food in the fridge?++ ++There aren't any apples.++ ++There's no sweet.++",
+              "rule_card": "++There is some milk.++ ++There are some apples.++\nВопрос / нет: ++Is there any juice?++ ++There aren't any eggs.++\n==no== = not any: ++There is no bread.++",
               "worked_example": {
                 "title": "Как спросить: «В холодильнике есть яблоки?»",
                 "steps": [
-                  "Яблоки (apples) — исчисляемые, множественное число.",
+                  "++Яблоки (apples)++ — исчисляемые, множественное число.",
                   "Вопрос: ++Are there any apples in the fridge?++",
                   "Утверждение: ++There are some apples.++ Отрицание: ++There aren't any apples.++",
                   "Для неисчисляемого food: ++Is there any food?++ ++There is some food.++"
-                ]
+                ],
+                "hook": "Can you count milk? Нет! А apples — да. Вот в чём разница.",
+                "simpler": {
+                  "analogy": "Исчисляемое — можно посчитать по штукам (apples). Неисчисляемое — только «немного» (milk, water).",
+                  "goal": "Цель: Countable / uncountable, there is/are, some / any / no",
+                  "cheat": "Вопрос → any.",
+                  "trap": "«I'd like … sandwich (бутерброд).» — легко выбрать «some», а верно ++a++.",
+                  "check": {
+                    "q": "I'd like … sandwich (бутерброд).",
+                    "a": "a",
+                    "why": "Один исчисляемый — a sandwich."
+                  }
+                },
+                "deeper": {
+                  "rule": "==Исчисляемые== слова можно посчитать: ++a sandwich, two sandwiches++. ==Неисчисляемые== — нет: ++some jam, some juice, some milk++ (без a/an).\nThere is a sweet. There are some sweets. В утверждении — ==some==, в вопросе и отрицании — ==any==.\nПримеры: ++Is there any food in the fridge?++ ++There aren't any apples.++ ++There's no sweet.++",
+                  "examples": [
+                    {
+                      "q": "Выбери верное предложение.",
+                      "a": "There is some jam in the fridge.",
+                      "why": "Jam неисчисляемое: there is some jam."
+                    },
+                    {
+                      "q": "Впиши some или any: We have … bread (хлеб) at home.",
+                      "a": "some",
+                      "why": "Утверждение → some."
+                    },
+                    {
+                      "q": "Впиши some или any: Have we got … milk (молоко)?",
+                      "a": "any",
+                      "why": "Вопрос → any."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -6623,7 +7588,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Один исчисляемый — a sandwich."
+                        "text": "++Один исчисляемый++ — a sandwich."
                       }
                     ]
                   },
@@ -6657,7 +7622,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Jam — неисчисляемое: some jam."
+                        "text": "++Jam++ — неисчисляемое: some jam."
                       }
                     ]
                   },
@@ -6759,7 +7724,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "В отрицании — any."
+                        "text": "++В отрицании++ — any."
                       }
                     ]
                   },
@@ -6793,7 +7758,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "A sweet — единственное число: There is."
+                        "text": "++A sweet++ — единственное число: There is."
                       }
                     ]
                   },
@@ -6827,7 +7792,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Sweets — множественное: There are."
+                        "text": "++Sweets++ — множественное: There are."
                       }
                     ]
                   },
@@ -7058,7 +8023,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "some — в утверждении, any — в вопросе и отрицании."
+                        "text": "++some++ — в утверждении, any — в вопросе и отрицании."
                       }
                     ]
                   },
@@ -7140,20 +8105,54 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "==some== — в утверждениях, ==any== — в вопросах и с not, ==no== — «нисколько»."
             },
             {
               "key": "en.gr.much_many",
               "title": "a lot of, much, many (много)",
               "order": 2,
-              "rule_card": "==A lot of== (много) подходит и к исчисляемым, и к неисчисляемым: ++a lot of vegetables++, ++a lot of fruit++.\n==Many== — с исчисляемыми: ++How many apples?++ ==Much== — с неисчисляемыми: ++How much juice?++\nВ утверждениях чаще говорят a lot of, а much/many — в вопросах и отрицаниях.",
+              "rule_card": "++How many apples?++ ++How much water?++\n++a lot of friends / a lot of time++.\nmuch и many чаще в **вопросах и отрицаниях**.",
               "worked_example": {
                 "title": "Как сказать: «Тебе следует есть много овощей, но не много чипсов»?",
                 "steps": [
                   "Совет про овощи: ++You should eat a lot of vegetables++.",
                   "Crisps (чипсы) исчисляемые → ==many==: ++You shouldn't eat many crisps++.",
                   "Ice cream неисчисляемое → ==much==: ++You shouldn't eat much ice cream++."
-                ]
+                ],
+                "hook": "Много яблок и много воды — по-английски это разные слова!",
+                "simpler": {
+                  "analogy": "Можно сосчитать? — many. Нельзя? — much. Не уверен? — a lot of спасёт всегда.",
+                  "goal": "Цель: a lot of, much, many (много)",
+                  "cheat": "A lot of подходит всегда.",
+                  "trap": "«You should eat … vegetables (овощи).» — легко выбрать «much», а верно ++a lot of (много)++.",
+                  "check": {
+                    "q": "You should eat … vegetables (овощи).",
+                    "a": "a lot of (много)",
+                    "why": "A lot of подходит всегда."
+                  }
+                },
+                "deeper": {
+                  "rule": "==A lot of== (много) подходит и к исчисляемым, и к неисчисляемым: ++a lot of vegetables++, ++a lot of fruit++.\n==Many== — с исчисляемыми: ++How many apples?++ ==Much== — с неисчисляемыми: ++How much juice?++\nВ утверждениях чаще говорят a lot of, а much/many — в вопросах и отрицаниях.",
+                  "examples": [
+                    {
+                      "q": "Выбери верное предложение.",
+                      "a": "How much milk have we got?",
+                      "why": "Milk неисчисляемое → much."
+                    },
+                    {
+                      "q": "Впиши much или many: How … sandwiches (бутерброды) would you like?",
+                      "a": "many",
+                      "why": "Sandwiches исчисляемые → many."
+                    },
+                    {
+                      "q": "Впиши much или many: How … water (вода) should I drink?",
+                      "a": "much",
+                      "why": "Water неисчисляемое → much."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -7214,7 +8213,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Apples — исчисляемые: How many…?"
+                        "text": "++Apples++ — исчисляемые: How many…?"
                       }
                     ]
                   },
@@ -7384,7 +8383,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Apples — How many; juice — How much."
+                        "text": "++Apples++ — How many; juice — How much."
                       }
                     ]
                   },
@@ -7581,7 +8580,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "a lot of — универсальное «много»."
+                        "text": "++a lot of++ — универсальное «много»."
                       }
                     ]
                   },
@@ -7619,7 +8618,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Juice — much, не many."
+                        "text": "++Juice++ — much, не many."
                       }
                     ]
                   },
@@ -7700,13 +8699,14 @@
               ],
               "prerequisites": [
                 "en.gr.countable_some_any"
-              ]
+              ],
+              "description": "==many== — для **штучного** (apples), ==much== — для **нештучного** (water). ==a lot of== — для всего."
             },
             {
               "key": "en.gr.should",
               "title": "should / shouldn’t — совет (advice)",
               "order": 3,
-              "rule_card": "==Should== — это мягкий **совет**, а не строгий приказ: ++You should stay in bed++.\nОтрицание: ==should not = shouldn’t==: ++You shouldn’t go to work++.\nПосле should идёт инфинитив **без to**: ++should go, should eat++. Форма одна для всех лиц.",
+              "rule_card": "++You should go to bed early.++\n++You shouldn't eat a lot of sweets.++\nПосле should — **обычный глагол** без to.",
               "worked_example": {
                 "title": "Какой совет дать при головной боли (a headache)?",
                 "steps": [
@@ -7714,7 +8714,40 @@
                   "Можно сказать: ++You should stay in bed++.",
                   "И ещё: ++You shouldn’t play computer games++.",
                   "Полезный совет: ++You should go to the doctor++ (врач)."
-                ]
+                ],
+                "hook": "Болит голова? Что тебе посоветовать? You should…",
+                "simpler": {
+                  "analogy": "should — как добрый друг-советчик: «You should drink water». Не приказывает, а советует.",
+                  "goal": "Цель: should / shouldn’t — совет (advice)",
+                  "cheat": "should + eat (без to).",
+                  "trap": "«You … stay in bed (оставаться в постели). (совет при болезни)» — легко выбрать «mustn’t», а верно ++should (следует)++.",
+                  "check": {
+                    "q": "You … stay in bed (оставаться в постели). (совет при болезни)",
+                    "a": "should (следует)",
+                    "why": "Полезный совет — should."
+                  }
+                },
+                "deeper": {
+                  "rule": "==Should== — это мягкий **совет**, а не строгий приказ: ++You should stay in bed++.\nОтрицание: ==should not = shouldn’t==: ++You shouldn’t go to work++.\nПосле should идёт инфинитив **без to**: ++should go, should eat++. Форма одна для всех лиц.",
+                  "examples": [
+                    {
+                      "q": "You should … to the doctor (врач).",
+                      "a": "go",
+                      "why": "++После should++ — инфинитив без to."
+                    },
+                    {
+                      "q": "Выбери верное предложение.",
+                      "a": "You should eat vegetables.",
+                      "why": "should + eat (без to)."
+                    },
+                    {
+                      "q": "Впиши should или shouldn’t: You … eat many crisps (чипсы) every day.",
+                      "a": "shouldn't",
+                      "why": "++Много чипсов каждый день++ — shouldn’t."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -7741,7 +8774,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Полезный совет — should."
+                        "text": "++Полезный совет++ — should."
                       }
                     ]
                   },
@@ -7809,7 +8842,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "После should — инфинитив без to."
+                        "text": "++После should++ — инфинитив без to."
                       }
                     ]
                   },
@@ -7877,7 +8910,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "При зубной боли — к врачу."
+                        "text": "++При зубной боли++ — к врачу."
                       }
                     ]
                   },
@@ -7911,7 +8944,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Тёплый чай и постель — разумный совет."
+                        "text": "++Тёплый чай и постель++ — разумный совет."
                       }
                     ]
                   },
@@ -7965,7 +8998,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Много чипсов каждый день — shouldn’t."
+                        "text": "++Много чипсов каждый день++ — shouldn’t."
                       }
                     ]
                   },
@@ -8044,7 +9077,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "should — полезно; shouldn’t — не стоит."
+                        "text": "++should++ — полезно; shouldn’t — не стоит."
                       }
                     ]
                   },
@@ -8238,7 +9271,8 @@
               ],
               "prerequisites": [
                 "en.gr.much_many"
-              ]
+              ],
+              "description": "==should== — совет «тебе стоит», ==shouldn't== — «не стоит»."
             }
           ]
         }
@@ -8493,7 +9527,7 @@
               "key": "en.gr.must",
               "title": "must / mustn’t — долженствование и запрет",
               "order": 1,
-              "rule_card": "==Must== — это обязанность и строгое правило: ++You must stop when the traffic lights are red++.\n==Must not = mustn’t== — запрет: ++You mustn’t play on the road++.\nПосле must — инфинитив без to. !!Should — совет, must — правило или обязанность!!",
+              "rule_card": "++You must stop at the red light.++\n++You mustn't cross the road here.++\n!!mustn't — «нельзя», а не «не обязательно»!!",
               "worked_example": {
                 "title": "Как сказать правило: «Остановись, когда светофор красный»?",
                 "steps": [
@@ -8501,7 +9535,40 @@
                   "Пишем: ++You must stop++.",
                   "Запрет: ++You mustn’t play on the road++.",
                   "Ещё правило: ++You must wear a flicker++ (фликер), when it's dark."
-                ]
+                ],
+                "hook": "Правила в городе: must и mustn't!",
+                "simpler": {
+                  "analogy": "must — как правило игры: нарушать нельзя. mustn't — красный знак «стоп».",
+                  "goal": "Цель: must / mustn’t — долженствование и запрет",
+                  "cheat": "Слышно must stop.",
+                  "trap": "mustn't — «нельзя», а не «не обязательно»",
+                  "check": {
+                    "q": "You … stop when the traffic lights (светофор) are red.",
+                    "a": "must (должен)",
+                    "why": "Правило дороги — must."
+                  }
+                },
+                "deeper": {
+                  "rule": "==Must== — это обязанность и строгое правило: ++You must stop when the traffic lights are red++.\n==Must not = mustn’t== — запрет: ++You mustn’t play on the road++.\nПосле must — инфинитив без to. !!Should — совет, must — правило или обязанность!!",
+                  "examples": [
+                    {
+                      "q": "You must … a seat belt (ремень безопасности) in a car.",
+                      "a": "wear (носить, пристёгивать)",
+                      "why": "must + wear, без to."
+                    },
+                    {
+                      "q": "Совет «стоит поесть фруктов» — should. Правило «остановись на красный» — это:",
+                      "a": "must",
+                      "why": "++Строгое правило++ — must."
+                    },
+                    {
+                      "q": "Впиши must или mustn’t: You … cross the street when the lights are green (зелёный).",
+                      "a": "must",
+                      "why": "++На зелёный переходить нужно++ — must."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -8528,7 +9595,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Правило дороги — must."
+                        "text": "++Правило дороги++ — must."
                       }
                     ]
                   },
@@ -8562,7 +9629,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Играть на дороге запрещено — mustn’t."
+                        "text": "++Играть на дороге запрещено++ — mustn’t."
                       }
                     ]
                   },
@@ -8732,7 +9799,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Строгое правило — must."
+                        "text": "++Строгое правило++ — must."
                       }
                     ]
                   },
@@ -8752,7 +9819,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "На зелёный переходить нужно — must."
+                        "text": "++На зелёный переходить нужно++ — must."
                       }
                     ]
                   },
@@ -8773,7 +9840,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "По учебнику это запрет — mustn’t."
+                        "text": "++По учебнику это запрет++ — mustn’t."
                       }
                     ]
                   },
@@ -8831,7 +9898,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "must — должен; mustn’t — нельзя."
+                        "text": "++must++ — должен; mustn’t — нельзя."
                       }
                     ]
                   },
@@ -8882,7 +9949,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Безопасность — must; опасные действия — mustn’t."
+                        "text": "++Безопасность++ — must; опасные действия — mustn’t."
                       }
                     ]
                   },
@@ -8992,7 +10059,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Переходить — на зелёный."
+                        "text": "++Переходить++ — на зелёный."
                       }
                     ]
                   },
@@ -9026,7 +10093,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Must — решительная необходимость."
+                        "text": "++Must++ — решительная необходимость."
                       }
                     ]
                   },
@@ -9036,20 +10103,54 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "==must== — «обязательно надо», ==mustn't== — «**нельзя**»."
             },
             {
               "key": "en.gr.prepositions",
               "title": "Предлоги места и направления (to, along, past, over, next to…)",
               "order": 2,
-              "rule_card": "Предлоги направления: ==to== (к, в), ==along== (вдоль, по), ==past== (мимо), ==over== (через).\nПримеры: ++Go along Green Street.++ ++Go past the bookshop.++ ++Go over the bridge.++ Повороты: ++turn left++, ++turn right++, ++go straight ahead++.\nМеста: at (home), behind, in front of, between, opposite, ==next to== (рядом с).",
+              "rule_card": "++next to++ — рядом, ++between++ — между, ++opposite++ — напротив, ++behind++ — за, ++in front of++ — перед.\n++go along++ — вдоль, ++past++ — мимо, ++over++ — через (над).",
               "worked_example": {
                 "title": "Как объяснить путь: по улице, мимо магазина, через мост, налево?",
                 "steps": [
                   "Сначала по улице и мимо магазина: ++Go along the street. Then go past the bookshop.++",
                   "Потом через мост и налево: ++Go over the bridge. Then turn left.++",
                   "Дом Лиз — ++next to the post office++ (рядом с почтой)."
-                ]
+                ],
+                "hook": "Как объяснить дорогу туристу? Нужны предлоги!",
+                "simpler": {
+                  "analogy": "Представь навигатор: «go along the street, turn left, the shop is next to the bank».",
+                  "goal": "Цель: Предлоги места и направления (to, along, past, over, next to…)",
+                  "cheat": "++Мимо++ — past.",
+                  "trap": "«Go … Green Street. (по улице, вдоль)» — легко выбрать «over», а верно ++along (вдоль, по)++.",
+                  "check": {
+                    "q": "Go … Green Street. (по улице, вдоль)",
+                    "a": "along (вдоль, по)",
+                    "why": "Вдоль улицы — along."
+                  }
+                },
+                "deeper": {
+                  "rule": "Предлоги направления: ==to== (к, в), ==along== (вдоль, по), ==past== (мимо), ==over== (через).\nПримеры: ++Go along Green Street.++ ++Go past the bookshop.++ ++Go over the bridge.++ Повороты: ++turn left++, ++turn right++, ++go straight ahead++.\nМеста: at (home), behind, in front of, between, opposite, ==next to== (рядом с).",
+                  "examples": [
+                    {
+                      "q": "Впиши предлог: Go … the bridge. (через мост)",
+                      "a": "over",
+                      "why": "++Через мост++ — over."
+                    },
+                    {
+                      "q": "Впиши слово: Turn … (направо).",
+                      "a": "right",
+                      "why": "++Turn right++ — направо."
+                    },
+                    {
+                      "q": "Go … Green Street. (по улице, вдоль)",
+                      "a": "along (вдоль, по)",
+                      "why": "++Вдоль улицы++ — along."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -9076,7 +10177,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Вдоль улицы — along."
+                        "text": "++Вдоль улицы++ — along."
                       }
                     ]
                   },
@@ -9110,7 +10211,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Через мост — over the bridge."
+                        "text": "++Через мост++ — over the bridge."
                       }
                     ]
                   },
@@ -9144,7 +10245,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Мимо — past."
+                        "text": "++Мимо++ — past."
                       }
                     ]
                   },
@@ -9178,7 +10279,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Рядом — next to."
+                        "text": "++Рядом++ — next to."
                       }
                     ]
                   },
@@ -9212,7 +10313,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Напротив — opposite."
+                        "text": "++Напротив++ — opposite."
                       }
                     ]
                   },
@@ -9246,7 +10347,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Позади — behind."
+                        "text": "++Позади++ — behind."
                       }
                     ]
                   },
@@ -9280,7 +10381,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Turn left — поверни налево."
+                        "text": "++Turn left++ — поверни налево."
                       }
                     ]
                   },
@@ -9314,7 +10415,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Go straight ahead — иди прямо."
+                        "text": "++Go straight ahead++ — иди прямо."
                       }
                     ]
                   },
@@ -9348,7 +10449,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "At home — дома."
+                        "text": "++At home++ — дома."
                       }
                     ]
                   },
@@ -9402,7 +10503,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Через мост — over."
+                        "text": "++Через мост++ — over."
                       }
                     ]
                   },
@@ -9423,7 +10524,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Turn right — направо."
+                        "text": "++Turn right++ — направо."
                       }
                     ]
                   },
@@ -9480,7 +10581,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "along — вдоль; past — мимо; over — через."
+                        "text": "++along++ — вдоль; past — мимо; over — через."
                       }
                     ]
                   },
@@ -9564,13 +10665,14 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "Места: ==next to, between, opposite, behind==. Направления: ==along, past, over, to==."
             },
             {
               "key": "en.gr.articles",
               "title": "Артикли a/an, the и zero article с названиями мест",
               "order": 3,
-              "rule_card": "==A/an== — когда говорим о чём-то **впервые**: ++a reporter++, ++an apple++ (an — перед гласным звуком).\n==The== — когда предмет уже известен: ++The reporter asked them some questions++.\nС городами, улицами, площадями, странами (обычно) и континентами артикль не ставят: ++I live in Minsk.++ !!Исключения: the UK, the USA!!",
+              "rule_card": "++a cat, an apple++ (перед гласным звуком — an).\n==the== — уже знакомое: ++the cat++, ++the sun++.\nБез артикля: города, страны, континенты: ++London, Belarus, Europe++.\n**С the**: ++the UK, the USA++, реки и моря.",
               "worked_example": {
                 "title": "Почему сначала a reporter, а потом the reporter? И почему in Minsk без артикля?",
                 "steps": [
@@ -9578,7 +10680,40 @@
                   "Потом ==the reporter== — уже тот самый, известный.",
                   "Город и страна без артикля: ++I live in Minsk++.",
                   "Исключения запомни: ++the UK, the USA++."
-                ]
+                ],
+                "hook": "a, the или ничего? Маленькие слова — большая разница!",
+                "simpler": {
+                  "analogy": "a — «какая-то кошка», the — «та самая кошка, о которой говорили». A cat → the cat.",
+                  "goal": "Цель: Артикли a/an, the и zero article с названиями мест",
+                  "cheat": "++Впервые++ — a.",
+                  "trap": "the UK, the USA",
+                  "check": {
+                    "q": "Moldy and Rotty saw … reporter (репортёр). (впервые)",
+                    "a": "a",
+                    "why": "Впервые — a."
+                  }
+                },
+                "deeper": {
+                  "rule": "==A/an== — когда говорим о чём-то **впервые**: ++a reporter++, ++an apple++ (an — перед гласным звуком).\n==The== — когда предмет уже известен: ++The reporter asked them some questions++.\nС городами, улицами, площадями, странами (обычно) и континентами артикль не ставят: ++I live in Minsk.++ !!Исключения: the UK, the USA!!",
+                  "examples": [
+                    {
+                      "q": "People speak English in …. (Соединённое Королевство)",
+                      "a": "the UK",
+                      "why": "++the UK++ — исключение."
+                    },
+                    {
+                      "q": "I live not far from Pobeda Square. Артикль перед названием площади:",
+                      "a": "обычно без артикля (zero article)",
+                      "why": "++Площади++ — обычно без артикля."
+                    },
+                    {
+                      "q": "Впиши a или an: … hour (час) later we went home.",
+                      "a": "an",
+                      "why": "Hour начинается с гласного звука — an hour."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -9605,7 +10740,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Впервые — a."
+                        "text": "++Впервые++ — a."
                       }
                     ]
                   },
@@ -9639,7 +10774,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Уже известный — the."
+                        "text": "++Уже известный++ — the."
                       }
                     ]
                   },
@@ -9741,7 +10876,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Belarus — без артикля."
+                        "text": "++Belarus++ — без артикля."
                       }
                     ]
                   },
@@ -9809,7 +10944,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "the UK — исключение."
+                        "text": "++the UK++ — исключение."
                       }
                     ]
                   },
@@ -9843,7 +10978,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Площади — обычно без артикля."
+                        "text": "++Площади++ — обычно без артикля."
                       }
                     ]
                   },
@@ -9918,7 +11053,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Второй раз — the dog."
+                        "text": "++Второй раз++ — the dog."
                       }
                     ]
                   },
@@ -10031,7 +11166,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "a/an — новый; the — известный; города — zero article."
+                        "text": "++a/an++ — новый; the — известный; города — zero article."
                       }
                     ]
                   },
@@ -10103,7 +11238,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "the USA — с артиклем the."
+                        "text": "++the USA++ — с артиклем the."
                       }
                     ]
                   },
@@ -10113,7 +11248,8 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "==a/an== — «какой-то один», ==the== — «тот самый». Перед многими названиями мест артикля **нет**."
             }
           ]
         }
@@ -10328,14 +11464,47 @@
               "key": "en.gr.because",
               "title": "Союз because (потому что); and / but",
               "order": 4,
-              "rule_card": "Союз ==because== (потому что) вводит **причину**: ++Town Mouse liked the town because it was interesting++.\nСоюзы ==and== (и) и ==but== (но) соединяют части предложения: ++I was tired, but I was happy++.\nЛайфхак: because отвечает на вопрос «почему?».",
+              "rule_card": "++I like summer because it's warm.++\n++I like cats and dogs.++\n++I like cats but I don't like mice.++",
               "worked_example": {
                 "title": "Как объяснить: «Городской мышонок любил город, потому что он был интересный»?",
                 "steps": [
                   "Сначала факт: ++Town Mouse liked the town++.",
                   "Потом причина: ==because it was interesting==.",
                   "Полностью: ++Town Mouse liked the town because it was interesting++."
-                ]
+                ],
+                "hook": "Почему ты любишь лето? Because…!",
+                "simpler": {
+                  "analogy": "and — добавляет (+), but — поворачивает (↪), because — объясняет (?→!).",
+                  "goal": "Цель: Союз because (потому что); and / but",
+                  "cheat": "++Причина++ — because.",
+                  "trap": "«Town Mouse liked the town … it was interesting (интересный).» — легко выбрать «but (но)», а верно ++because (потому что)++.",
+                  "check": {
+                    "q": "Town Mouse liked the town … it was interesting (интересный).",
+                    "a": "because (потому что)",
+                    "why": "Причина вводится союзом because."
+                  }
+                },
+                "deeper": {
+                  "rule": "Союз ==because== (потому что) вводит **причину**: ++Town Mouse liked the town because it was interesting++.\nСоюзы ==and== (и) и ==but== (но) соединяют части предложения: ++I was tired, but I was happy++.\nЛайфхак: because отвечает на вопрос «почему?».",
+                  "examples": [
+                    {
+                      "q": "Впиши союз причины (потому что): She stayed at home … she was ill (больна).",
+                      "a": "because",
+                      "why": "++Причина++ — because."
+                    },
+                    {
+                      "q": "Впиши but или and: I like comedies … I never watch horror films.",
+                      "a": "but",
+                      "why": "++Противопоставление++ — but."
+                    },
+                    {
+                      "q": "Town Mouse liked the town … it was interesting (интересный).",
+                      "a": "because (потому что)",
+                      "why": "Причина вводится союзом because."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -10396,7 +11565,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Почему не любил — because."
+                        "text": "++Почему не любил++ — because."
                       }
                     ]
                   },
@@ -10430,7 +11599,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Причина — because."
+                        "text": "++Причина++ — because."
                       }
                     ]
                   },
@@ -10464,7 +11633,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Противопоставление — but."
+                        "text": "++Противопоставление++ — but."
                       }
                     ]
                   },
@@ -10498,7 +11667,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Перечисление — and."
+                        "text": "++Перечисление++ — and."
                       }
                     ]
                   },
@@ -10552,7 +11721,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Причина — because."
+                        "text": "++Причина++ — because."
                       }
                     ]
                   },
@@ -10573,7 +11742,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Противопоставление — but."
+                        "text": "++Противопоставление++ — but."
                       }
                     ]
                   },
@@ -10829,7 +11998,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Причина — because."
+                        "text": "++Причина++ — because."
                       }
                     ]
                   },
@@ -10875,7 +12044,8 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "==because== — «потому что», ==and== — «и», ==but== — «но»."
             }
           ]
         }
@@ -11110,14 +12280,47 @@
               "key": "en.gr.plurals_adj",
               "title": "Особые множественные числа; good/better/best, bad/worse/worst",
               "order": 2,
-              "rule_card": "Особые множественные числа нужно запомнить: ==man — men, woman — women, child — children, tooth — teeth, foot — feet, goose — geese, mouse — mice, sheep — sheep==.\nСтепени сравнения: ==good — better — the best== (хороший — лучше — самый хороший).\nИ ещё: ==bad — worse — the worst== (плохой — хуже — самый плохой).",
+              "rule_card": "++man → men, woman → women, child → children++.\n++tooth → teeth, foot → feet, mouse → mice, sheep → sheep++.\n==good → better → the best==, ==bad → worse → the worst==.",
               "worked_example": {
                 "title": "Как сказать «дети» и «это было самое лучшее»?",
                 "steps": [
                   "«Дети» — это ==children==. !!Не childs!!",
                   "Цепочка: ==good — better — the best==.",
                   "Предложение: ++It was the best thing I did++."
-                ]
+                ],
+                "hook": "One mouse — two mouses? Нет: two mice!",
+                "simpler": {
+                  "analogy": "Это «секретные формы» — как скрытые уровни в игре. Их надо просто знать.",
+                  "goal": "Цель: Особые множественные числа; good/better/best, bad/worse/worst",
+                  "cheat": "++child++ — children.",
+                  "trap": "«one child (ребёнок) — two ….» — легко выбрать «childs», а верно ++children (дети)++.",
+                  "check": {
+                    "q": "one child (ребёнок) — two ….",
+                    "a": "children (дети)",
+                    "why": "child — children."
+                  }
+                },
+                "deeper": {
+                  "rule": "Особые множественные числа нужно запомнить: ==man — men, woman — women, child — children, tooth — teeth, foot — feet, goose — geese, mouse — mice, sheep — sheep==.\nСтепени сравнения: ==good — better — the best== (хороший — лучше — самый хороший).\nИ ещё: ==bad — worse — the worst== (плохой — хуже — самый плохой).",
+                  "examples": [
+                    {
+                      "q": "one sheep (овца) — two ….",
+                      "a": "sheep (овцы)",
+                      "why": "sheep в единственном и множественном одинаково."
+                    },
+                    {
+                      "q": "one mouse (мышь) — two ….",
+                      "a": "mice (мыши)",
+                      "why": "++mouse++ — mice."
+                    },
+                    {
+                      "q": "one goose (гусь) — two ….",
+                      "a": "geese (гуси)",
+                      "why": "++goose++ — geese."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -11144,7 +12347,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "child — children."
+                        "text": "++child++ — children."
                       }
                     ]
                   },
@@ -11178,7 +12381,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "man — men."
+                        "text": "++man++ — men."
                       }
                     ]
                   },
@@ -11212,7 +12415,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "woman — women. Произносится /ˈwɪmɪn/."
+                        "text": "++woman++ — women. Произносится /ˈwɪmɪn/."
                       }
                     ]
                   },
@@ -11246,7 +12449,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "tooth — teeth."
+                        "text": "++tooth++ — teeth."
                       }
                     ]
                   },
@@ -11280,7 +12483,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "foot — feet."
+                        "text": "++foot++ — feet."
                       }
                     ]
                   },
@@ -11348,7 +12551,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "mouse — mice."
+                        "text": "++mouse++ — mice."
                       }
                     ]
                   },
@@ -11382,7 +12585,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "goose — geese."
+                        "text": "++goose++ — geese."
                       }
                     ]
                   },
@@ -11416,7 +12619,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "good — better."
+                        "text": "++good++ — better."
                       }
                     ]
                   },
@@ -11450,7 +12653,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Превосходная степень good — the best."
+                        "text": "++Превосходная степень good++ — the best."
                       }
                     ]
                   },
@@ -11484,7 +12687,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "bad — worse."
+                        "text": "++bad++ — worse."
                       }
                     ]
                   },
@@ -11622,7 +12825,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "child — children."
+                        "text": "++child++ — children."
                       }
                     ]
                   },
@@ -11668,7 +12871,8 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "Есть особые множественные: ==man → men, child → children, mouse → mice==. И особые степени: ==good → better → the best==."
             }
           ]
         }
@@ -11883,7 +13087,7 @@
               "key": "en.gr.future_will",
               "title": "Future Simple: will / ’ll / won’t, вопросы Will…?",
               "order": 1,
-              "rule_card": "==Future Simple== (будущее простое): ==will + V== (инфинитив). ++I will see a shark.++ Сокращение: ==will = ’ll== (I’ll).\nОтрицание: ==will not = won’t==. Вопрос: ++Will you travel tomorrow?++ ++Yes, I will. / No, I won’t.++\nСлова-подсказки: ++tomorrow++ (завтра), ++next summer++, ++next year++.",
+              "rule_card": "++I will go = I'll go.++\n++She won't come.++ (won't = will not)\n++Will you help me? — Yes, I will.++\nСлова-маячки: **tomorrow, next week, soon**.",
               "worked_example": {
                 "title": "Как сказать: «Я увижу акулу» и спросить «Ты увидишь акулу?»",
                 "steps": [
@@ -11891,7 +13095,40 @@
                   "Пишем: ++I will see a shark++. / ++I’ll see a shark++.",
                   "Отрицание: ++I won’t see a shark++.",
                   "Вопрос: ++Will you see a shark?++ — ++Yes, I will.++"
-                ]
+                ],
+                "hook": "Что будет завтра? Будущее начинается с will!",
+                "simpler": {
+                  "analogy": "will — как кнопка «перемотать вперёд». I will go — я пойду.",
+                  "goal": "Цель: Future Simple: will / ’ll / won’t, вопросы Will…?",
+                  "cheat": "will + go.",
+                  "trap": "«I … see a shark (акула).» — легко выбрать «was», а верно ++will (буду / будет)++.",
+                  "check": {
+                    "q": "I … see a shark (акула).",
+                    "a": "will (буду / будет)",
+                    "why": "Будущее — will + see."
+                  }
+                },
+                "deeper": {
+                  "rule": "==Future Simple== (будущее простое): ==will + V== (инфинитив). ++I will see a shark.++ Сокращение: ==will = ’ll== (I’ll).\nОтрицание: ==will not = won’t==. Вопрос: ++Will you travel tomorrow?++ ++Yes, I will. / No, I won’t.++\nСлова-подсказки: ++tomorrow++ (завтра), ++next summer++, ++next year++.",
+                  "examples": [
+                    {
+                      "q": "He will … London next year.",
+                      "a": "see",
+                      "why": "++После will++ — инфинитив see, не saw."
+                    },
+                    {
+                      "q": "Впиши will или won’t: Tomorrow (завтра) we … visit the museum (музей).",
+                      "a": "will",
+                      "why": "++Завтра++ — будущее: will."
+                    },
+                    {
+                      "q": "Впиши will или won’t: I … be late. I promise (обещаю). (не опоздаю)",
+                      "a": "won't",
+                      "why": "++Обещание не опоздать++ — won’t."
+                    }
+                  ],
+                  "tip": "Скажи вслух 3 своих примера сегодня и ещё раз через 2 дня — так слова и правила запоминаются."
+                }
               },
               "exercises": [
                 {
@@ -11918,7 +13155,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Будущее — will + see."
+                        "text": "++Будущее++ — will + see."
                       }
                     ]
                   },
@@ -12088,7 +13325,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "После will — инфинитив see, не saw."
+                        "text": "++После will++ — инфинитив see, не saw."
                       }
                     ]
                   },
@@ -12176,7 +13413,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Завтра — будущее: will."
+                        "text": "++Завтра++ — будущее: will."
                       }
                     ]
                   },
@@ -12197,7 +13434,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "Обещание не опоздать — won’t."
+                        "text": "++Обещание не опоздать++ — won’t."
                       }
                     ]
                   },
@@ -12255,7 +13492,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "will — будущее; won’t — отрицание."
+                        "text": "++will++ — будущее; won’t — отрицание."
                       }
                     ]
                   },
@@ -12368,7 +13605,7 @@
                     "hints": [
                       {
                         "level": 1,
-                        "text": "next / tomorrow — будущее."
+                        "text": "++next / tomorrow++ — будущее."
                       }
                     ]
                   },
@@ -12412,7 +13649,8 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "description": "Будущее: ==will== + глагол. Нет — ==won't==. Вопрос — ==Will you…?=="
             }
           ]
         }
