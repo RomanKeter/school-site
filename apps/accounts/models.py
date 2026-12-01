@@ -126,6 +126,8 @@ class ChildSettings(models.Model):
     rest_mode_until = models.DateField("режим отдыха до", null=True, blank=True)
     extra_minutes_date = models.DateField(null=True, blank=True)
     extra_minutes = models.PositiveSmallIntegerField(default=0)
+    prize_title = models.CharField("семейный приз", max_length=80, blank=True)
+    prize_stars = models.PositiveIntegerField("звёзд для приза", null=True, blank=True)
 
     class Meta:
         verbose_name = "настройки ребёнка"
