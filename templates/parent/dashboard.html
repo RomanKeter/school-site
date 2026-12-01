@@ -1,5 +1,5 @@
 {% extends "parent/base_parent.html" %}
-{% load static %}
+{% load static learn %}
 {% block pcontent %}
 {% if not child %}
   <div class="card"><h1>Добро пожаловать!</h1><p>Создайте профиль ребёнка, чтобы начать.</p><a class="btn" href="{% url 'add_child' %}">+ Создать профиль</a></div>
@@ -28,7 +28,7 @@
   {% for w in weak %}
   <div class="weak">
     <b>{{ w.mastery.skill.title }}</b> — {% widthratio w.mastery.mastery 1 100 %} %, {{ w.mastery.attempts_count }} попыток{% if w.note %} · {{ w.note }}{% endif %}
-    {% if w.last %}<br><span class="muted">Посл. ошибка: «{{ w.last.exercise.payload.prompt }}», ответ ребёнка: {{ w.last.answer_given }}</span>{% endif %}
+    {% if w.last %}<br><span class="muted">Посл. ошибка: «{{ w.last.exercise.payload.prompt|plain_text }}», ответ ребёнка: {{ w.last.answer_given }}</span>{% endif %}
     <form method="post" action="{% url 'assign_skill' %}" style="display:inline">{% csrf_token %}
       <input type="hidden" name="child" value="{{ child.pk }}"><input type="hidden" name="skill" value="{{ w.mastery.skill_id }}">
       <button class="btn secondary">В миссию на завтра</button></form>
@@ -36,10 +36,5 @@
   {% empty %}<p class="muted">Слабых тем пока нет (тема попадает сюда при освоении &lt; 60 % после 6+ попыток или 2 провалах повторения подряд).</p>{% endfor %}
 </div>
 
-<div class="card">
-  <h2>Это устройство</h2>
-  <p>Сделайте планшет «семейным», чтобы ребёнок входил по аватарке и картинному паролю (на 180 дней).</p>
-  <form method="post" action="{% url 'trust_device' %}">{% csrf_token %}<button class="btn secondary">Сделать это устройство семейным</button></form>
-</div>
 {% endif %}
 {% endblock %}
