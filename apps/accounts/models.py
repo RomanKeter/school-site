@@ -4,8 +4,6 @@ from django.contrib.auth.hashers import check_password, make_password
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-from .pictures import PICTURE_CODES
-
 
 class User(AbstractUser):
     ROLE_CHOICES = [
@@ -77,6 +75,7 @@ class ChildProfile(models.Model):
     grade = models.PositiveSmallIntegerField("класс", default=5)
     avatar_code = models.CharField("аватар", max_length=20, default="fox", choices=[(c, f"{e} {n}") for c, e, n in AVATARS])
     picture_password_hash = models.CharField(max_length=256, blank=True)
+    pin_hash = models.CharField(max_length=256, blank=True)
     font_scale = models.FloatField(default=1.0, choices=[(1.0, "обычный"), (1.15, "крупный"), (1.3, "очень крупный")])
     sound_on = models.BooleanField(default=True)
     reduce_motion = models.BooleanField(default=False)
@@ -93,21 +92,21 @@ class ChildProfile(models.Model):
         return AVATAR_EMOJI.get(self.avatar_code, "🦊")
 
     @staticmethod
-    def _seq(seq):
-        seq = list(seq)
-        if len(seq) != 4 or any(s not in PICTURE_CODES for s in seq):
-            raise ValueError("Картинный пароль — ровно 4 картинки из набора")
-        return "-".join(seq)
+    def _normalize_pin(pin):
+        pin = str(pin or "").strip()
+        if len(pin) != 4 or not pin.isdigit():
+            raise ValueError("PIN — ровно 4 цифры")
+        return pin
 
-    def set_picture_password(self, seq):
-        self.picture_password_hash = make_password(self._seq(seq))
+    def set_pin(self, pin):
+        self.pin_hash = make_password(self._normalize_pin(pin))
 
-    def check_picture_password(self, seq):
+    def check_pin(self, pin):
         try:
-            raw = self._seq(seq)
+            raw = self._normalize_pin(pin)
         except ValueError:
             return False
-        return bool(self.picture_password_hash) and check_password(raw, self.picture_password_hash)
+        return bool(self.pin_hash) and check_password(raw, self.pin_hash)
 
 
 class ChildSettings(models.Model):

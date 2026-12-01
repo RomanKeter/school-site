@@ -30,7 +30,7 @@ def set_trusted_device(response, family):
         max_age=settings.TRUSTED_DEVICE_DAYS * 24 * 3600,
         httponly=True,
         samesite="Lax",
-        secure=not settings.DEBUG,
+        secure=getattr(settings, "USE_HTTPS", not settings.DEBUG),
     )
     return response
 
