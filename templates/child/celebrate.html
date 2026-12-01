@@ -2,8 +2,12 @@
 {% load static %}
 {% block content %}
 <div class="center card" style="max-width:720px;margin:24px auto">
-  {% include "partials/mascot.html" with state="party" size="big" say="Ура! Получилось!" %}
-  <h1>{% if blk.kind == "surprise" %}Миссия выполнена!{% elif blk.kind == "diagnostic" %}Спасибо! Теперь я знаю, с чего начать{% elif blk.kind == "lesson" %}Урок пройден!{% else %}Шаг пройден!{% endif %}</h1>
+  {% if welcome_back %}
+    {% include "partials/mascot.html" with state="party" size="big" say="С возвращением! Рада снова тебя видеть." %}
+  {% else %}
+    {% include "partials/mascot.html" with state="party" size="big" say="Ура! Получилось!" %}
+  {% endif %}
+  <h1>{% if welcome_back and blk.kind == "surprise" %}С возвращением! Миссия снова сделана{% elif blk.kind == "surprise" %}Миссия выполнена!{% elif blk.kind == "diagnostic" %}Спасибо! Теперь я знаю, с чего начать{% elif blk.kind == "lesson" %}Урок пройден!{% else %}Шаг пройден!{% endif %}</h1>
   {% if island %}<p class="stars-earned" style="font-size:22px">{% include "partials/icon.html" with n="star" %} +5 за урок · <span style="color:var(--text)">{{ island }}</span></p>{% endif %}
   {% for a in awards %}
     <div class="badge" style="max-width:320px;margin:16px auto"><div class="i"><img class="big" src="{% get_static_prefix %}img/badges/{{ a.badge.code }}.svg" alt="" data-fallback="{{ a.badge.icon }}"></div><h2>{{ a.badge.title }}</h2><p>{{ a.badge.description }}</p></div>

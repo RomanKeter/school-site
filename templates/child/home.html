@@ -22,7 +22,9 @@
     </form>
   {% endif %}
 </div>
-{% if mission.status == "done" %}
+{% if welcome_back %}
+  {% include "partials/mascot.html" with state="party" size="big" say="С возвращением! Рада снова тебя видеть." %}
+{% elif mission.status == "done" %}
   {% include "partials/mascot.html" with state="party" size="big" say="Миссия выполнена. Отличная работа!" %}
 {% elif current and current.kind == "diagnostic" %}
   {% include "partials/mascot.html" with state="hello" size="big" say="Привет! Я Мася. Давай познакомимся: несколько задач — и я пойму, с чего начать." %}
@@ -30,7 +32,22 @@
   {% include "partials/mascot.html" with state="hello" size="big" say=greeting %}
 {% endif %}
 </section>
-
+<div class="card" style="margin:16px 0">
+  <p>На этой неделе: <b>{{ week_done }} из {{ week_goal }}</b> дней{% if week_good %} — прекрасный ритм!{% endif %}</p>
+  {% if streak_freezes %}
+  <p class="muted">Заморозок: {{ streak_freezes }}. Если пропустишь один учебный день, серия сохранится.</p>
+  {% else %}
+  <p class="muted">Заморозок пока нет. В понедельник может появиться новая.</p>
+  {% endif %}
+  {% if family_prize %}
+    {% if family_prize.done %}
+    <p>Приз заработан! Напомни маме и папе: <b>{{ family_prize.title }}</b></p>
+    {% else %}
+    <p>До приза «{{ family_prize.title }}»: <b>{{ family_prize.have }} из {{ family_prize.need }}</b> ★</p>
+    <div class="bar" aria-hidden="true" style="margin-left:0"><span style="width:{% widthratio family_prize.have family_prize.need 100 %}%"></span></div>
+    {% endif %}
+  {% endif %}
+</div>
 <h2 class="section-title">Разделы</h2>
 <section class="tiles">
   <a class="tile" href="{% url 'map' 'math' %}"><span class="ico">{% include "partials/icon.html" with n="map" %}</span><span>Математика<small class="muted">Острова тем</small></span></a>
