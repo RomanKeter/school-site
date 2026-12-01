@@ -13,6 +13,12 @@
   <p><label>Новый PIN-код ребёнка (4 цифры)
     <input type="text" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="оставьте пустым, чтобы не менять"></label></p>
   <p class="muted">Ребёнок входит по аватарке и этому коду. Текущий PIN не показывается — можно только задать новый.</p>
+  <h2>Семейный приз</h2>
+  <p class="muted">Реальный подарок за звёзды: поход, фильм, общее дело. Ребёнок увидит прогресс у себя на главной и в наградах.</p>
+  <p><label>Что получит ребёнок
+    <input type="text" name="prize_title" maxlength="80" value="{{ settings.prize_title }}" placeholder="например: выбираем фильм на вечер"></label></p>
+  <p><label>Сколько звёзд нужно
+    <input type="number" name="prize_stars" min="1" max="10000" value="{{ settings.prize_stars|default_if_none:'' }}" placeholder="например 50"></label></p>
   <p><button class="btn">Сохранить</button> <button class="btn secondary" name="extend15" value="1">+15 минут на сегодня</button></p>
 </form>
 <div class="card" style="margin-top:24px">
