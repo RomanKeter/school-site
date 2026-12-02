@@ -21,6 +21,7 @@
       <button class="btn">{% if mission.status == "pending" %}Начать миссию{% else %}Продолжить миссию{% endif %} {% include "partials/icon.html" with n="arrow-right" %}</button>
     </form>
   {% endif %}
+  {% if fenya_say %}{% include "partials/fenya.html" with size="greet" say=fenya_say %}{% endif %}
 </div>
 {% if welcome_back %}
   {% include "partials/mascot.html" with state="party" size="big" say="С возвращением! Рада снова тебя видеть." %}
@@ -28,8 +29,6 @@
   {% include "partials/mascot.html" with state="party" size="big" say="Миссия выполнена. Отличная работа!" %}
 {% elif current and current.kind == "diagnostic" %}
   {% include "partials/mascot.html" with state="hello" size="big" say="Привет! Я Мася. Давай познакомимся: несколько задач — и я пойму, с чего начать." %}
-{% elif mission.status == "pending" and fenya_say %}
-  {% include "partials/fenya.html" with size="big" say=fenya_say %}
 {% else %}
   {% include "partials/mascot.html" with state="hello" size="big" say=greeting %}
 {% endif %}

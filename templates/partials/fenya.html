@@ -1,4 +1,4 @@
 {% load static %}<div class="fenya {{ size|default:'' }}">
-<img src="{% get_static_prefix %}img/fenya/{% if size == 'full' %}fullbody{% else %}portrait{% endif %}.svg" alt="Директор Фени" width="{% if size == 'full' %}160{% else %}120{% endif %}" height="{% if size == 'full' %}213{% else %}120{% endif %}" loading="lazy">
-{% if say %}<div class="bubble fenya-say"><span class="fenya-name">Директор Фени</span>{{ say }}</div>{% endif %}
+{% if size == 'full' %}<img src="{% get_static_prefix %}img/fenya/fullbody-cut.svg" alt="Директор Феня" width="107" height="320" decoding="async">{% else %}<img src="{% get_static_prefix %}img/fenya/portrait-cut.svg" alt="Директор Феня" width="120" height="129" decoding="async">{% endif %}
+{% if say %}<div class="bubble fenya-say"><span class="fenya-name">Директор Феня</span>{{ say }}</div>{% endif %}
 </div>
