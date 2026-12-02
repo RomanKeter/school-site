@@ -17,9 +17,7 @@
   <div class="condition-box">{% if parts.action %}{{ parts.condition|rich_text }}{% else %}{{ payload.prompt|rich_text }}{% endif %}</div>
   {% endwith %}
   {% visual_model payload.model %}
-  {% if stage == "guided" and payload.hints %}<div class="hint hint-rich"><span class="lvl">{% include "partials/icon.html" with n="hint" %} Подсказка-помощник</span><br>{{ payload.hints.0.text|rich_text }}</div>{% endif %}
-
-  <form class="taskform" data-type="{{ exercise.type }}" data-attempt="1" data-hints="{% if stage == 'guided' %}1{% else %}0{% endif %}"
+  <form class="taskform" data-type="{{ exercise.type }}" data-attempt="1" data-hints="0"
         hx-post="{% url 'check_exercise' blk.id exercise.id %}" hx-target="#feedback" hx-swap="innerHTML">
     {% include "exercises/"|add:exercise.type|add:".html" %}
   </form>

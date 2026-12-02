@@ -170,18 +170,13 @@ def hint(request, block_id, exercise_id):
     child = request.child
     block = get_object_or_404(Block, pk=block_id, child=child)
     ex = get_object_or_404(Exercise, pk=exercise_id)
+    from apps.learning.hints import hint_for_level
     level = int(request.POST.get("hints_used", 0)) + 1
-    hints = (ex.payload or {}).get("hints") or []
-    text = ""
-    for h in hints:
-        if int(h.get("level", 0)) == level:
-            text = h.get("text", "")
-            break
-    if not text and hints:
-        text = hints[min(level, len(hints)) - 1].get("text", "")
+    text, level, total, last = hint_for_level(ex, level)
     return render(request, "partials/hint.html", {
         "text": text or "Подумай ещё раз — у тебя получится!",
-        "level": level, "total": max(3, len(hints)),
+        "level": level, "total": total,
+        "last": last,
         "phrase": phrase("hint"),
     })
 

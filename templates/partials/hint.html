@@ -1,2 +1,2 @@
-{% load learn %}<div class="hint hint-rich">{% include "partials/mascot.html" with state="hint" size="small" %}
+{% load learn %}<div class="hint hint-rich"{% if last %} data-last="1"{% endif %}>{% include "partials/mascot.html" with state="hint" size="small" %}
 <div class="lvl">Подсказка {{ level }} из {{ total }} · {{ phrase }}</div>{{ text|rich_text }}</div>
