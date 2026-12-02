@@ -9,7 +9,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#4C6A85">
 <script src="{% static 'js/htmx.min.js' %}" defer></script>
-<script src="{% static 'js/app.js' %}?v=2" defer></script>
+<script src="{% static 'js/app.js' %}?v=3" defer></script>
 <script src="{% static 'js/pwa.js' %}?v=3" defer></script>
 </head>
 <body class="{% block bodyclass %}{% endblock %}" data-csrf="{{ csrf_token }}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'

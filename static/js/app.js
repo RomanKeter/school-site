@@ -260,6 +260,10 @@
     const t = e.detail.target;
     if (t.id === "hint-panel" || (t.id === "ai-panel" && t.querySelector("[data-ai-hint]"))) {
       tf.dataset.hints = String(Number(tf.dataset.hints || 0) + 1);
+      if (t.id === "hint-panel" && t.querySelector("[data-last]")) {
+        const hb = document.querySelector("[data-hint-btn]");
+        if (hb) { hb.disabled = true; hb.setAttribute("aria-disabled", "true"); }
+      }
       return;
     }
     if (t.id === "feedback") {
