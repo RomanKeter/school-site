@@ -35,6 +35,8 @@ SHELL_ASSETS = [
     "/static/img/mascot/zubrik-party.svg",
     "/static/img/mascot/zubrik-think.svg",
     "/static/img/mascot/zubrik-rest.svg",
+    "/static/img/fenya/portrait-cut.svg",
+    "/static/img/fenya/fullbody-cut.svg",
     "/static/fonts/manrope-cyrillic-500-normal.woff2",
     "/static/fonts/manrope-cyrillic-700-normal.woff2",
     "/static/fonts/manrope-cyrillic-800-normal.woff2",
@@ -87,6 +89,7 @@ def build_package(child, today: dt.date | None = None) -> dict:
     today = today or local_today(child.family)
     days = []
     exercises, words, assets = {}, {}, list(SHELL_ASSETS)
+    ex_ids, word_ids = [], []
     for i, day in enumerate((today, today + dt.timedelta(days=1))):
         mission = ensure_mission(child, today=day)
         blocks = []
@@ -102,15 +105,22 @@ def build_package(child, today: dt.date | None = None) -> dict:
             })
             for step in b.queue or []:
                 if step.get("t") == "ex" and step.get("id"):
-                    ex = Exercise.objects.filter(pk=step["id"]).first()
-                    if ex:
-                        exercises[str(ex.id)] = _exercise_payload(ex)
+                    ex_ids.append(int(step["id"]))
                 if step.get("t") == "word" and step.get("id"):
-                    w = VocabularyWord.objects.filter(pk=step["id"]).first()
-                    if w:
-                        words[str(w.id)] = _word_payload(w)
-                        assets.append(f"/static/img/words/{''.join(ch if ch.isalnum() else '_' for ch in (w.word or '').lower())}.svg")
+                    word_ids.append(int(step["id"]))
         days.append({"date": day.isoformat(), "mission_id": mission.id, "status": mission.status, "blocks": blocks})
+    # Одним запросом на тип, а не по запросу на шаг (было N+1).
+    ex_map = Exercise.objects.in_bulk(set(ex_ids))
+    word_map = VocabularyWord.objects.in_bulk(set(word_ids))
+    for eid in ex_ids:
+        ex = ex_map.get(eid)
+        if ex:
+            exercises[str(ex.id)] = _exercise_payload(ex)
+    for wid in word_ids:
+        w = word_map.get(wid)
+        if w:
+            words[str(w.id)] = _word_payload(w)
+            assets.append(f"/static/img/words/{''.join(ch if ch.isalnum() else '_' for ch in (w.word or '').lower())}.svg")
     pkg = {
         "version": 1,
         "generated_at": timezone.now().isoformat(),

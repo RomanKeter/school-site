@@ -13,7 +13,7 @@ SUBJECT_GEN = {"math": "математики", "ru": "русского язык�
 
 
 def fenya_mission_line(blocks):
-    """Фени называет сегодняшние шаги — только из реальных блоков миссии (не диагностика)."""
+    """Феня называет сегодняшние шаги — только из реальных блоков миссии (не диагностика)."""
     if not blocks or any(b.kind == "diagnostic" for b in blocks):
         return ""
     parts = []
@@ -30,6 +30,21 @@ def fenya_mission_line(blocks):
     if not parts:
         return ""
     return "Миссия дня: " + ", ".join(parts) + ". Начинаем."
+
+
+def fenya_home_line(mission, blocks):
+    """Приветствие директора Фени на главной ребёнка — при любом состоянии миссии.
+
+    Раньше Феня был только у «чистой» миссии в статусе pending; в день знакомства
+    (диагностика) и во время/после миссии его не было видно совсем.
+    """
+    if mission.status == "done":
+        return "Миссия дня выполнена. Сегодня достаточно. Хочешь ещё — открой свободную практику."
+    if any(b.kind == "diagnostic" for b in blocks):
+        return "Я директор этой школы. Сначала Мася познакомится с тобой: несколько задач без оценок. Потом я составлю тебе миссию дня."
+    if mission.status == "pending":
+        return fenya_mission_line(blocks) or "Миссия дня готова. Начинаем."
+    return "Миссия уже идёт. Продолжаем с того места, где остановились."
 
 
 @child_required
@@ -61,7 +76,7 @@ def home(request):
         greeting = "С возвращением! Рада снова тебя видеть."
     return render(request, "child/home.html", {
         "greeting": greeting,
-        "fenya_say": fenya_mission_line(blocks) if mission.status == "pending" else "",
+        "fenya_say": fenya_home_line(mission, blocks),
         "mission": mission,
         "blocks": blocks,
         "current": current,

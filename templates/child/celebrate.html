@@ -17,7 +17,8 @@
   <p>Как тебе было?</p>
   <p>{% for code, emo, label in reflect_options %}<button class="iconbtn" style="width:88px;height:88px;margin:0 8px;background:var(--c-math-bg)" hx-post="{% url 'reflect' %}" hx-vals='{"mood": "{{ code }}"}' hx-target="#reflect" aria-label="{{ label }}">{% if code == "easy" %}{% include "partials/icon.html" with n="face-happy" %}{% elif code == "ok" %}{% include "partials/icon.html" with n="face-ok" %}{% else %}{% include "partials/icon.html" with n="face-hard" %}{% endif %}</button>{% endfor %}</p>
   </div>{% endif %}
-  {% if blk.kind == "surprise" %}{% include "partials/fenya.html" with size="full" say="Миссия дня выполнена. Сегодня достаточно." %}{% endif %}
+  {% if blk.kind == "surprise" %}{% include "partials/fenya.html" with size="full" say="Миссия дня выполнена. Сегодня достаточно." %}
+  {% elif blk.kind == "diagnostic" %}{% include "partials/fenya.html" with size="full" say="Знакомство закончено. Теперь я знаю, какую миссию дня тебе составить." %}{% endif %}
   <a class="btn" href="{% url 'home' %}">Дальше {% include "partials/icon.html" with n="arrow-right" %}</a>
 </div>
 {% endblock %}

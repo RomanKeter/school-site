@@ -162,7 +162,7 @@ def card_context(stats: dict, tip: str) -> dict:
         **stats,
         "tip": tip,
         "fenya_line": fenya_week_line(stats),
-        "fenya": _file_uri("img/fenya/portrait.svg"),
+        "fenya": _file_uri("img/fenya/portrait-cut.svg"),
         "mascot": _file_uri("img/mascot/zubrik-party.svg"),
         "font_cyr_500": _file_uri("fonts/manrope-cyrillic-500-normal.woff2"),
         "font_lat_500": _file_uri("fonts/manrope-latin-500-normal.woff2"),
@@ -187,7 +187,7 @@ def make_caption(stats: dict, tip: str) -> str:
     if stats["ai_count"]:
         parts.append(f"Вопросов к Масе: {stats['ai_count']} (из них отказов: {stats['ai_refused']}).")
     parts.append(f"Совет за ужином: {tip}")
-    parts.append(f"Подпись — директор Фени: {fenya_week_line(stats)}")
+    parts.append(f"Подпись — директор Феня: {fenya_week_line(stats)}")
     parts.append(f"Подробности — {link}")
     text = " ".join(parts)
     return text[:1024]  # лимит подписи Telegram
@@ -208,7 +208,7 @@ def make_text_report(stats: dict, tip: str) -> str:
     if stats["ai_count"]:
         lines.append(f"Вопросов к Масе: {stats['ai_count']}, отказов: {stats['ai_refused']}.")
     lines.append("За ужином: " + tip)
-    lines.append("Директор Фени: " + fenya_week_line(stats))
+    lines.append("Директор Феня: " + fenya_week_line(stats))
     site = getattr(settings, "TELEGRAM_REPORT", {}).get("SITE_URL", "").rstrip("/")
     if site:
         lines.append(f"{site}/parent/")
