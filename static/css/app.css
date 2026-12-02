@@ -329,23 +329,23 @@ a.needs-net,button.needs-net{opacity:.45;pointer-events:none;filter:grayscale(.2
 a.needs-net{position:relative}
 a.needs-net::after,button.needs-net::after{content:"Нужен интернет";display:block;font-size:12px;font-weight:700;color:#5F6663;margin-top:4px;filter:none;opacity:1}
 
-/* Фени — директор (кот-сфинкс). Рисунок на кремовом фоне: даём рамку и скругление, чтобы не «плавал» на белом/синем */
-.fenya{display:flex;align-items:center;gap:16px}
-.fenya img{width:120px;height:120px;flex:none;border-radius:24px;object-fit:cover;object-position:50% 20%;border:3px solid #F3E9D3;background:#F3E9D3;box-shadow:var(--shadow)}
-.fenya.small{margin:0 0 12px}
-.fenya.small img{border-radius:50%}
-.fenya.big img{width:190px;height:190px}
-.fenya.full{justify-content:center;margin:20px 0 24px;text-align:left}
-.fenya.full img{width:160px;height:213px;object-fit:contain;object-position:50% 50%}
+/* Феня — директор (кот-сфинкс). Вырезан из фона (прозрачный WebP): стоит прямо на фоне сайта, как Мася, — без рамок, кругов и подложек */
+.fenya{display:flex;align-items:flex-end;gap:14px}
+.fenya img{width:120px;height:auto;flex:none;filter:drop-shadow(0 6px 8px rgba(30,40,50,.18))}
 .fenya-say{font-size:20px}
-.fenya.small img{width:64px;height:64px}
-.fenya.small .fenya-say{font-size:18px;font-weight:700;padding:0;background:transparent;box-shadow:none;border-radius:0}
 .fenya-name{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-.hero .fenya{flex-direction:row-reverse;position:relative;z-index:1}
-.hero .fenya .bubble{border-radius:20px 20px 6px 20px;max-width:300px;font-size:18px}
-@media (max-width:820px){.hero .fenya{flex-direction:column;justify-content:center;text-align:left}.hero .fenya .bubble{max-width:none;width:100%;border-radius:20px}}
-@media (max-width:520px){.fenya.big img{width:120px;height:120px}.fenya.full img{width:120px;height:160px}.hero .fenya .bubble{font-size:16px}.fenya-say{font-size:17px}}
-.fenya.full .fenya-say{background:#FBF6EA;border:2px solid #F3E9D3;box-shadow:none}
+.fenya.small{margin:0 0 12px;align-items:center}
+.fenya.small img{width:64px}
+.fenya.small .fenya-say{font-size:18px;font-weight:700;padding:0;background:transparent;box-shadow:none;border-radius:0}
+.fenya.big img{width:180px}
+.fenya.full{justify-content:center;margin:20px 0 24px;text-align:left;align-items:center}
+.fenya.full img{width:107px}
+/* Главная ребёнка: Феня у кнопки миссии */
+.fenya.greet{margin-top:20px;align-items:flex-end}
+.fenya.greet img{width:150px;margin-bottom:-28px}
+.fenya.greet .bubble{border-radius:20px 20px 20px 6px;font-size:17px;max-width:440px;margin-bottom:8px}
+.hero .fenya-name{color:var(--blue)}
+@media (max-width:520px){.fenya.big img{width:120px}.fenya.full img{width:90px}.fenya-say{font-size:17px}.fenya.greet img{width:110px}.fenya.greet .bubble{font-size:16px;padding:12px 14px;min-width:0;overflow-wrap:anywhere}}
 /* Белорусский язык (D-800): цвет предмета — уже заложенный токен --c-by */
 :root{--c-by-bg:#E3EFEC}
 body.subj-by{--subj:var(--c-by);--subj-bg:var(--c-by-bg)}
@@ -354,7 +354,7 @@ body.subj-by{--subj:var(--c-by);--subj-bg:var(--c-by-bg)}
 :root{--c-cim:#5E7A52;--c-cim-bg:#EAF0E6}
 body.subj-cim{--subj:var(--c-cim);--subj-bg:var(--c-cim-bg)}
 .tile .ico.cim{background:var(--c-cim-bg);color:var(--c-cim)}
-.fenya-sign{margin-top:16px;padding:12px 16px;background:#FBF6EA;border:2px solid #F3E9D3;border-radius:20px}
+.fenya-sign{margin-top:16px}
 .fenya-sign .fenya.small{margin:0}
 .fenya-sign p{margin:6px 0 0;font-size:14px}
 /* Мася: «коротко» — одна мысль на 10 секунд перед правилом (D-901) */
@@ -416,3 +416,17 @@ body.subj-cim{--subj:var(--c-cim);--subj-bg:var(--c-cim-bg)}
   .mascot .bubble{max-width:100%;min-width:0;overflow-wrap:anywhere;font-size:19px;border-radius:20px}
   .kid-short .bubble{padding:12px 14px}
 }
+/* Телефон, главная: Мася компактнее (рядом с пузырём), чтобы кнопка миссии и Феня были ближе к верху */
+@media (max-width:560px){
+  .hero .mascot.big{flex-direction:row;align-items:flex-end;gap:10px}
+  .hero .mascot.big img{width:92px;height:110px}
+  .hero .mascot.big .bubble{font-size:17px;padding:12px 14px}
+  .hero{padding:20px 18px}
+  .fenya.greet{margin-left:-6px}
+  .fenya.greet img{margin-bottom:-20px}
+  .hero .path{margin:14px 0;gap:6px}
+  .hero .path .step{font-size:15px;padding:6px 12px;min-height:40px;gap:6px}
+  .hero .path .dash{display:none}
+  .hero .mascot.big .bubble{flex:1;min-width:0}
+}
+

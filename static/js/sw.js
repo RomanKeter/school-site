@@ -1,6 +1,6 @@
 /* Service worker: оболочка приложения и пакет дня (IMP-OFF-1, IMP-OFF-2). */
-const SHELL = "masya-shell-v2";
-const PAGES = "masya-pages-v1";
+const SHELL = "masya-shell-v3";
+const PAGES = "masya-pages-v2";
 const SHELL_URLS = [
   "/static/css/app.css",
   "/static/js/app.js",
