@@ -121,8 +121,6 @@ def check_exercise(request, block_id, exercise_id):
     hints_used = int(request.POST.get("hints_used", 0))
     duration_ms = int(request.POST.get("duration_ms", 0))
     show_solution = block.kind != "diagnostic" and request.POST.get("show_solution") == "1"
-    if show_solution:
-        given = {}
     today = local_today(child.family)
 
     att, fb = services.submit_answer(

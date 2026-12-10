@@ -119,7 +119,8 @@
     let item = { type: "ex" };
     if (pkg && m && path.indexOf("/ex/") !== -1) {
       item = (pkg.exercises || {})[m[2]] || {};
-      correct = checkOffline(item.type, item.answer, given);
+      const requestedSolution = item.solution_on_request && params.show_solution === "1";
+      correct = !requestedSolution && checkOffline(item.type, item.answer, given);
     } else if (pkg && m && path.indexOf("/word/") !== -1) {
       item = (pkg.words || {})[m[2]] || {};
       const expect = item.word || item.translation_ru || "";

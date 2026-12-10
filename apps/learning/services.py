@@ -80,7 +80,10 @@ def submit_answer(child, *, exercise=None, word=None, word_mode="", block: Block
                 "is_final": found.is_final, "q": found.q, "phrase": "", "stars": 0,
                 "solution_steps": [], "mastery_status": None, "duplicate": True,
             }
+    on_request = exercise is not None and bool((exercise.payload or {}).get("textbook"))
     if exercise:
+        if on_request and solution_shown:
+            given = {}
         result = check(exercise.type, exercise.payload, exercise.answer, given)
         est = exercise.est_seconds
         skill = exercise.skill
@@ -101,7 +104,6 @@ def submit_answer(child, *, exercise=None, word=None, word_mode="", block: Block
     if solution_shown and not result.correct:
         q = 1
 
-    on_request = exercise is not None and bool((exercise.payload or {}).get("textbook"))
     is_final = result.correct or solution_shown or final_now or (attempt_no >= 3 and not on_request)
     att = Attempt.objects.create(
         child=child, exercise=exercise, word=word, word_mode=word_mode, block=block,
