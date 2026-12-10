@@ -5,7 +5,9 @@ from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
 from apps.accounts.services import create_child, create_parent
-from apps.content.models import Subject
+from apps.content.models import Skill, Subject
+from apps.content.math_textbook import catalog
+from apps.content.textbook_course import PREFIX
 from apps.rewards.badges import seed_badges
 
 
@@ -33,7 +35,9 @@ class Command(BaseCommand):
             "math_expressions.json", "math_fractions_more.json",
             "math_fractions_q3.json", "math_geometry.json",
         )
-        for name in (*math_full, "en_words.json", "en_program.json", *RU_FILES, *BY_FILES, *CIM_FILES):
+        math_active = catalog() and Skill.objects.filter(topic__external_key__startswith=PREFIX, status="published").exists()
+        math_files = () if math_active else math_full
+        for name in (*math_files, "en_words.json", "en_program.json", *RU_FILES, *BY_FILES, *CIM_FILES):
             call_command("import_content", str(samples / name), update=True)
         call_command("seed_feynman")
         call_command("seed_homework")

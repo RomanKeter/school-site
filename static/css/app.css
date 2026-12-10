@@ -308,3 +308,41 @@ body.subj-cim{--subj:var(--c-cim);--subj-bg:var(--c-cim-bg)}
 a.needs-net,button.needs-net{opacity:.45;pointer-events:none;filter:grayscale(.2)}
 a.needs-net{position:relative}
 a.needs-net::after,button.needs-net::after{content:"Нужен интернет";display:block;font-size:12px;font-weight:700;color:#5F6663;margin-top:4px;filter:none;opacity:1}
+
+/* Mathematics textbook */
+.book-card { width: min(100%, 840px); margin-inline: auto; }
+.book-heading { margin-block: 1.25rem; }
+.book-heading p { margin-block: 0 .45rem; }
+.book-heading h1 { margin: 0; }
+.book-index { margin-top: 1rem; }
+.book-chapter, .book-page { border: 1px solid currentColor; border-radius: 16px; margin-block: .65rem; }
+.book-chapter summary, .book-page summary { cursor: pointer; font-weight: 800; padding: .8rem 1rem; }
+.book-links, .book-task-grid { list-style: none; padding: 0; }
+.book-links { margin: 0; padding: 0 .65rem .65rem; }
+.book-links a { display: grid; padding: .7rem; border-radius: 12px; }
+.book-links a:hover, .book-links a:focus-visible { background: #e9f1fb; }
+.book-links small, .book-task-grid small { display: block; font-size: .78rem; }
+.book-jump { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-block: 1rem; }
+.book-task-grid { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); }
+.book-task-grid .btn { display: grid; width: 100%; text-align: center; }
+.book-page-image { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; border-radius: 12px; background: white; }
+.book-answer input { min-width: 0; width: min(100%, 14rem); min-height: 48px; border: 1px solid currentColor; border-radius: 12px; font: inherit; padding: .55rem .75rem; }
+.book-diagram { margin: 1.25rem 0; }
+.book-diagram figcaption { margin-top: .5rem; }
+.book-fraction-strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: .25rem; }
+.book-fraction-strip span { min-height: 2rem; background: white; border: 1px solid #53677d; border-radius: .4rem; }
+.book-fraction-strip span:nth-child(-n+5) { background: #e8a317; }
+.book-fraction-strip span:nth-child(-n+3) { background: #2f6fdb; }
+@media (max-width: 700px) {
+  .subj-math .topbar { gap: .45rem; padding: .5rem .75rem; }
+  .subj-math .topbar .who { gap: .3rem; min-width: 0; overflow-wrap: anywhere; font-size: 1rem; }
+  .subj-math .topbar .avatar img { width: 30px; height: 30px; }
+  .subj-math .topbar .stat { gap: .25rem; padding: .35rem; font-size: .9rem; }
+  .subj-math .topbar .stat .ico-svg { width: 16px; height: 16px; }
+  .subj-math .topbar .iconbtn { min-width: 44px; min-height: 44px; }
+  .subj-math .topbar .iconbtn .ico-svg { width: 22px; height: 22px; }
+  .book-card { padding: .8rem; }
+}
+.book-find { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; margin-block: 1rem; }
+.book-find label { display: grid; gap: .3rem; }
+.book-find input, .book-find select { width: 100%; max-width: 9rem; min-height: 44px; padding: .35rem .6rem; border: 1px solid currentColor; border-radius: 12px; font: inherit; }

@@ -2,17 +2,25 @@
 {% load learn %}
 {% block content %}
 <div class="task card" id="worked">
-  <div class="muted">{% include "partials/icon.html" with n="eye" %} Разбор примера</div>
+  <div class="muted">{% include "partials/icon.html" with n="eye" %} {% if example.textbook %}Урок по учебнику{% else %}Разбор примера{% endif %}</div>
+  {% if example.textbook %}
+  <p class="muted"><a href="{% url 'textbook_lesson' example.textbook.lesson %}">Часть {{ example.textbook.part }} · § {{ example.textbook.paragraph }} · с. {{ example.textbook.page }}</a></p>
+  {% endif %}
   <h1>{{ example.title|default:skill.title }}</h1>
   {% if skill.rule_card %}<p class="hint">{% include "partials/icon.html" with n="rule" %} {{ skill.rule_card }}</p>{% endif %}
+  {% if example.textbook.image %}
+    <a href="{% url 'textbook_lesson' example.textbook.lesson %}">
+      <img class="book-page-image" src="{% url 'textbook_image' example.textbook.image %}" alt="{{ skill.title }}, условия и рисунки учебника" lang="be">
+    </a>
+  {% endif %}
   {% visual_model example.model %}
   <ol class="steps-list" style="font-size:22px">
     {% for s in example.steps %}<li class="wstep">{{ s }}</li>{% endfor %}
   </ol>
   <div class="actions">
     <span></span>
-    <button class="btn secondary" type="button" id="worked-more">Дальше {% include "partials/icon.html" with n="arrow-down" %}</button>
-    <form method="post" action="{% url 'worked_next' blk.id %}" id="worked-go" hidden>{% csrf_token %}<button class="btn">Понятно, попробую {% include "partials/icon.html" with n="arrow-right" %}</button></form>
+    <button class="btn secondary" type="button" id="worked-more"{% if not example.steps %} hidden{% endif %}>Дальше {% include "partials/icon.html" with n="arrow-down" %}</button>
+    <form method="post" action="{% url 'worked_next' blk.id %}" id="worked-go"{% if example.steps %} hidden{% endif %}>{% csrf_token %}<button class="btn">Понятно, попробую {% include "partials/icon.html" with n="arrow-right" %}</button></form>
   </div>
 </div>
 {% endblock %}

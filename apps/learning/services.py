@@ -101,7 +101,8 @@ def submit_answer(child, *, exercise=None, word=None, word_mode="", block: Block
     if solution_shown and not result.correct:
         q = 1
 
-    is_final = result.correct or attempt_no >= 3 or solution_shown or final_now
+    on_request = exercise is not None and bool((exercise.payload or {}).get("textbook"))
+    is_final = result.correct or solution_shown or final_now or (attempt_no >= 3 and not on_request)
     att = Attempt.objects.create(
         child=child, exercise=exercise, word=word, word_mode=word_mode, block=block,
         context=context, answer_given=given if isinstance(given, dict) else {"value": given},
@@ -128,12 +129,12 @@ def submit_answer(child, *, exercise=None, word=None, word_mode="", block: Block
         feedback["phrase"] = phrase("correct_first" if attempt_no == 1 and hints_used == 0 else "correct_retry")
         if exercise and exercise.type in ru_types.RU_TYPES:  # D-202: правило после верного ответа
             feedback["explain"] = (exercise.payload or {}).get("explain", "")
-    elif is_final:
+    elif is_final and (not on_request or solution_shown):
         feedback["phrase"] = phrase("solution")
         feedback["correct_answer"] = correct_answer_text(exercise=exercise, word=word, word_mode=word_mode)
         if exercise:
             feedback["solution_steps"] = (exercise.payload or {}).get("solution_steps") or []
-            if exercise.type == "step_by_step":
+            if exercise.type == "step_by_step" and not feedback["solution_steps"]:
                 feedback["solution_steps"] = [
                     f"{s.get('ask', '')} → {s.get('answer')}" for s in (exercise.payload or {}).get("steps") or []
                 ]

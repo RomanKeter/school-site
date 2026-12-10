@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block bodyclass %}subj-math{% endblock %}
+{% block content %}
+<article class="task card book-card" data-book-activity>
+  <a class="btn secondary small" href="{% url 'map' 'math' %}">← Оглавление</a>
+  <header class="book-heading">
+    <p class="muted">Учебник · часть {{ lesson.part }} · с. {{ lesson.range }}</p>
+    <h1 lang="be">{% if lesson.paragraph %}§ {{ lesson.paragraph }}. {% endif %}{{ lesson.title }}</h1>
+  </header>
+  {% if lesson.key == "2-p5" %}
+    <figure class="book-diagram" lang="be">
+      <div class="book-fraction-strip" role="img" aria-label="Восем роўных частак: тры сінія, дзве аранжавыя, тры без колеру">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <figcaption>Да абеду адрамантавалі тры восьмыя дарожкі, пасля абеду — яшчэ дзве. Кожная частка мае той жа памер.</figcaption>
+    </figure>
+  {% endif %}
+  <nav class="book-jump" aria-label="Навигация по уроку">
+    {% if skill %}
+      <form method="post" action="{% url 'practice_skill' skill.id %}">{% csrf_token %}<button class="btn small">Начать урок с Масей</button></form>
+    {% endif %}
+    <a class="btn secondary small" href="#exercises">К заданиям</a>
+    {% if following %}<a class="btn secondary small" href="{% url 'textbook_lesson' following.key %}">Следующий урок →</a>{% endif %}
+  </nav>
+  <section aria-label="Материал учебника">
+    {% for page in lesson.pages %}
+      <details id="page-{{ page.number }}" class="book-page"{% if page.number|stringformat:"s" == open_page %} open{% endif %}>
+        <summary>Страница {{ page.number }}</summary>
+        <a href="{% url 'textbook_image' page.image %}" aria-label="Увеличить страницу {{ page.number }}">
+          <img class="book-page-image" src="{% url 'textbook_image' page.image %}" loading="lazy"
+               alt="{{ lesson.title }}. Частка {{ lesson.part }}, старонка {{ page.number }}" lang="be">
+        </a>
+      </details>
+    {% endfor %}
+  </section>
+  {% if lesson.exercises %}
+  <section id="exercises" aria-labelledby="book-exercises">
+    <h2 id="book-exercises">Задания</h2>
+    {% regroup lesson.exercises by rubric as groups %}
+    {% for group in groups %}
+      {% if group.grouper %}<h3 lang="be">{{ group.grouper }}</h3>{% endif %}
+      <ul class="book-task-grid">
+      {% for task in group.list %}
+        <li><a class="btn secondary small" href="{% url 'textbook_exercise' lesson.key task.id %}">
+          <span>{{ task.title }}</span><small>с. {{ task.page }}</small>
+        </a></li>
+      {% endfor %}
+      </ul>
+    {% endfor %}
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

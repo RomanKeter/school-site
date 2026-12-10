@@ -314,7 +314,7 @@
 
   // ---------- Активное время (пинг каждые 30 с, если было действие за 60 с) ----------
   function initActivity() {
-    if (!document.body.dataset.child || !document.querySelector("form.taskform, #worked")) return;
+    if (!document.body.dataset.child || !document.querySelector("form.taskform, #worked, [data-book-activity]")) return;
     let last = Date.now();
     ["click", "keydown", "touchstart"].forEach((ev) => document.addEventListener(ev, () => (last = Date.now()), { passive: true }));
     setInterval(function () {

@@ -127,7 +127,7 @@
         || String(given.value || "").trim().toLowerCase() === String(item.translation_ru || "").trim().toLowerCase();
     }
     const attemptNo = Number(params.attempt_no || 1);
-    isFinal = correct || attemptNo >= 3 || params.show_solution === "1";
+    isFinal = correct || params.show_solution === "1" || (attemptNo >= 3 && !item.solution_on_request);
     const rec = {
       client_uuid: uuid(),
       client_created_at: new Date().toISOString(),
@@ -146,7 +146,16 @@
     };
     await idbPut("queue", rec);
     const phrase = correct ? (attemptNo === 1 ? "Молодец!" : "Получилось!") : (isFinal ? "Разберём вместе в следующий раз." : "Почти! Попробуй ещё раз.");
-    const html = `<div class="fb ${correct ? "ok" : "almost"}" data-final="${isFinal ? "1" : "0"}"><p>${phrase}</p>${isFinal ? `<p class="next"><a class="btn" href="/play/${m ? m[1] : ""}/">Дальше</a></p>` : ""}</div>`;
+    const explanation = params.show_solution === "1" && item.solution_on_request
+      ? (item.payload?.solution_steps || []) : [];
+    const steps = document.createElement("ol");
+    explanation.forEach((text) => {
+      const row = document.createElement("li");
+      row.textContent = text;
+      steps.append(row);
+    });
+    const details = explanation.length ? steps.outerHTML : "";
+    const html = `<div class="fb ${correct ? "ok" : "almost"}" data-final="${isFinal ? "1" : "0"}"><p>${phrase}</p>${details}${isFinal ? `<p class="next"><a class="btn" href="/play/${m ? m[1] : ""}/">Дальше</a></p>` : ""}</div>`;
     const box = document.getElementById("feedback") || target;
     if (box) box.innerHTML = html;
     const ev = new CustomEvent("htmx:afterSwap", { bubbles: true, detail: { target: box, elt: box } });

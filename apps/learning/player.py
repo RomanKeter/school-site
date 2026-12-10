@@ -54,7 +54,7 @@ def resolve(block: Block):
         if ex is None and prefer and level == 1:
             ex = Exercise.objects.filter(pk=prefer, skill=skill).first()
         if ex is None:
-            qs = Exercise.objects.filter(skill=skill, status="published")
+            qs = Exercise.objects.filter(skill=skill, status="published").exclude(type="notebook")
             d = pick_difficulty(set(qs.values_list("difficulty", flat=True)), level)
             ex = qs.filter(difficulty=d).order_by("?").first() if d else None
         if ex is None:
@@ -77,7 +77,7 @@ def resolve(block: Block):
             return {"kind": "exercise", "exercise": item.exercise, "stage": "review", "review_item": item}
         ex = Exercise.objects.filter(pk=step["chosen"]).first() if step.get("chosen") else None
         if ex is None:
-            qs = Exercise.objects.filter(skill=skill, status="published")
+            qs = Exercise.objects.filter(skill=skill, status="published").exclude(type="notebook")
             level = int(block.meta.get("level", 1))
             d = pick_difficulty(set(qs.values_list("difficulty", flat=True)), level)
             ex = qs.filter(difficulty=d).order_by("?").first() if d else qs.order_by("?").first()

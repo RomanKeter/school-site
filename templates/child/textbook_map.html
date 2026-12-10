@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block bodyclass %}subj-math{% endblock %}
+{% block content %}
+<div class="task card book-card">
+  <h1>Математика · 5 класс</h1>
+  <p class="muted">Учебник Герасімава, Піруткі і Лабанава · 2025</p>
+  {% if resume_lesson %}
+    <a class="btn" href="{% if resume_task %}{% url 'textbook_exercise' resume_lesson.key resume_task %}{% else %}{% url 'textbook_lesson' resume_lesson.key %}{% endif %}">Продолжить · {% if resume_lesson.paragraph %}§ {{ resume_lesson.paragraph }}{% else %}{{ resume_lesson.title }}{% endif %}</a>
+  {% endif %}
+  <form method="get" class="book-find" aria-label="Поиск задания">
+    <label>Часть
+      <select name="part"><option value="1">1</option><option value="2"{% if part == "2" %} selected{% endif %}>2</option></select>
+    </label>
+    <label>Номер задания <input name="number" value="{{ number }}" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" required></label>
+    <button class="btn small">Найти</button>
+  </form>
+  {% if number %}
+    <ul class="book-links">
+    {% for match in matches %}
+      <li><a href="{% url 'textbook_exercise' match.lesson.key match.task.id %}">
+        <span>{{ match.task.title }} · {% if match.lesson.paragraph %}§ {{ match.lesson.paragraph }}. {% endif %}<span lang="be">{{ match.lesson.title }}</span></span>
+        <small>Ч. {{ match.lesson.part }} · с. {{ match.task.page }}</small>
+      </a></li>
+    {% empty %}<li>В выбранной части такого номера нет.</li>{% endfor %}
+    </ul>
+  {% endif %}
+  <nav aria-label="Оглавление учебника" class="book-index">
+    {% for chapter in chapters %}
+      <details class="book-chapter"{% if chapter.open %} open{% endif %}>
+        <summary lang="be">{{ chapter.title }}</summary>
+        <ol class="book-links">
+          {% for lesson in chapter.lessons %}
+          <li><a href="{% url 'textbook_lesson' lesson.key %}">
+            <span lang="be">{% if lesson.paragraph %}§ {{ lesson.paragraph }}. {% endif %}{{ lesson.title }}</span>
+            <small>Ч. {{ lesson.part }} · с. {{ lesson.range }}{% if lesson.status %} · {{ lesson.status }}{% endif %}</small>
+          </a></li>
+          {% endfor %}
+        </ol>
+      </details>
+    {% endfor %}
+  </nav>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block bodyclass %}subj-math{% endblock %}
+{% block content %}
+<article class="task card book-card" data-book-activity>
+  <a class="btn secondary small" href="{% url 'textbook_lesson' lesson.key %}#exercises">← К заданиям урока</a>
+  <header class="book-heading">
+    <p class="muted">Часть {{ lesson.part }}{% if lesson.paragraph %} · § {{ lesson.paragraph }}{% endif %} · с. {{ task.page }}</p>
+    <h1 lang="be">{{ task.rubric|default:"Заданне" }} · {{ task.title }}</h1>
+  </header>
+  <a href="{% url 'textbook_image' task.image %}" aria-label="Увеличить задание {{ task.title }}">
+    <img class="book-page-image" src="{% url 'textbook_image' task.image %}" alt="{{ task.text }}" lang="be">
+  </a>
+  {% if task.continuation %}
+    <details class="book-page">
+      <summary>Следующая страница</summary>
+      <a href="{% url 'textbook_image' task.continuation %}" aria-label="Увеличить продолжение">
+        <img class="book-page-image" src="{% url 'textbook_image' task.continuation %}" loading="lazy" alt="Начало следующей страницы учебника">
+      </a>
+    </details>
+  {% endif %}
+  <p><a href="{% url 'textbook_lesson' lesson.key %}?page={{ task.page }}#page-{{ task.page }}">Посмотреть страницу {{ task.page }} в уроке</a></p>
+  {% if question %}
+  <form class="book-answer" method="post" action="{% url 'textbook_check' lesson.key task.id %}"
+        hx-post="{% url 'textbook_check' lesson.key task.id %}" hx-target="#book-feedback">
+    {% csrf_token %}
+    <label for="book-answer" lang="be">{{ question }}</label>
+    <div class="book-jump">
+      <input id="book-answer" name="value" type="text" autocomplete="off" maxlength="60" required>
+      <button class="btn">Проверить</button>
+    </div>
+  </form>
+  <div id="book-feedback" aria-live="polite"></div>
+  {% else %}
+    <p class="muted">Реши в тетради. Если трудно начать, попроси Масю о подсказке.</p>
+  {% endif %}
+  <div class="book-jump">
+    <button class="btn secondary small" type="button" hx-post="{% url 'textbook_help' lesson.key task.id 'hint' %}" hx-target="#book-hint">Подсказка Маси</button>
+    {% if has_solution %}
+    <button class="btn secondary small" type="button" hx-post="{% url 'textbook_help' lesson.key task.id 'solution' %}" hx-target="#book-solution">Показать решение</button>
+    {% elif task.printed_answer %}
+    <button class="btn secondary small" type="button" hx-post="{% url 'textbook_help' lesson.key task.id 'answer' %}" hx-target="#book-solution">Сверить ответ с учебником</button>
+    {% endif %}
+  </div>
+  <div id="book-hint" aria-live="polite"></div>
+  <div id="book-solution" aria-live="polite"></div>
+  {% if following %}<p><a class="btn small" href="{% url 'textbook_exercise' lesson.key following.id %}">К заданию {{ following.title }} →</a></p>{% endif %}
+</article>
+{% endblock %}

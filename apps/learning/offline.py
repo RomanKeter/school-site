@@ -64,6 +64,7 @@ def _exercise_payload(ex: Exercise) -> dict:
         "answer": ex.answer or {},
         "hints": payload.get("hints") or [],
         "skill_id": ex.skill_id,
+        "solution_on_request": bool(payload.get("textbook")),
         "est_seconds": ex.est_seconds,
     }
 
@@ -156,6 +157,8 @@ def sync_item(child, item: dict) -> dict:
         word = VocabularyWord.objects.filter(pk=item["word_id"]).first()
     if item.get("block_id"):
         block = Block.objects.filter(pk=item["block_id"], child=child).first()
+    if exercise and exercise.type == "notebook":
+        return {"ok": False, "error": "проверка в тетради"}
     if not exercise and not word:
         return {"ok": False, "error": "нет задания"}
 

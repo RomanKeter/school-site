@@ -1,6 +1,8 @@
 import json
 import random
 
+from django.db import transaction
+
 from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -103,6 +105,8 @@ def check_exercise(request, block_id, exercise_id):
     child = request.child
     block = get_object_or_404(Block, pk=block_id, child=child)
     ex = get_object_or_404(Exercise, pk=exercise_id)
+    if ex.type == "notebook":
+        return HttpResponseBadRequest("notebook exercise")
     if player.current_exercise_id(block) != ex.id:
         # повторная отправка уже засчитанного задания — без повторного начисления (AC-1-08)
         return render(request, "partials/feedback.html", {
@@ -116,7 +120,9 @@ def check_exercise(request, block_id, exercise_id):
     attempt_no = int(request.POST.get("attempt_no", 1))
     hints_used = int(request.POST.get("hints_used", 0))
     duration_ms = int(request.POST.get("duration_ms", 0))
-    show_solution = request.POST.get("show_solution") == "1"
+    show_solution = block.kind != "diagnostic" and request.POST.get("show_solution") == "1"
+    if show_solution:
+        given = {}
     today = local_today(child.family)
 
     att, fb = services.submit_answer(
@@ -143,6 +149,21 @@ def check_exercise(request, block_id, exercise_id):
         "attempt_no": attempt_no, "hints_used": hints_used,
         "next_url": f"/play/{block.id}/" if fb["is_final"] else None,
     })
+
+
+@child_required
+@require_POST
+@transaction.atomic
+def notebook_next(request, block_id, exercise_id):
+    gated = _gate(request)
+    if gated:
+        return gated
+    block = get_object_or_404(Block.objects.select_for_update(), pk=block_id, child=request.child)
+    if player.current_exercise_id(block) == exercise_id:
+        get_object_or_404(Exercise, pk=exercise_id, type="notebook")
+        mission_builder.advance_block(block)
+        _after_final(block, local_today(request.child.family))
+    return redirect("play_block", block_id=block.id)
 
 
 @child_required

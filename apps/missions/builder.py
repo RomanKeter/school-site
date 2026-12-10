@@ -32,7 +32,7 @@ def current_skill(child, subject_code: str):
     for sk in skills:
         m = masteries.get(sk.id)
         status = m.status if m else "not_started"
-        if status in ("mastered",):
+        if status == "mastered" or (m and m.lessons_done and sk.worked_example.get("textbook")):
             continue
         # prerequisites
         prereqs = list(sk.prerequisites.all())
@@ -57,6 +57,13 @@ def _lesson_queue(skill, level=1):
     exs = list(Exercise.objects.filter(skill=skill, status="published").order_by("difficulty", "id"))
     if not exs:
         return []
+    if skill.worked_example.get("textbook"):
+        # A mission is a short selection from the paragraph. The map opens all its numbers.
+        marked = [ex for ex in exs if ex.type != "notebook"]
+        selected = sorted((marked + [ex for ex in exs if ex.type == "notebook"])[:4], key=lambda ex: ex.id)
+        return [{"t": "worked", "skill": skill.id}] + [
+            {"t": "ex", "id": ex.id, "stage": "solo"} for ex in selected
+        ]
     by_diff = {}
     for e in exs:
         by_diff.setdefault(e.difficulty, []).append(e)
@@ -92,7 +99,8 @@ def _word_queue(child, today, n=5):
 
 
 def _review_queue(child, today, limit, budget_s):
-    items = list(srs_svc.due_items(child, today)[:limit])
+    due = srs_svc.due_items(child, today).exclude(skill__status="archived").exclude(exercise__status="archived")
+    items = list(due[:limit])
     items = interleave(items, key=lambda it: it.group_key())
     q = []
     used = 0
@@ -146,7 +154,7 @@ def build_regular(child, mission: DailyMission, today: dt.date, order: int = 0) 
     """Обычная миссия: разминка → повторение → урок → 5 слов → сюрприз (FR-MIS-1)."""
     # 1. Разминка
     warm_skill = None
-    mastered = SkillMastery.objects.filter(child=child, status="mastered").select_related("skill").first()
+    mastered = SkillMastery.objects.filter(child=child, status="mastered", skill__status="published").select_related("skill").first()
     if mastered:
         warm_skill = mastered.skill
     else:
@@ -172,7 +180,7 @@ def build_regular(child, mission: DailyMission, today: dt.date, order: int = 0) 
         order += 1
 
     # 3. Назначенный родителем навык
-    assigned = AssignedSkill.objects.filter(child=child, date=today, used=False).select_related("skill").first()
+    assigned = AssignedSkill.objects.filter(child=child, date=today, used=False, skill__status="published").select_related("skill").first()
     lesson_skill = assigned.skill if assigned else None
     # приоритет предметов по дню недели: Пн/Пт/Вс — math, Вт/Чт — русский (D-204), Ср/Сб — белорусский (D-805); en — урок слов отдельно
     if lesson_skill is None:

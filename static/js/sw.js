@@ -1,6 +1,6 @@
 /* Service worker: оболочка приложения и пакет дня (IMP-OFF-1, IMP-OFF-2). */
-const SHELL = "masya-shell-v1";
-const PAGES = "masya-pages-v1";
+const SHELL = "masya-shell-v2";
+const PAGES = "masya-pages-v2";
 const SHELL_URLS = [
   "/static/css/app.css",
   "/static/js/app.js",
@@ -29,7 +29,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname === "/sw.js") return;
   // API пакета и синхронизации — только сеть
-  if (url.pathname.startsWith("/offline/")) {
+  if (url.pathname.startsWith("/offline/") || url.pathname.startsWith("/math/book/")) {
     event.respondWith(fetch(req));
     return;
   }

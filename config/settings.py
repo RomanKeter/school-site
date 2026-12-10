@@ -103,6 +103,7 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+MATH_TEXTBOOK_ROOT = Path(os.environ.get("MATH_TEXTBOOK_ROOT", MEDIA_ROOT / "math-textbook"))
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

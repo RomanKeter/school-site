@@ -1,0 +1,17 @@
+{% if solution %}
+<section class="hint" lang="be">
+  <h2>Разбор рашэння</h2>
+  <ol>{% for step in solution %}<li>{{ step }}</li>{% endfor %}</ol>
+</section>
+{% elif printed_answer %}
+<section class="hint" lang="be">
+  <h2>Адказ з вучэбнага дапаможніка</h2>
+  <p>{{ printed_answer }}</p>
+</section>
+{% else %}
+<section class="hint" lang="be">
+  {% include "partials/mascot.html" with state="hint" size="small" %}
+  <ol>{% for hint in hints %}<li>{{ hint }}</li>{% endfor %}</ol>
+  {% if hints|length == 1 %}<button class="btn secondary small" type="button" hx-post="{% url 'textbook_help' lesson.key task.id 'next-hint' %}" hx-target="#book-hint">Ещё подсказка</button>{% endif %}
+</section>
+{% endif %}
