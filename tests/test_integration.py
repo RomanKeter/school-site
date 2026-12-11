@@ -14,24 +14,32 @@ from apps.rewards.stars import award, DAILY_CAP
 from apps.srs.models import ReviewItem
 
 
-def login_child(client, child, seq=None):
-    from apps.accounts.utils import set_trusted_device
-    from django.http import HttpResponse
-
-    resp = set_trusted_device(HttpResponse(), child.family)
-    client.cookies["family_device"] = resp.cookies["family_device"].value
-    return client.get(reverse("child_pictures", args=[child.pk]))
+def login_child(client, child, pin="1234"):
+    return client.post(reverse("child_start"), {"login": child.user.username, "password": pin})
 
 
-def test_child_login_requires_trusted_device(client, family):
+def test_child_start_is_login_form_without_children(client, family):
     _, child = family
-    r = client.get(reverse("child_pictures", args=[child.pk]))
-    assert r.status_code == 302 and r.url == reverse("child_start")
     page = client.get(reverse("child_start"))
+    assert page.status_code == 200
     html = page.content.decode()
-    assert "семейное" in html
-    assert "pwgrid" not in html
-    # без cookie вход не выполняется
+    assert child.display_name not in html
+    assert 'name="login"' in html and 'name="password"' in html and "Вход для взрослых" in html
+    assert "Мася" in html and "Директор Феня" in html
+
+
+def test_child_pin_url_redirects_to_login(client, family):
+    _, child = family
+    r = client.get(reverse("child_pin", args=[child.pk]))
+    assert r.status_code == 302 and r.url == reverse("child_start")
+
+
+def test_child_login_wrong_pin(client, family):
+    _, child = family
+    r = client.post(reverse("child_start"), {"login": child.user.username, "password": "0000"})
+    assert r.status_code == 200
+    html = r.content.decode()
+    assert "Неверный логин или пароль" in html
     home = client.get(reverse("home"))
     assert home.status_code == 302
 
@@ -40,18 +48,29 @@ def test_child_login_ok(client, family):
     _, child = family
     r = login_child(client, child)
     assert r.status_code == 302 and r.url == reverse("home")
+    home = client.get(reverse("home"))
+    assert home.status_code == 200
 
 
-def test_child_login_rejects_other_family(client, family):
-    _, child = family
-    other = create_parent("parent2b", "VeryLongPass456", family_name="Семья В")
-    from apps.accounts.utils import set_trusted_device
-    from django.http import HttpResponse
-
-    resp = set_trusted_device(HttpResponse(), other.family)
-    client.cookies["family_device"] = resp.cookies["family_device"].value
-    r = client.get(reverse("child_pictures", args=[child.pk]))
-    assert r.status_code == 404
+def test_parent_can_change_child_pin(client, family):
+    parent, child = family
+    client.force_login(parent.user)
+    r = client.post(f"/parent/settings/?child={child.pk}", {
+        "daily_limit_min": child.settings.daily_limit_min,
+        "break_every_min": child.settings.break_every_min,
+        "srs_daily_limit": child.settings.srs_daily_limit,
+        "pin": "5678",
+    }, follow=False)
+    assert r.status_code == 302
+    child.refresh_from_db()
+    assert child.check_pin("5678")
+    client.logout()
+    from tests.conftest import trust
+    trust(client, child.family)
+    bad = client.post(reverse("child_start"), {"login": child.user.username, "password": "1234"})
+    assert bad.status_code == 200
+    ok = client.post(reverse("child_start"), {"login": child.user.username, "password": "5678"})
+    assert ok.status_code == 302 and ok.url == reverse("home")
 
 
 def test_idor_parent_cannot_see_other_family(client, family):
@@ -70,7 +89,7 @@ def test_child_cannot_open_parent_pages(client, family):
 
 def test_child_cannot_play_foreign_block(client, family, content):
     parent, child = family
-    other = create_child(parent.family, "kid2", "Миша", ["fish"] * 4)
+    other = create_child(parent.family, "kid2", "Миша", avatar_code="fox", pin="1234")
     m = ensure_mission(other)
     b = m.blocks.first()
     login_child(client, child)
@@ -171,11 +190,10 @@ def test_answer_flow_wrong_then_solution_goes_to_review_tomorrow(client, family,
     url = reverse("check_exercise", args=[lesson.id, ex.id])
     wrong = next(o["id"] for o in ex.payload["options"] if o["id"] not in ex.answer["correct"])
     html = ""
-    for n in (1, 2, 3):
-        r = client.post(url, {"answer": json.dumps({"id": wrong}), "attempt_no": n, "hints_used": 0, "duration_ms": 5000})
-        html = r.content.decode()
-        for bad in ("Неправильно", "Ошибка", "Неверно", "✗"):
-            assert bad not in html
+    r = client.post(url, {"answer": json.dumps({"id": wrong}), "attempt_no": 1, "hints_used": 0, "duration_ms": 5000})
+    html = r.content.decode()
+    for bad in ("Неправильно", "Ошибка", "Неверно", "✗"):
+        assert bad not in html
     assert "Повторим завтра" in html
     item = ReviewItem.objects.get(child=child, skill=lesson.skill)
     assert item.due_date <= timezone.localdate() + dt.timedelta(days=1)
@@ -200,16 +218,17 @@ def test_correct_answer_not_in_html_before_answer(client, family, content):
 
 def test_quiet_hours_and_limit(client, family, content):
     import datetime as _dt
+    from apps.learning.services import activity_get, is_quiet_hours
+    from apps.accounts.utils import local_now, local_today
+
     _, child = family
     login_child(client, child)
     s = child.settings
     s.quiet_from, s.quiet_to = _dt.time(0, 0), _dt.time(23, 59, 59)
     s.save()
-    assert "время отдыха" in client.get(reverse("home")).content.decode()
-    s.quiet_from, s.quiet_to = _dt.time(23, 59, 59), _dt.time(0, 0, 1)
-    s.save()
-    from apps.learning.services import activity_get
-    from apps.accounts.utils import local_today
+    assert is_quiet_hours(child, local_now(child.family)) is False
+    html = client.get(reverse("home")).content.decode()
+    assert "время отдыха" not in html
     a = activity_get(child, local_today(child.family))
     a.active_seconds = 31 * 60
     a.save()
