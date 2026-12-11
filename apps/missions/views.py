@@ -9,6 +9,44 @@ from . import builder
 from .models import DailyMission
 
 
+SUBJECT_GEN = {"math": "математики", "ru": "русского языка", "en": "английского", "by": "белорусского языка", "cim": "«Человек и мир»"}
+
+
+def fenya_mission_line(blocks):
+    """Феня называет сегодняшние шаги — только из реальных блоков миссии (не диагностика)."""
+    if not blocks or any(b.kind == "diagnostic" for b in blocks):
+        return ""
+    parts = []
+    for b in blocks:
+        if b.kind == "warmup":
+            parts.append("разминка")
+        elif b.kind == "review":
+            parts.append("повторение")
+        elif b.kind == "lesson":
+            subj = SUBJECT_GEN.get(b.subject_code)
+            parts.append(f"урок {subj}" if subj else "урок")
+        elif b.kind == "words":
+            parts.append("5 английских слов")
+    if not parts:
+        return ""
+    return "Миссия дня: " + ", ".join(parts) + ". Начинаем."
+
+
+def fenya_home_line(mission, blocks):
+    """Приветствие директора Фени на главной ребёнка — при любом состоянии миссии.
+
+    Раньше Феня был только у «чистой» миссии в статусе pending; в день знакомства
+    (диагностика) и во время/после миссии его не было видно совсем.
+    """
+    if mission.status == "done":
+        return "Миссия дня выполнена. Сегодня достаточно. Хочешь ещё — открой свободную практику."
+    if any(b.kind == "diagnostic" for b in blocks):
+        return "Я директор этой школы. Сначала Мася познакомится с тобой: несколько задач без оценок. Потом я составлю тебе миссию дня."
+    if mission.status == "pending":
+        return fenya_mission_line(blocks) or "Миссия дня готова. Начинаем."
+    return "Миссия уже идёт. Продолжаем с того места, где остановились."
+
+
 @child_required
 def home(request):
     child = request.child
@@ -31,8 +69,14 @@ def home(request):
     hello = "Доброе утро!" if hour < 12 else ("Добрый день!" if hour < 18 else "Добрый вечер!")
     n = len(blocks)
     word = "шаг" if n % 10 == 1 and n % 100 != 11 else ("шага" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "шагов")
+    greeting = f"{hello} Сегодня {n} {word}"
+    from apps.rewards.models import Streak
+    st = Streak.objects.filter(child=child).first()
+    if st and st.welcome_date == today:
+        greeting = "С возвращением! Рада снова тебя видеть."
     return render(request, "child/home.html", {
-        "greeting": f"{hello} Сегодня {n} {word}",
+        "greeting": greeting,
+        "fenya_say": fenya_home_line(mission, blocks),
         "mission": mission,
         "blocks": blocks,
         "current": current,
@@ -61,14 +105,16 @@ def start_mission(request):
 def practice_skill(request, skill_id):
     """Тап по острову → урок/практика навыка (вне миссии, в пределах дневного лимита)."""
     from apps.content.models import Skill
+    from apps.learning.known import known_skill_ids, prereq_status
     from apps.learning.mastery import is_unlocked
     from apps.learning.models import SkillMastery
 
     child = request.child
     skill = get_object_or_404(Skill, pk=skill_id, status="published")
     pr = list(skill.prerequisites.all())
-    sts = {m.skill_id: m.status for m in SkillMastery.objects.filter(child=child, skill__in=pr)}
-    if pr and not is_unlocked([sts.get(p.id, "not_started") for p in pr]):
+    known = known_skill_ids(child)
+    sts = {m.skill_id: m for m in SkillMastery.objects.filter(child=child, skill__in=pr)}
+    if pr and not is_unlocked([prereq_status(sts.get(p.id), p.id in known) for p in pr]):
         return redirect("map", subject_code=skill.topic.unit.subject.code)
     block = Block.objects.create(
         child=child, kind="lesson", title=skill.title, skill=skill,
@@ -77,11 +123,11 @@ def practice_skill(request, skill_id):
     return redirect("play_block", block_id=block.id)
 
 
-@child_required
-def map_view(request, subject_code):
-    from apps.content.models import Skill, Subject
+def textbook_map_response(request, subject_code):
+    """Карта математики по оглавлению учебника (если курс учебника импортирован), иначе None."""
+    from apps.content.models import Skill
+    from apps.learning.mastery import STATUS_VIEW
     from apps.learning.models import SkillMastery
-    from apps.learning.mastery import STATUS_VIEW, is_unlocked
 
     if subject_code == "math":
         from apps.content.math_textbook import catalog, find_lesson
@@ -122,6 +168,19 @@ def map_view(request, subject_code):
                 "chapters": chapters, "matches": matches, "number": number, "part": part, "resume_lesson": find_lesson(current_key),
                 "resume_task": task[1] if len(task) == 2 and task[0] == current_key else None,
             })
+    return None
+
+
+def build_map_context(request, subject_code):
+    """Список тем предмета: статусы, знакомые темы, страница и режим отметки."""
+    from django.urls import reverse
+
+    from apps.content.models import Skill, Subject
+    from apps.learning.known import known_skill_ids, prereq_status
+    from apps.learning.mastery import STATUS_VIEW, is_unlocked
+    from apps.learning.models import SkillMastery
+    from apps.learning.paging import current_island_index, page_for_index, paginate, requested_page
+
     child = request.child
     subject = Subject.objects.filter(code=subject_code).first()
     skills = list(
@@ -129,17 +188,53 @@ def map_view(request, subject_code):
         .select_related("topic").prefetch_related("prerequisites").order_by("topic__unit__order", "topic__order", "order")
     )
     masteries = {m.skill_id: m for m in SkillMastery.objects.filter(child=child, skill__in=skills)}
+    known = known_skill_ids(child)
     islands = []
     for sk in skills:
         m = masteries.get(sk.id)
-        st = m.status if m else "not_started"
+        is_known_topic = sk.id in known
+        st = "known" if is_known_topic else (m.status if m else "not_started")
         pr = list(sk.prerequisites.all())
-        pr_st = [(masteries[p.id].status if p.id in masteries else "not_started") for p in pr]
-        locked = not is_unlocked(pr_st) if pr else False
+        pr_st = [prereq_status(masteries.get(p.id), p.id in known) for p in pr]
+        locked = (not is_unlocked(pr_st) if pr else False) and not is_known_topic
         icon, label = STATUS_VIEW.get(st, ("🏝️", ""))
         islands.append({
             "skill": sk, "status": st, "icon": "🔒" if locked else icon,
             "label": "Сначала пройди: " + ", ".join(p.title for p in pr) if locked else label,
             "locked": locked,
+            "known": is_known_topic,
         })
-    return render(request, "child/map.html", {"subject": subject, "islands": islands})
+    if islands:
+        cur = current_island_index(islands)
+        islands[cur]["current"] = True
+        default_page = page_for_index(cur)
+    else:
+        default_page = 1
+    paging = paginate(islands, requested_page(request, default_page))
+    marking = request.GET.get("mark") == "1" or request.POST.get("mark") == "1"
+    list_url = reverse("map", args=[subject_code]) if subject else request.path
+    return {
+        "subject": subject,
+        "islands": paging["items"],
+        "list_url": list_url,
+        "marking": marking,
+        "pager_extra": "mark=1" if marking else "",
+        **{k: paging[k] for k in (
+            "page", "pages", "has_prev", "has_next", "prev_page", "next_page", "show_pager",
+        )},
+    }
+
+
+@child_required
+def map_view(request, subject_code):
+    from apps.learning.paging import is_htmx
+
+    book_map = textbook_map_response(request, subject_code)
+    if book_map is not None:
+        return book_map
+    ctx = build_map_context(request, subject_code)
+    if ctx["subject"] is None:
+        return redirect("home")
+    if is_htmx(request):
+        return render(request, "child/_islands.html", ctx)
+    return render(request, "child/map.html", ctx)
