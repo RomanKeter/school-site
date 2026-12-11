@@ -1,0 +1,22 @@
+{% extends "parent/base_parent.html" %}
+{% load static %}
+{% block pcontent %}
+<h1>Мои дети</h1>
+<p class="muted">Нажмите на имя, чтобы открыть результаты ребёнка.</p>
+{% for c in children %}
+<div class="card childrow">
+  <a class="kid-open" href="{% url 'parent_dashboard' %}?child={{ c.pk }}">
+    <img src="{% get_static_prefix %}img/avatars/{{ c.avatar_code }}.svg" alt="" data-fallback="{{ c.avatar }}">
+    <span class="kid-name"><b>{{ c.display_name }}</b><small class="muted">{{ c.grade }} класс · результаты и прогресс</small></span>
+    <span class="kid-go" aria-hidden="true">›</span>
+  </a>
+  <div class="cr-actions">
+    <a class="btn secondary" href="{% url 'parent_settings' %}?child={{ c.pk }}">Настройки</a>
+    <form method="post" action="{% url 'child_unlink_device' c.pk %}" onsubmit="return confirm('Убрать «{{ c.display_name|escapejs }}» с этого устройства? Результаты сохранятся.')">{% csrf_token %}
+      <button class="btn secondary">Убрать с этого устройства</button></form>
+    <a class="btn danger" href="{% url 'child_delete' c.pk %}">Удалить профиль</a>
+  </div>
+</div>
+{% empty %}<div class="card"><p>Детей пока нет.</p></div>{% endfor %}
+<p><a class="btn" href="{% url 'add_child' %}">+ Добавить ребёнка</a></p>
+{% endblock %}

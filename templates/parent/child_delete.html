@@ -1,0 +1,14 @@
+{% extends "parent/base_parent.html" %}
+{% block pcontent %}
+<div class="card" style="max-width:480px">
+<h1>Удалить профиль «{{ target.display_name }}»?</h1>
+<p><b>Это нельзя отменить.</b> Будут удалены профиль, все результаты, звёзды, миссии, повторения, фото-аватар, а телефон ребёнка выйдет из приложения.</p>
+{% if error %}<ul class="errorlist"><li>{{ error }}</li></ul>{% endif %}
+<form method="post">{% csrf_token %}
+  <p><label>Чтобы подтвердить, введите имя: <b>{{ target.display_name }}</b><br>
+  <input name="confirm_name" autocomplete="off" required style="width:100%"></label></p>
+  <button class="btn danger">Удалить навсегда</button>
+  <a class="btn secondary" href="{% url 'parent_children' %}">Отмена</a>
+</form>
+</div>
+{% endblock %}
