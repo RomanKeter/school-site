@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Вход — Учимся с Масей{% endblock %}
+{% block content %}
+{% if error %}{% include "partials/mascot.html" with state="hint" size="big" say=error %}
+{% else %}{% include "partials/mascot.html" with state="hello" size="big" say="Привет! Я Мася. Войди в свой аккаунт — и продолжим учиться." %}{% endif %}
+<div class="card auth-card">
+  <h1>Вход</h1>
+  {% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+  <form method="post" class="form auth-form" novalidate>{% csrf_token %}
+    {% if error %}<p class="auth-err" role="alert">{{ error }}</p>{% endif %}
+    <label>Логин, почта или телефон
+      <input name="login" value="{{ ident }}" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="254"></label>
+    <label>Пароль
+      <input type="password" name="password" autocomplete="current-password" required maxlength="128"></label>
+    <p class="muted auth-small">Раньше входил(а) по PIN из 4 цифр? Напиши свой логин, а PIN — вместо пароля.</p>
+    <label class="auth-check"><input type="checkbox" name="remember" value="1" checked> Запомнить меня на этом устройстве</label>
+    <button class="btn auth-wide">Войти</button>
+  </form>
+  <div class="login-alt">
+    <a class="btn secondary" href="{% url 'child_register' %}">Нет аккаунта? Зарегистрироваться</a>
+    <a class="btn secondary" href="{% url 'forgot_password' %}">Забыл пароль</a>
+  </div>
+</div>
+{% include "partials/fenya.html" with size="small" say="Аккаунт один — входи с телефона, планшета или компьютера, прогресс везде твой." %}
+<p class="center auth-adult"><a class="muted" href="{% url 'parent_login' %}">Вход для взрослых</a></p>
+{% endblock %}

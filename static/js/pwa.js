@@ -185,15 +185,28 @@
     } catch (e) { /* останется в очереди */ }
   }
 
+  // Пакет дня качаем не на каждой странице, а раз в 30 минут (или при смене даты):
+  // раньше каждый переход тянул пакет и заново все страницы /play/ — сайт тормозил.
+  const PKG_EVERY_MS = 30 * 60 * 1000;
+  function packageFresh() {
+    try {
+      const last = JSON.parse(localStorage.getItem("masya-pkg-at") || "null");
+      return last && last.day === new Date().toDateString() && Date.now() - last.t < PKG_EVERY_MS;
+    } catch (e) { return false; }
+  }
+
   async function downloadPackage() {
     if (!navigator.onLine || !document.body || !document.body.dataset.child) return;
+    if (packageFresh()) return;
     try {
       const res = await fetch("/offline/package/", { credentials: "same-origin" });
       if (!res.ok) return;
       const pkg = await res.json();
       await idbPut("kv", pkg, "package");
+      try { localStorage.setItem("masya-pkg-at", JSON.stringify({ t: Date.now(), day: new Date().toDateString() })); } catch (e) { /* */ }
+      // Страницы /play/ заранее НЕ запрашиваем: GET /play/ меняет состояние блока на сервере.
+      // Открытые страницы сохраняет service worker сам (network-first).
       const urls = [];
-      (pkg.days || []).forEach((d) => (d.blocks || []).forEach((b) => { if (b.play_url) urls.push(b.play_url); }));
       (pkg.assets || []).forEach((u) => urls.push(u));
       if (navigator.serviceWorker && navigator.serviceWorker.controller) {
         navigator.serviceWorker.controller.postMessage({ type: "cache-urls", urls });
@@ -228,7 +241,11 @@
       navigator.serviceWorker.ready.then((reg) => { try { reg.sync.register("masya-sync"); } catch (e) {} });
     }
     document.querySelectorAll('form[action*="logout"]').forEach((f) => {
-      f.addEventListener("submit", () => { clearOffline(); });
+      f.addEventListener("submit", () => {
+        try { localStorage.removeItem("masya-pkg-at"); } catch (e) { /* */ }
+        clearOffline();
+        if (window.MasyaApp && window.MasyaApp.forgetChild) { try { window.MasyaApp.forgetChild(); } catch (e) { /* */ } }
+      });
     });
   });
 
