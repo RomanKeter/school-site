@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block bodyclass %}parent{% endblock %}
+{% block title %}Регистрация родителя{% endblock %}
+{% block content %}
+<div class="card" style="max-width:440px;margin:16px auto">
+<h1 style="font-size:1.5em">Регистрация родителя</h1>
+<p class="muted">У каждой семьи своё пространство: прогресс и результаты детей видите только вы.</p>
+<form method="post" class="form" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<ul class="errorlist" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% for f in form %}{% if not f.is_hidden %}
+  <p><label>{{ f.label }}<br>{{ f }}</label>
+  {% for e in f.errors %}<span class="errorlist" role="alert" style="display:block;color:#b3261e">{{ e }}</span>{% endfor %}</p>
+  {% else %}<div style="position:absolute;left:-9999px" aria-hidden="true">{{ f }}</div>{% endif %}{% endfor %}
+  <button class="btn" style="width:100%">Создать аккаунт</button>
+</form>
+<p><a href="{% url 'parent_login' %}">Уже есть аккаунт? Войти</a></p>
+<p class="muted"><a href="{% url 'child_start' %}">← Вход ребёнка</a></p>
+</div>
+<style>.card input:not([type=checkbox]):not([type=hidden]){width:100%;box-sizing:border-box;font-size:16px;padding:10px}</style>
+{% endblock %}
