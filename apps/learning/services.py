@@ -216,11 +216,8 @@ def activity_get(child, today) -> DailyActivity:
 
 
 def is_quiet_hours(child, now) -> bool:
-    s = child.settings
-    t = now.time()
-    if s.quiet_from <= s.quiet_to:
-        return s.quiet_from <= t < s.quiet_to
-    return t >= s.quiet_from or t < s.quiet_to
+    """Режим сна Маси отключён: заниматься можно в любое время."""
+    return False
 
 
 def limit_reached(child, today) -> bool:

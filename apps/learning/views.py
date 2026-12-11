@@ -14,6 +14,7 @@ from apps.missions import builder as mission_builder
 
 from . import player, services
 from .feedback import phrase
+from .why import build_why
 from .models import Block, DiagnosticResult
 
 
@@ -88,6 +89,24 @@ def play_block(request, block_id):
     return redirect("home")
 
 
+EXPLAIN_MODES = {"more": "partials/explain_more.html", "simpler": "partials/explain_simpler.html"}
+
+
+@child_required
+def explain(request, skill_id, mode):
+    """D-904: кнопки «Подробнее» / «Понятнее» — HTMX-фрагмент с другим объяснением того же правила."""
+    from apps.content.models import Skill
+
+    skill = get_object_or_404(Skill, pk=skill_id, status="published")
+    if mode == "close":
+        return HttpResponse("")
+    if mode not in EXPLAIN_MODES:
+        return HttpResponseBadRequest("bad mode")
+    we = skill.worked_example or {}
+    data = we.get("deeper" if mode == "more" else "simpler") or {}
+    return render(request, EXPLAIN_MODES[mode], {"skill": skill, "x": data, "hook": we.get("hook", "")})
+
+
 @child_required
 @require_POST
 def worked_next(request, block_id):
@@ -127,7 +146,7 @@ def check_exercise(request, block_id, exercise_id):
         child, exercise=ex, block=block, given=given, attempt_no=attempt_no,
         hints_used=hints_used, duration_ms=duration_ms,
         context=block.kind if block.kind != "lesson" else "lesson",
-        solution_shown=show_solution, today=today, final_now=(block.kind == "diagnostic"),
+        solution_shown=show_solution, today=today, final_now=True,
     )
     if fb["is_final"]:
         _requeue_failed_review(block, fb)
@@ -142,8 +161,10 @@ def check_exercise(request, block_id, exercise_id):
         mission_builder.advance_block(block)
         _after_final(block, today)
 
+    why = build_why(ex, fb, given) if (fb["is_final"] and not fb["correct"]) else None
     return render(request, "partials/feedback.html", {
-        "fb": fb, "exercise": ex, "blk": block,
+        "fb": fb, "exercise": ex, "blk": block, "why": why,
+        "show_fenya": bool(fb["is_final"] and not fb["correct"] and block.kind != "diagnostic"),
         "attempt_no": attempt_no, "hints_used": hints_used,
         "next_url": f"/play/{block.id}/" if fb["is_final"] else None,
     })
@@ -170,18 +191,13 @@ def hint(request, block_id, exercise_id):
     child = request.child
     block = get_object_or_404(Block, pk=block_id, child=child)
     ex = get_object_or_404(Exercise, pk=exercise_id)
+    from apps.learning.hints import hint_for_level
     level = int(request.POST.get("hints_used", 0)) + 1
-    hints = (ex.payload or {}).get("hints") or []
-    text = ""
-    for h in hints:
-        if int(h.get("level", 0)) == level:
-            text = h.get("text", "")
-            break
-    if not text and hints:
-        text = hints[min(level, len(hints)) - 1].get("text", "")
+    text, level, total, last = hint_for_level(ex, level)
     return render(request, "partials/hint.html", {
         "text": text or "Подумай ещё раз — у тебя получится!",
-        "level": level, "total": max(3, len(hints)),
+        "level": level, "total": total,
+        "last": last,
         "phrase": phrase("hint"),
     })
 
@@ -224,7 +240,7 @@ def check_word(request, block_id, word_id):
         child, word=word, word_mode=mode, block=block, given=given,
         attempt_no=attempt_no, hints_used=0, duration_ms=duration_ms,
         context="words" if block.kind == "words" else ("diagnostic" if block.kind == "diagnostic" else "review"), today=today,
-        final_now=(block.kind == "diagnostic"),
+        final_now=True,
     )
     if fb["is_final"]:
         _requeue_failed_review(block, fb)
@@ -232,8 +248,9 @@ def check_word(request, block_id, word_id):
         _after_final(block, today)
         from apps.rewards import badges
         badges.evaluate(child, "word_learned")
+    why = build_why(None, fb, given) if (fb["is_final"] and not fb["correct"]) else None
     return render(request, "partials/feedback.html", {
-        "fb": fb, "blk": block, "word": word,
+        "fb": fb, "blk": block, "word": word, "why": why,
         "next_url": f"/play/{block.id}/" if fb["is_final"] else None,
         "attempt_no": attempt_no,
     })
@@ -253,6 +270,10 @@ def _finish_block(request, block):
         icon, label = STATUS_VIEW.get(m.status if m else "learning", ("🌱", "Учу"))
         if block.mission_id:
             mission_builder.complete_mission_if_done(block.mission, today)
+            # без промежуточной страницы: сразу следующий блок миссии; итог показываем, когда миссия закончена
+            nxt = block.mission.blocks.exclude(status="done").order_by("order").first()
+            if nxt:
+                return redirect("play_block", block_id=nxt.id)
         return render(request, "child/celebrate.html", {
             "blk": block, "awards": [], "reflect_options": REFLECT,
             "island": f"Остров «{block.skill.title}»: {icon} {label}",

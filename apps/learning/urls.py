@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views, offline_views
+from . import views, offline_views, app_api, known_views
 
 urlpatterns = [
     path("play/<int:block_id>/", views.play_block, name="play_block"),
@@ -9,9 +9,31 @@ urlpatterns = [
     path("play/<int:block_id>/ex/<int:exercise_id>/notebook/", views.notebook_next, name="notebook_next"),
     path("play/<int:block_id>/ex/<int:exercise_id>/hint/", views.hint, name="hint"),
     path("play/<int:block_id>/word/<int:word_id>/check/", views.check_word, name="check_word"),
+    path("skill/<int:skill_id>/explain/<str:mode>/", views.explain, name="explain"),
     path("activity/ping/", views.activity_ping, name="activity_ping"),
     path("words/", views.dictionary, name="dictionary"),
     path("reflect/", views.reflect, name="reflect"),
+    path("api/app/children/", app_api.children, name="app_children"),
+    path("api/app/parent-login/", app_api.parent_login, name="app_parent_login"),
+    path("api/app/register/", app_api.register, name="app_register"),
+    path("api/app/add-child/", app_api.add_child, name="app_add_child"),
+    path("api/app/signup/", app_api.signup, name="app_signup"),
+    path("api/app/account/", app_api.account, name="app_account"),
+    path("api/app/forgot/", app_api.forgot, name="app_forgot"),
+    path("api/app/version/", app_api.version, name="app_version"),
+    path("api/app/login/", app_api.login, name="app_login"),
+    path("api/app/me/", app_api.me, name="app_me"),
+    path("api/app/sync/", app_api.sync, name="app_sync"),
+    path("api/app/library/", app_api.library, name="app_library"),
+    path("api/app/avatar/", app_api.avatar, name="app_avatar"),
+    path("api/app/photo/", app_api.photo, name="app_photo"),
+    path("api/app/logout/", app_api.logout, name="app_logout"),
     path("offline/package/", offline_views.package, name="offline_package"),
     path("offline/sync/", offline_views.sync, name="offline_sync"),
+    path("offline/library/", offline_views.library_page, name="offline_library"),
+    path("offline/library/data/", offline_views.library_data, name="offline_library_data"),
+    path("offline/library/version/", offline_views.library_version, name="offline_library_version"),
+    path("topic/<int:skill_id>/", known_views.topic_page, name="topic_page"),
+    path("topic/<int:skill_id>/known/", known_views.mark_known_skill, name="mark_known"),
+    path("topic/<int:skill_id>/known/until/", known_views.mark_known_until, name="mark_known_until"),
 ]
