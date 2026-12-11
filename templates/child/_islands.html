@@ -1,0 +1,95 @@
+{% load static %}
+<div id="topic-list" class="topic-list{% if marking %} is-marking{% endif %}" hx-target="this" hx-swap="outerHTML show:window:top">
+  {% if marking %}
+  <p class="mark-hint">Отметьте темы, которые уже знаете. Тест проходить не нужно. Отметку можно снять в любой момент.</p>
+  {% endif %}
+  <div class="sea">
+    {% for i in islands %}
+      {% ifchanged i.skill.topic.unit_id %}{% if subject.code == "ru" or subject.code == "by" or subject.code == "cim" %}<h2 class="sea-unit">{{ i.skill.topic.unit.title }}</h2>{% endif %}{% endifchanged %}
+      {% if not forloop.first %}<span class="bridge" aria-hidden="true"></span>{% endif %}
+      <div class="topic-row{% if i.known %} is-known{% endif %}{% if i.current and not marking %} is-current{% endif %}{% if i.locked %} is-locked{% endif %}">
+      {% if marking %}
+        <div class="island{% if i.current %} current{% endif %}{% if i.known %} known{% endif %}{% if i.locked %} locked{% endif %}">
+          <span class="ico" aria-hidden="true"><img src="{% get_static_prefix %}img/mastery/{{ i.status }}.svg" alt="" data-fallback="{{ i.icon }}"></span>
+          <span class="meta">
+            <span class="t">{{ i.skill.title }}</span>
+            <span class="s">{{ i.label }}</span>
+          </span>
+          <form method="post" action="{% url 'mark_known' i.skill.id %}" class="know-form">
+            {% csrf_token %}
+            <input type="hidden" name="mark" value="1">
+            <input type="hidden" name="page" value="{{ page }}">
+            <input type="hidden" name="action" value="{% if i.known %}unmark{% else %}mark{% endif %}">
+            <button type="submit" class="know-check{% if i.known %} is-on{% endif %}"
+                    hx-post="{% url 'mark_known' i.skill.id %}"
+                    hx-vals='{"mark":"1","page":"{{ page }}","action":"{% if i.known %}unmark{% else %}mark{% endif %}"}'
+                    aria-pressed="{% if i.known %}true{% else %}false{% endif %}"
+                    aria-label="{% if i.known %}Снять отметку «знаю» с темы: {{ i.skill.title }}{% else %}Отметить тему как знакомую: {{ i.skill.title }}{% endif %}">
+              <span class="box" aria-hidden="true"></span>
+              <span class="know-check-label">{% if i.known %}Знаю{% else %}Отметить{% endif %}</span>
+            </button>
+          </form>
+        </div>
+        <form method="post" action="{% url 'mark_known_until' i.skill.id %}" class="until-form">
+          {% csrf_token %}
+          <input type="hidden" name="mark" value="1">
+          <input type="hidden" name="page" value="{{ page }}">
+          <button type="submit" class="until-btn"
+                  hx-post="{% url 'mark_known_until' i.skill.id %}"
+                  hx-vals='{"mark":"1","page":"{{ page }}"}'>Все темы до этой</button>
+        </form>
+      {% elif not i.locked %}
+      <form method="post" action="{% url 'practice_skill' i.skill.id %}" class="topic-form">
+        {% csrf_token %}
+        <button type="submit" class="island{% if i.current %} current{% endif %}{% if i.known %} known{% endif %}"{% if i.current %} aria-current="page"{% endif %}>
+          <span class="ico" aria-hidden="true"><img src="{% get_static_prefix %}img/mastery/{{ i.status }}.svg" alt="" data-fallback="{{ i.icon }}"></span>
+          <span class="meta">
+            <span class="t">{{ i.skill.title }}</span>
+            <span class="s">{{ i.label }}</span>
+          </span>
+          {% if i.known %}<span class="s-short s-known">Знаю</span>{% elif i.current %}<span class="now">Сейчас</span>{% elif i.status == "learning" %}<span class="s-short">Учу</span>{% elif i.status == "almost" %}<span class="s-short">Почти</span>{% elif i.status == "mastered" %}<span class="s-short">Освоено</span>{% elif i.status == "refresh" %}<span class="s-short">Повторим</span>{% else %}<span class="s-short">Новая</span>{% endif %}
+          <span class="go" aria-hidden="true"><span class="go-text">{% if i.status == "not_started" %}Учить урок{% elif i.known %}Открыть{% else %}Потренироваться{% endif %}</span>{% include "partials/icon.html" with n="arrow-right" %}</span>
+        </button>
+      </form>
+      <form method="post" action="{% url 'mark_known' i.skill.id %}" class="know-form know-form-row">
+        {% csrf_token %}
+        <input type="hidden" name="page" value="{{ page }}">
+        <input type="hidden" name="action" value="{% if i.known %}unmark{% else %}mark{% endif %}">
+        <button type="submit" class="know-btn{% if i.known %} is-on{% endif %}"
+                hx-post="{% url 'mark_known' i.skill.id %}"
+                hx-vals='{"page":"{{ page }}","action":"{% if i.known %}unmark{% else %}mark{% endif %}"}'
+                aria-label="{% if i.known %}Вернуть тему в обучение: {{ i.skill.title }}{% else %}Знаю, пропустить тему: {{ i.skill.title }}{% endif %}"
+                title="{% if i.known %}Вернуть в обучение{% else %}Знаю, пропустить{% endif %}">
+          <span class="know-full">{% if i.known %}Вернуть{% else %}Знаю, пропустить{% endif %}</span>
+          <span class="know-short">{% if i.known %}Вернуть{% else %}Знаю{% endif %}</span>
+        </button>
+      </form>
+      {% else %}
+      <div class="island locked">
+        <span class="ico" aria-hidden="true"><img src="{% get_static_prefix %}img/mastery/locked.svg" alt="" data-fallback="{{ i.icon }}"></span>
+        <span class="meta">
+          <span class="t">{{ i.skill.title }}</span>
+          <span class="s">{{ i.label }}</span>
+        </span>
+        <span class="s-short">Закрыто</span>
+      </div>
+      <form method="post" action="{% url 'mark_known' i.skill.id %}" class="know-form know-form-row">
+        {% csrf_token %}
+        <input type="hidden" name="page" value="{{ page }}">
+        <input type="hidden" name="action" value="mark">
+        <button type="submit" class="know-btn"
+                hx-post="{% url 'mark_known' i.skill.id %}"
+                hx-vals='{"page":"{{ page }}","action":"mark"}'
+                aria-label="Знаю, пропустить тему: {{ i.skill.title }}"
+                title="Знаю, пропустить">
+          <span class="know-full">Знаю, пропустить</span>
+          <span class="know-short">Знаю</span>
+        </button>
+      </form>
+      {% endif %}
+      </div>
+    {% empty %}<p>Острова скоро появятся.</p>{% endfor %}
+  </div>
+  {% include "partials/pager.html" %}
+  <p class="muted legend"><img src="{% get_static_prefix %}img/mastery/learning.svg" alt=""> учу <img src="{% get_static_prefix %}img/mastery/almost.svg" alt=""> почти <img src="{% get_static_prefix %}img/mastery/mastered.svg" alt=""> освоено <img src="{% get_static_prefix %}img/mastery/known.svg" alt=""> знаю, пропущено · Острова растут, когда ты занимаешься.</p>
+</div>
