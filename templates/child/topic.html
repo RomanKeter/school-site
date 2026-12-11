@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static learn %}
+{% block bodyclass %}subj-{{ subject.code }} page-topics page-topic{% endblock %}
+{% block content %}
+<header class="page-head">
+  <a href="{% url 'map' subject.code %}" aria-label="Назад к списку тем" class="iconbtn">{% include "partials/icon.html" with n="arrow-left" %}</a>
+  <h1>{{ skill.title }}</h1>
+</header>
+<div class="topic-card card">
+  <p class="topic-status{% if known %} is-known{% endif %}">
+    <img src="{% get_static_prefix %}img/mastery/{{ status }}.svg" alt="" width="36" height="36">
+    <span>{{ status_label }}</span>
+  </p>
+  {% if skill.description %}<div class="topic-desc">{{ skill.description|rich_text }}</div>{% endif %}
+  <div class="topic-actions">
+    {% if not locked %}
+    <form method="post" action="{% url 'practice_skill' skill.id %}">
+      {% csrf_token %}
+      <button type="submit" class="btn">{% if status == "not_started" or known %}Учить урок{% else %}Потренироваться{% endif %}</button>
+    </form>
+    {% endif %}
+    <form method="post" action="{% url 'mark_known' skill.id %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="topic">
+      <input type="hidden" name="action" value="{% if known %}unmark{% else %}mark{% endif %}">
+      <button type="submit" class="btn secondary">{% if known %}Вернуть в обучение{% else %}Знаю, пропустить{% endif %}</button>
+    </form>
+  </div>
+  {% if known %}<p class="muted topic-note">Тема отмечена как знакомая: звёзды за неё не начисляются, в миссии дня она не предлагается. Её всё ещё можно открыть и потренироваться.</p>{% endif %}
+</div>
+{% endblock %}

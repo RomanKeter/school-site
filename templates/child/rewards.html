@@ -2,7 +2,15 @@
 {% load static %}
 {% block content %}
 <h1>{% include "partials/icon.html" with n="medal" %} Мои награды</h1>
-<div class="card"><span class="stat stat-star" style="font-size:32px;font-weight:800">{% include "partials/icon.html" with n="star" %} {{ balance }}</span>{% if streak %} &nbsp; <span class="stat stat-flame" style="font-size:24px">{% include "partials/icon.html" with n="flame" %} серия: {{ streak.current }} · рекорд {{ streak.best }}</span>{% endif %}</div>
+<div class="card"><span class="stat stat-star" style="font-size:32px;font-weight:800">{% include "partials/icon.html" with n="star" %} {{ balance }}</span>{% if streak %} &nbsp; <span class="stat stat-flame" style="font-size:24px">{% include "partials/icon.html" with n="flame" %} серия: {{ streak.current }} · рекорд {{ streak.best }}</span>{% endif %}
+  <p>На этой неделе: <b>{{ week_done }} из {{ week_goal }}</b> дней{% if week_good %} — этого достаточно для хорошего ритма.{% endif %}</p>
+  <p class="muted">Заморозок: {{ streak_freezes }}. Одна заморозка бережёт серию, если пропустишь учебный день.</p>
+  {% if family_prize %}
+    {% if family_prize.done %}<p>Приз заработан! Напомни маме и папе: <b>{{ family_prize.title }}</b></p>
+    {% else %}<p>До приза «{{ family_prize.title }}»: <b>{{ family_prize.have }} из {{ family_prize.need }}</b> ★</p>
+    <div class="bar" aria-hidden="true" style="margin-left:0"><span style="width:{% widthratio family_prize.have family_prize.need 100 %}%"></span></div>{% endif %}
+  {% endif %}
+</div>
 <h2>Мои значки</h2>
 <div class="badges">
   {% for cb in owned %}<div class="badge"><div class="i"><img src="{% get_static_prefix %}img/badges/{{ cb.badge.code }}.svg" alt="" data-fallback="{{ cb.badge.icon }}"></div><b>{{ cb.badge.title }}</b><div class="muted">{{ cb.badge.description }}</div></div>
