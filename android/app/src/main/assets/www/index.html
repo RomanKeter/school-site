@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Учимся с Масей</title>
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/pop.css">
+<link rel="stylesheet" href="/static/css/offline-library.css">
+<link rel="stylesheet" href="/app/app-shell.css">
+<script src="/static/js/pop.js" defer></script>
+</head>
+<body class="offline-lib-page app-local" data-child="1">
+<header class="topbar" id="app-top" hidden>
+  <a class="who" href="#/me" aria-label="Мой кабинет"><span class="avatar" aria-hidden="true"><img id="app-ava" src="/static/img/avatars/fox.svg" alt=""></span><span class="who-name" id="app-name"></span></a>
+  <div class="stat stat-star" title="Звёзды">⭐ <span id="app-stars">0</span></div>
+  <div class="spacer"></div>
+  <a class="iconbtn" href="#/" aria-label="Домой">🏠</a>
+</header>
+<main class="wrap" id="app-main">
+  <section class="lib" id="lib" hidden data-child-id=""></section>
+  <div id="lib-view" class="lib-view" aria-live="polite"></div>
+  <div id="app-screen" hidden></div>
+</main>
+<nav class="app-bottom" id="app-bottom" hidden>
+  <button type="button" class="net-toggle" id="net-toggle" aria-pressed="false"><span class="net-dot"></span><span id="net-label">Интернет: выкл</span></button>
+  <span class="sync-status" id="sync-status" role="status"></span>
+</nav>
+<script src="/app/app-shell.js"></script>
+<script src="/static/js/offline-library.js" defer></script>
+</body>
+</html>
