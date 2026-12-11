@@ -5,16 +5,22 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from apps.accounts.devices import revoke_all_for_child
 from apps.accounts.forms import ChildCreateForm
 from apps.accounts.services import create_child
-from apps.accounts.utils import local_today, parent_required, set_trusted_device
+from apps.accounts.utils import family_child_or_404, hide_child_on_device, local_today, parent_required, set_trusted_device
 from apps.content.models import Skill, Subject
 from apps.learning.models import AssignedSkill, Attempt, SkillMastery
 from apps.missions.models import DailyMission
 from apps.rewards.models import StarTransaction
+from apps.rewards.prize import for_child as family_prize
 from apps.rewards.stars import balance
 from apps.srs.models import ReviewItem
 from apps.reports.models import WeeklyReport
+from apps.reports.weekly import fenya_week_line
+
+
+MAX_CHILDREN = 10
 
 
 @parent_required
@@ -24,7 +30,7 @@ def dashboard(request):
     child_id = request.GET.get("child")
     child = None
     if child_id:
-        child = get_object_or_404(parent.family.children, pk=child_id)
+        child = family_child_or_404(parent.family, child_id)
     elif children:
         child = children[0]
     ctx = {"children": children, "child": child}
@@ -37,7 +43,7 @@ def dashboard(request):
         )
         # прогресс по предметам
         subjects = []
-        for subj in Subject.objects.filter(code__in=("math", "en", "ru", "by")):
+        for subj in Subject.objects.order_by("order", "id"):
             if subj.code == "en":
                 total = ReviewItem.objects.filter(child=child, item_type="word").count()
                 learned = ReviewItem.objects.filter(child=child, item_type="word", interval_days__gte=7).count()
@@ -79,6 +85,8 @@ def dashboard(request):
             "subjects": subjects,
             "weak": weak,
             "stars": balance(child),
+            "family_prize": family_prize(child),
+            "fenya_week": fenya_week_line({"missions_done": len(done_days)}),
             "settings": child.settings,
         })
     return render(request, "parent/dashboard.html", ctx)
@@ -87,23 +95,44 @@ def dashboard(request):
 @parent_required
 def settings_view(request):
     parent = request.parent
-    child = get_object_or_404(parent.family.children, pk=request.GET.get("child") or parent.family.children.first().pk)
+    first = parent.family.children.first()
+    if first is None and not (request.GET.get("child")):
+        return redirect("add_child")
+    child = family_child_or_404(parent.family, request.GET.get("child") or first.pk)
     s = child.settings
     if request.method == "POST":
         s.daily_limit_min = int(request.POST.get("daily_limit_min", s.daily_limit_min))
         s.break_every_min = int(request.POST.get("break_every_min", s.break_every_min))
-        qf = request.POST.get("quiet_from", "20:30")
-        qt = request.POST.get("quiet_to", "07:30")
-        s.quiet_from = dt.time.fromisoformat(qf)
-        s.quiet_to = dt.time.fromisoformat(qt)
         s.srs_daily_limit = int(request.POST.get("srs_daily_limit", s.srs_daily_limit))
         days = request.POST.getlist("days_off")
         s.days_off = [int(d) for d in days]
+        s.prize_title = (request.POST.get("prize_title") or "").strip()[:80]
+        raw_stars = (request.POST.get("prize_stars") or "").strip()
+        if raw_stars:
+            try:
+                n = int(raw_stars)
+            except ValueError:
+                n = None
+            if n is None or n < 1 or n > 10000:
+                messages.error(request, "Число звёзд для приза — целое число от 1 до 10000.")
+                return redirect(f"/parent/settings/?child={child.pk}")
+            s.prize_stars = n
+        else:
+            s.prize_stars = None
         if request.POST.get("extend15"):
             today = local_today(parent.family)
             s.extra_minutes_date = today
             s.extra_minutes = 15
         s.save()
+        pin = (request.POST.get("pin") or "").strip()
+        if pin:
+            try:
+                child.set_pin(pin)
+                child.save(update_fields=["pin_hash"])
+                revoke_all_for_child(child)
+            except ValueError:
+                messages.error(request, "PIN-код должен состоять из 4 цифр.")
+                return redirect(f"/parent/settings/?child={child.pk}")
         messages.success(request, "Настройки сохранены.")
         return redirect(f"/parent/settings/?child={child.pk}")
     days = list(enumerate(["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]))
@@ -129,25 +158,69 @@ def add_child(request):
     form = ChildCreateForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         cd = form.cleaned_data
-        if parent.family.children.filter(user__username=cd["login"].lower()).exists():
+        from apps.accounts.models import User
+        from apps.accounts.services import child_username
+
+        if parent.family.children.count() >= MAX_CHILDREN:
+            form.add_error(None, f"В семье может быть не больше {MAX_CHILDREN} детей.")
+        elif User.objects.filter(username__iexact=cd["login"].lower()).exists() or User.objects.filter(username=child_username(parent.family, cd["login"])).exists():
             form.add_error("login", "Такой логин уже есть.")
         else:
             create_child(
-                parent.family, cd["login"], cd["display_name"], cd["picture_password"],
-                avatar_code=cd["avatar_code"], grade=cd["grade"],
+                parent.family, cd["login"], cd["display_name"],
+                avatar_code=cd["avatar_code"], grade=cd["grade"], pin=cd["pin"], scoped=False,  # D-1200: логин = введённый, PIN = пароль
             )
             messages.success(request, f"Профиль «{cd['display_name']}» создан.")
             return redirect("parent_dashboard")
-    return render(request, "parent/add_child.html", {"form": form})
+    return render(request, "parent/add_child.html", {"form": form, "parent": parent})
 
 
 @parent_required
 @require_POST
 def assign_skill(request):
     parent = request.parent
-    child = get_object_or_404(parent.family.children, pk=request.POST.get("child"))
+    child = family_child_or_404(parent.family, request.POST.get("child"))
     skill = get_object_or_404(Skill, pk=request.POST.get("skill"))
     day = dt.date.fromisoformat(request.POST.get("date") or (local_today(parent.family) + dt.timedelta(days=1)).isoformat())
     AssignedSkill.objects.create(child=child, skill=skill, date=day)
     messages.success(request, f"Тема «{skill.title}» добавлена в миссию на {day.isoformat()}.")
     return redirect(f"/parent/?child={child.pk}")
+
+
+@parent_required
+def children_list(request):
+    return render(request, "parent/children.html", {"children": request.parent.family.children.order_by("id")})
+
+
+@parent_required
+@require_POST
+def child_unlink_device(request, child_id):
+    """«Убрать с этого устройства»: токены ребёнка отзываются, на этом телефоне его в списке нет."""
+    child = get_object_or_404(request.parent.family.children, pk=child_id)
+    revoke_all_for_child(child)
+    response = redirect("parent_children")
+    hide_child_on_device(request, response, child.pk)
+    messages.success(request, f"«{child.display_name}» убран с этого устройства. Результаты сохранены.")
+    return response
+
+
+@parent_required
+def child_delete(request, child_id):
+    """Полное удаление ребёнка (только родитель своей семьи): каскадом данные, фото, вход."""
+    child = get_object_or_404(request.parent.family.children, pk=child_id)
+    if request.method == "POST":
+        if (request.POST.get("confirm_name") or "").strip().casefold() != child.display_name.strip().casefold():
+            return render(request, "parent/child_delete.html", {"target": child, "error": "Имя не совпадает. Профиль не удалён."})
+        name = child.display_name
+        image = child.avatar_image.name if child.avatar_image else None
+        storage = child.avatar_image.storage if child.avatar_image else None
+        user = child.user
+        user.delete()  # каскад: профиль, настройки, попытки, звёзды, миссии, устройства…
+        if image:
+            try:
+                storage.delete(image)
+            except Exception:
+                pass
+        messages.success(request, f"Профиль «{name}» удалён вместе с результатами.")
+        return redirect("parent_children")
+    return render(request, "parent/child_delete.html", {"target": child})
