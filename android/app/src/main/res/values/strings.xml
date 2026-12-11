@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Учимся с Масей</string>
+    <!-- Адрес сайта. Для проверки в эмуляторе собирается вариант с http://10.0.2.2:8765 -->
+    <string name="base_url">http://78.17.198.115:8091</string>
+</resources>

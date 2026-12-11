@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Сайт пока работает по http без домена: разрешаем открытый трафик только к нему -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">78.17.198.115</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>
