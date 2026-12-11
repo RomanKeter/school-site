@@ -21,8 +21,11 @@
       <button class="btn">{% if mission.status == "pending" %}Начать миссию{% else %}Продолжить миссию{% endif %} {% include "partials/icon.html" with n="arrow-right" %}</button>
     </form>
   {% endif %}
+  {% if fenya_say %}{% include "partials/fenya.html" with size="greet" say=fenya_say %}{% endif %}
 </div>
-{% if mission.status == "done" %}
+{% if welcome_back %}
+  {% include "partials/mascot.html" with state="party" size="big" say="С возвращением! Рада снова тебя видеть." %}
+{% elif mission.status == "done" %}
   {% include "partials/mascot.html" with state="party" size="big" say="Миссия выполнена. Отличная работа!" %}
 {% elif current and current.kind == "diagnostic" %}
   {% include "partials/mascot.html" with state="hello" size="big" say="Привет! Я Мася. Давай познакомимся: несколько задач — и я пойму, с чего начать." %}
@@ -30,16 +33,32 @@
   {% include "partials/mascot.html" with state="hello" size="big" say=greeting %}
 {% endif %}
 </section>
-
+<div class="card" style="margin:16px 0">
+  <p>На этой неделе: <b>{{ week_done }} из {{ week_goal }}</b> дней{% if week_good %} — прекрасный ритм!{% endif %}</p>
+  {% if streak_freezes %}
+  <p class="muted">Заморозок: {{ streak_freezes }}. Если пропустишь один учебный день, серия сохранится.</p>
+  {% else %}
+  <p class="muted">Заморозок пока нет. В понедельник может появиться новая.</p>
+  {% endif %}
+  {% if family_prize %}
+    {% if family_prize.done %}
+    <p>Приз заработан! Напомни маме и папе: <b>{{ family_prize.title }}</b></p>
+    {% else %}
+    <p>До приза «{{ family_prize.title }}»: <b>{{ family_prize.have }} из {{ family_prize.need }}</b> ★</p>
+    <div class="bar" aria-hidden="true" style="margin-left:0"><span style="width:{% widthratio family_prize.have family_prize.need 100 %}%"></span></div>
+    {% endif %}
+  {% endif %}
+</div>
 <h2 class="section-title">Разделы</h2>
 <section class="tiles">
   <a class="tile" href="{% url 'map' 'math' %}"><span class="ico">{% include "partials/icon.html" with n="map" %}</span><span>Математика<small class="muted">Острова тем</small></span></a>
   <a class="tile" href="{% url 'map' 'en' %}"><span class="ico coral">{% include "partials/icon.html" with n="lang" %}</span><span>English<small class="muted">Слова и грамматика</small></span></a>
   <a class="tile" href="{% url 'map' 'ru' %}"><span class="ico ru">{% include "partials/icon.html" with n="rule" %}</span><span>Русский язык<small class="muted">Правила и запятые</small></span></a>
   <a class="tile" href="{% url 'map' 'by' %}"><span class="ico by">{% include "partials/icon.html" with n="rule" %}</span><span>Белорусский язык<small class="muted">Беларуская мова</small></span></a>
-  <a class="tile" href="{% url 'map' 'cim' %}"><span class="ico cim">{% include "partials/icon.html" with n="compass" %}</span><span>Человек и мир<small class="muted">Природа и безопасность</small></span></a>
+  <a class="tile" href="{% url 'map' 'cim' %}"><span class="ico cim">{% include "partials/icon.html" with n="compass" %}</span><span>Человек и мир<small class="muted">Земля, космос, природа</small></span></a>
   <a class="tile" href="{% url 'dictionary' %}"><span class="ico lime">{% include "partials/icon.html" with n="book" %}</span><span>Словарь<small class="muted">Мои слова</small></span></a>
   {% include "ai/_home_tile.html" %}
+  <a class="tile" href="{% url 'offline_library' %}" data-offline-tile><span class="ico gray">{% include "partials/icon.html" with n="book" %}</span><span>Все уроки без интернета<small class="muted">Скачать и заниматься офлайн</small></span></a>
   <a class="tile" href="{% url 'rewards' %}"><span class="ico">{% include "partials/icon.html" with n="medal" %}</span><span>Награды<small class="muted">Значки и серия</small></span></a>
   <a class="tile" href="{% url 'homework' %}"><span class="ico">{% include "partials/icon.html" with n="pencil" %}</span><span>Домашка<small class="muted">Что задали?</small></span></a>
 </section>
