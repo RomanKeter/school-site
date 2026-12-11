@@ -38,6 +38,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "apps.accounts.middleware.ChildDeviceAuthMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "config.middleware.ContentSecurityPolicyMiddleware",
@@ -79,7 +80,7 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": Path(os.environ.get("DJANGO_SQLITE_PATH", BASE_DIR / "db.sqlite3")),
         }
     }
 
@@ -89,7 +90,7 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
 AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 10}},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 4}},
 ]
 LOGIN_URL = "/parent/login/"
 
@@ -111,7 +112,10 @@ SESSION_COOKIE_AGE = 14 * 24 * 3600  # родитель: 14 дней; ребён
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
-if not DEBUG:
+# DJANGO_HTTPS=1 enables Secure cookies/HSTS. Default: off in DEBUG, on otherwise.
+# Set DJANGO_HTTPS=0 for HTTP-only deploys (e.g. by IP) so login/CSRF work.
+USE_HTTPS = os.environ.get("DJANGO_HTTPS", "0" if DEBUG else "1") == "1"
+if USE_HTTPS:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -133,6 +137,7 @@ CHILD_LOGIN_MAX_FAILS = 5
 CHILD_LOGIN_LOCK_SECONDS = 5 * 60
 TRUSTED_DEVICE_DAYS = 180
 CHILD_SESSION_SECONDS = 8 * 3600
+CHILD_APP_SESSION_SECONDS = 180 * 24 * 3600  # долгий вход в приложении (D-711)
 
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
@@ -169,3 +174,19 @@ TELEGRAM_REPORT = {
     "SITE_URL": os.environ.get("SITE_URL", ""),
     "CHROME": os.environ.get("TELEGRAM_CHROME", "/usr/bin/google-chrome"),
 }
+
+
+# --- Почта (восстановление доступа родителя). Без EMAIL_HOST письма идут в консоль. ---
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+if EMAIL_HOST:
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+    EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+    EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+    EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
+    EMAIL_USE_SSL = os.environ.get("EMAIL_USE_SSL", "0") == "1"
+    EMAIL_TIMEOUT = 10
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", os.environ.get("EMAIL_HOST_USER") or "noreply@school-site.local")
+PASSWORD_RESET_TIMEOUT = 3 * 3600
