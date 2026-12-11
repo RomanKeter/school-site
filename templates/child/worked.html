@@ -1,26 +1,47 @@
 {% extends "base.html" %}
-{% load learn %}
+{% load learn static %}
 {% block content %}
 <div class="task card" id="worked">
   <div class="muted">{% include "partials/icon.html" with n="eye" %} {% if example.textbook %}Урок по учебнику{% else %}Разбор примера{% endif %}</div>
   {% if example.textbook %}
   <p class="muted"><a href="{% url 'textbook_lesson' example.textbook.lesson %}">Часть {{ example.textbook.part }} · § {{ example.textbook.paragraph }} · с. {{ example.textbook.page }}</a></p>
   {% endif %}
+  {% if example.hook %}<div class="kid-hook"><span class="ic" aria-hidden="true">⚡</span><span>{{ example.hook|rich_text }}</span></div>{% endif %}
   <h1>{{ example.title|default:skill.title }}</h1>
-  {% if skill.rule_card %}<p class="hint">{% include "partials/icon.html" with n="rule" %} {{ skill.rule_card }}</p>{% endif %}
+  {% if skill.description %}
+  <div class="kid-short">
+    <img src="{% get_static_prefix %}img/mascot/zubrik-hint-face.svg" alt="" width="56" height="56">
+    <div class="bubble"><span class="kid-short-name">Мася: коротко</span>{{ skill.description|rich_text }}</div>
+  </div>
+  {% endif %}
+  {% if skill.rule_card %}
+  <div class="rule-box">
+    <div class="lbl">Главное за 30 секунд</div>
+    {{ skill.rule_card|rich_text }}
+  </div>
+  {% endif %}
+  {% if example.simpler or example.deeper %}{% include "partials/explain_buttons.html" %}{% endif %}
   {% if example.textbook.image %}
     <a href="{% url 'textbook_lesson' example.textbook.lesson %}">
       <img class="book-page-image" src="{% url 'textbook_image' example.textbook.image %}" alt="{{ skill.title }}, условия и рисунки учебника" lang="be">
     </a>
   {% endif %}
   {% visual_model example.model %}
-  <ol class="steps-list" style="font-size:22px">
-    {% for s in example.steps %}<li class="wstep">{{ s }}</li>{% endfor %}
+  <ol class="steps-rich">
+    {% for s in example.steps %}<li class="wstep{% if forloop.last %} step-final{% endif %}"><span class="step-num">{{ forloop.counter }}</span><div>{{ s|rich_text }}</div></li>{% endfor %}
   </ol>
   <div class="actions">
     <span></span>
     <button class="btn secondary" type="button" id="worked-more"{% if not example.steps %} hidden{% endif %}>Дальше {% include "partials/icon.html" with n="arrow-down" %}</button>
     <form method="post" action="{% url 'worked_next' blk.id %}" id="worked-go"{% if example.steps %} hidden{% endif %}>{% csrf_token %}<button class="btn">Понятно, попробую {% include "partials/icon.html" with n="arrow-right" %}</button></form>
   </div>
+  {% if skill %}
+  <form method="post" action="{% url 'mark_known' skill.id %}" class="know-lesson">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="mark">
+    <input type="hidden" name="next" value="topic">
+    <button type="submit" class="btn secondary small">Знаю, пропустить</button>
+  </form>
+  {% endif %}
 </div>
 {% endblock %}
