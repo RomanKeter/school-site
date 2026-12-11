@@ -49,10 +49,19 @@ class Command(BaseCommand):
 
     def _import(self, data, update, report):
         subj_code = data["subject"]
+        titles = {
+            "math": "Математика",
+            "en": "Английский",
+            "ru": "Русский язык",
+            "by": "Белорусский язык",
+            "cim": "Человек и мир",
+        }
+        icons = {"math": "🔢", "en": "🔤", "ru": "📝", "by": "🌾", "cim": "🌍"}
         subject, _ = Subject.objects.get_or_create(
             code=subj_code,
-            defaults={"title": {"math": "Математика", "en": "Английский", "ru": "Русский язык", "by": "Белорусский язык"}.get(subj_code, subj_code),
-                      "color_token": subj_code, "icon": "🔢" if subj_code == "math" else "🔤"},
+            defaults={"title": titles.get(subj_code, subj_code),
+                      "color_token": subj_code, "icon": icons.get(subj_code, "📘"),
+                      "order": {"math": 1, "en": 2, "ru": 3, "by": 4, "cim": 5}.get(subj_code, 9)},
         )
         u = data["unit"]
         unit = self._upsert(Unit, u["key"], update, report,
