@@ -142,3 +142,26 @@ class SyncConflict(models.Model):
         verbose_name = "конфликт синхронизации"
         verbose_name_plural = "конфликты синхронизации"
 
+
+class KnownTopic(models.Model):
+    """Тема (навык в списке тем), которую ребёнок отметил как уже знакомую.
+
+    Без прохождения теста и без звёзд. Нужна, чтобы ученик, пришедший
+    в середине года, мог пропустить уже знакомый материал.
+    """
+
+    SOURCES = [("manual", "вручную"), ("sync", "синхронизация")]
+    child = models.ForeignKey("accounts.ChildProfile", on_delete=models.CASCADE, related_name="known_topics")
+    skill = models.ForeignKey("content.Skill", on_delete=models.CASCADE, related_name="known_by")
+    marked_at = models.DateTimeField(auto_now_add=True)
+    source = models.CharField(max_length=12, choices=SOURCES, default="manual")
+
+    class Meta:
+        unique_together = [("child", "skill")]
+        indexes = [models.Index(fields=["child", "skill"])]
+        verbose_name = "знакомая тема"
+        verbose_name_plural = "знакомые темы"
+
+    def __str__(self):
+        return f"{self.child_id}: {self.skill_id}"
+
