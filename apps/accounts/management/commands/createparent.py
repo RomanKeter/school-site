@@ -15,8 +15,8 @@ class Command(BaseCommand):
         parser.add_argument("--family", default=None)
 
     def handle(self, username, email, password, family, **kw):
-        password = password or getpass.getpass("Пароль (минимум 10 символов): ")
-        if len(password) < 10:
-            raise CommandError("Пароль должен быть не короче 10 символов")
+        password = password or getpass.getpass("Пароль (минимум 4 символа): ")
+        if len(password) < 4:
+            raise CommandError("Пароль должен быть не короче 4 символов")
         p = create_parent(username, password, email, family)
         self.stdout.write(self.style.SUCCESS(f"Создан родитель {username}, семья «{p.family.name}»"))
