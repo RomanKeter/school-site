@@ -16,6 +16,7 @@ from apps.content.models import Exercise, Skill
 from apps.learning.checkers import check
 from apps.learning.models import Block
 
+from .conftest import map_pages_html
 from .test_integration import login_child
 
 SAMPLES = Path(__file__).resolve().parent.parent / "content_samples"
@@ -424,8 +425,8 @@ def test_math_program_volume_and_shape(math_full):
     for s in skills:
         assert s.rule_card, s.external_key
         assert (s.worked_example or {}).get("steps"), s.external_key
-        assert s.exercises.count() == 15, (s.external_key, s.exercises.count())
-    assert Exercise.objects.filter(skill__topic__unit__subject__code="math").count() == 585
+        assert s.exercises.count() == 25, (s.external_key, s.exercises.count())
+    assert Exercise.objects.filter(skill__topic__unit__subject__code="math").count() == 975
     units = {u.external_key: u.quarter for u in
              __import__("apps.content.models", fromlist=["Unit"]).Unit.objects.filter(subject__code="math")}
     assert units["math.g5.nat"] == 1
@@ -439,7 +440,7 @@ def test_math_program_volume_and_shape(math_full):
 def test_math_map_lists_new_topics(client, family, math_full):
     _, child = family
     login_child(client, child)
-    html = client.get(reverse("map", args=["math"])).content.decode()
+    html = map_pages_html(client, "math")
     assert "Чтение, запись и сравнение натуральных чисел" in html
     assert "Параллельные и перпендикулярные прямые" in html
     assert "Умножение дробей и взаимно обратные числа" in html
