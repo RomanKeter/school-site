@@ -2,5 +2,6 @@
 <div class="actions" style="margin-top:12px">
   <button class="btn secondary small" type="button" data-ai-ask hx-post="{% url 'ai_ask' blk.id exercise.id %}" hx-vals='{"turn": "1"}' hx-target="#ai-panel" hx-swap="innerHTML">{% include "partials/icon.html" with n="sparkles" %} Спросить Масю</button>
 </div>
+<p class="muted" style="margin-top:8px">Мама и папа могут видеть этот разговор.</p>
 <div id="ai-panel" aria-live="polite"></div>
 {% endif %}
