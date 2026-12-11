@@ -2,11 +2,20 @@
 {% load static %}
 {% block content %}
 {% include "partials/mascot.html" with state="hello" size="big" say="Привет! Кто сегодня учится?" %}
+{% if family %}
 <div class="pick">
   {% for c in children %}
-  <a href="{% url 'child_pictures' c.pk %}"><span class="a"><img src="{% get_static_prefix %}img/avatars/{{ c.avatar_code }}.svg" alt="" data-fallback="{{ c.avatar }}"></span>{{ c.display_name }}</a>
+  <a href="{% url 'child_pin' c.pk %}"><span class="a"><img src="{% get_static_prefix %}img/avatars/{{ c.avatar_code }}.svg" alt="" data-fallback="{{ c.avatar }}"></span>{{ c.display_name }}</a>
   {% empty %}<p class="muted">Пока нет профилей. Взрослый может создать профиль в кабинете.</p>
   {% endfor %}
 </div>
-<a class="btn secondary small adult" href="{% url 'parent_login' %}">{% include "partials/icon.html" with n="lock" %} Я взрослый</a>
+{% else %}
+<div class="card nofam">
+  <h2>Этот телефон пока не знает вашу семью</h2>
+  <p>Родитель входит здесь один раз — и на этом экране появятся аватарки ваших детей. Других детей здесь никто не увидит.</p>
+  <a class="btn" href="{% url 'parent_login' %}">Войти как родитель</a>
+  <a class="btn secondary" href="{% url 'parent_register' %}">Зарегистрироваться</a>
+</div>
+{% endif %}
+{% if family %}<a class="btn secondary small adult" href="{% url 'parent_login' %}">{% include "partials/icon.html" with n="lock" %} Я взрослый</a>{% endif %}
 {% endblock %}
