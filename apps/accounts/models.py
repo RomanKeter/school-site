@@ -4,8 +4,6 @@ from django.contrib.auth.hashers import check_password, make_password
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-from .pictures import PICTURE_CODES
-
 
 class User(AbstractUser):
     ROLE_CHOICES = [
@@ -25,14 +23,33 @@ class User(AbstractUser):
         return self.role in ("parent", "admin") and hasattr(self, "parent_profile")
 
 
+FAMILY_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # без похожих символов (0/O, 1/I)
+
+
+def make_family_code():
+    import secrets
+
+    return "".join(secrets.choice(FAMILY_CODE_ALPHABET) for _ in range(6))
+
+
 class Family(models.Model):
     name = models.CharField("название", max_length=100)
+    code = models.CharField("код семьи", max_length=8, unique=True, null=True, blank=True, editable=False)
     timezone = models.CharField(max_length=50, default="Europe/Minsk")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         verbose_name = "семья"
         verbose_name_plural = "семьи"
+
+    def save(self, *args, **kwargs):
+        if not self.code:
+            for _ in range(20):
+                c = make_family_code()
+                if not Family.objects.filter(code=c).exists():
+                    self.code = c
+                    break
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name
@@ -64,19 +81,32 @@ AVATARS = [
     ("hare", "🐰", "Зайка"),
     ("bear", "🐻", "Мишка"),
     ("stork", "🕊️", "Бусел"),
+    ("panda", "🐼", "Панда"),
+    ("penguin", "🐧", "Пингвин"),
+    ("frog", "🐸", "Лягушонок"),
+    ("lion", "🦁", "Львёнок"),
+    ("dog", "🐶", "Щенок"),
+    ("unicorn", "🦄", "Единорог"),
 ]
 AVATAR_EMOJI = {c: e for c, e, _ in AVATARS}
 
 
 class ChildProfile(models.Model):
-    """FR-AUTH-6: только имя/прозвище и класс. Фамилия, фото, дата рождения НЕ хранятся."""
+    """FR-AUTH-6: только имя/прозвище и класс. Фамилия, дата рождения НЕ хранятся.
+    Фото: только по желанию ребёнка, как аватар 256×256 без метаданных (кабинет)."""
 
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="child_profile")
     family = models.ForeignKey(Family, on_delete=models.CASCADE, related_name="children")
     display_name = models.CharField("имя или прозвище", max_length=20)
     grade = models.PositiveSmallIntegerField("класс", default=5)
     avatar_code = models.CharField("аватар", max_length=20, default="fox", choices=[(c, f"{e} {n}") for c, e, n in AVATARS])
+    avatar_image = models.ImageField("своё фото-аватар", upload_to="avatars/", blank=True, null=True)
     picture_password_hash = models.CharField(max_length=256, blank=True)
+    pin_hash = models.CharField(max_length=256, blank=True)
+    # Привязанные почта и телефон (по желанию): ими можно входить вместо логина. Без подтверждения кодом —
+    # письма и SMS сервер пока отправлять не умеет. Хранятся нормализованными (почта — строчными, телефон — +цифры).
+    email = models.EmailField("почта для входа", max_length=254, unique=True, null=True, blank=True)
+    phone = models.CharField("телефон для входа", max_length=20, unique=True, null=True, blank=True)
     font_scale = models.FloatField(default=1.0, choices=[(1.0, "обычный"), (1.15, "крупный"), (1.3, "очень крупный")])
     sound_on = models.BooleanField(default=True)
     reduce_motion = models.BooleanField(default=False)
@@ -92,22 +122,48 @@ class ChildProfile(models.Model):
     def avatar(self):
         return AVATAR_EMOJI.get(self.avatar_code, "🦊")
 
+    @property
+    def avatar_url(self):
+        """Адрес картинки аватара: своё фото, если загружено, иначе встроенный зверёк."""
+        if self.avatar_image:
+            return self.avatar_image.url
+        from django.templatetags.static import static
+        return static(f"img/avatars/{self.avatar_code}.svg")
+
     @staticmethod
-    def _seq(seq):
-        seq = list(seq)
-        if len(seq) != 4 or any(s not in PICTURE_CODES for s in seq):
-            raise ValueError("Картинный пароль — ровно 4 картинки из набора")
-        return "-".join(seq)
+    def _normalize_pin(pin):
+        pin = str(pin or "").strip()
+        if len(pin) != 4 or not pin.isdigit():
+            raise ValueError("PIN — ровно 4 цифры")
+        return pin
 
-    def set_picture_password(self, seq):
-        self.picture_password_hash = make_password(self._seq(seq))
+    def set_pin(self, pin):
+        self.pin_hash = make_password(self._normalize_pin(pin))
 
-    def check_picture_password(self, seq):
+    def check_pin(self, pin):
         try:
-            raw = self._seq(seq)
+            raw = self._normalize_pin(pin)
         except ValueError:
             return False
-        return bool(self.picture_password_hash) and check_password(raw, self.picture_password_hash)
+        return bool(self.pin_hash) and check_password(raw, self.pin_hash)
+
+    def check_secret(self, raw):
+        """Вход ребёнка: пароль аккаунта или (у старых профилей) прежний PIN из 4 цифр — он работает как пароль."""
+        raw = str(raw or "")
+        if not raw:
+            return False
+        u = self.user
+        if u.has_usable_password() and u.check_password(raw):
+            return True
+        return self.check_pin(raw.strip())
+
+    def set_secret(self, raw):
+        """Новый пароль ребёнка. Старый PIN после этого больше не подходит."""
+        self.user.set_password(raw)
+        self.user.save(update_fields=["password"])
+        if self.pin_hash:
+            self.pin_hash = ""
+            self.save(update_fields=["pin_hash"])
 
 
 class ChildSettings(models.Model):
@@ -127,6 +183,8 @@ class ChildSettings(models.Model):
     rest_mode_until = models.DateField("режим отдыха до", null=True, blank=True)
     extra_minutes_date = models.DateField(null=True, blank=True)
     extra_minutes = models.PositiveSmallIntegerField(default=0)
+    prize_title = models.CharField("семейный приз", max_length=80, blank=True)
+    prize_stars = models.PositiveIntegerField("звёзд для приза", null=True, blank=True)
 
     class Meta:
         verbose_name = "настройки ребёнка"
@@ -135,3 +193,22 @@ class ChildSettings(models.Model):
     def limit_for(self, day):
         extra = self.extra_minutes if self.extra_minutes_date == day else 0
         return self.daily_limit_min + extra
+
+
+class ChildDevice(models.Model):
+    """Долгий вход в приложении: в базе только хэш токена, сырой токен — в cookie телефона."""
+
+    child = models.ForeignKey(ChildProfile, on_delete=models.CASCADE, related_name="devices")
+    token_hash = models.CharField("хэш токена", max_length=64, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_used_at = models.DateTimeField(auto_now_add=True)
+    user_agent = models.CharField(max_length=200, blank=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = "устройство ребёнка"
+        verbose_name_plural = "устройства детей"
+        indexes = [models.Index(fields=["child", "revoked_at"])]
+
+    def __str__(self):
+        return f"{self.child_id} / {self.token_hash[:8]}"
