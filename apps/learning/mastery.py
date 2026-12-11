@@ -48,9 +48,15 @@ def status(window: list, *, ever_mastered: bool = False, review_fail_streak: int
     return "learning"
 
 
+CLEARED = frozenset({"almost", "mastered", "refresh", "known"})
+
+
 def is_unlocked(prereq_statuses: list[str]) -> bool:
-    """MAS-1: следующий навык открыт, если все предварительные — «Почти» или выше."""
-    return all(s in ("almost", "mastered", "refresh") for s in prereq_statuses)
+    """MAS-1: следующий навык открыт, если все предварительные — «Почти» или выше.
+
+    Статус «known» — тема отмечена как уже знакомая (без прохождения).
+    """
+    return all(s in CLEARED for s in prereq_statuses)
 
 
 def is_frustrated(window: list, lessons_done: int) -> bool:
@@ -64,4 +70,5 @@ STATUS_VIEW = {
     "almost": ("🌷", "Почти освоено!"),
     "mastered": ("🌳", "Освоено!"),
     "refresh": ("🌳❓", "Давай освежим"),
+    "known": ("✓", "Знаю, пропущено"),
 }
