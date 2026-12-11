@@ -1,0 +1,39 @@
+/* Личный кабинет ребёнка. Мобильная вёрстка первой, влезает в 360px. */
+.cab{max-width:720px;margin:0 auto}
+.cab h1{margin:0;font-size:28px}
+.cab h2{font-size:20px;margin:20px 0 8px}
+.cab .card{padding:16px;margin-bottom:12px}
+.cab-hero{display:flex;align-items:center;gap:16px}
+.cab-ava{position:relative;flex:none;display:block;width:88px;height:88px}
+.cab-ava img{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;background:var(--bg)}
+.cab-edit{position:absolute;right:-4px;bottom:-4px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center}
+.cab-edit .ico-svg{width:18px;height:18px}
+.cab-link{color:var(--blue-d);font-weight:700}
+.cab-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cab-stat{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px;text-align:center;min-width:0}
+.cab-stat b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:26px}
+.cab-stat .ico-svg{width:26px;height:26px}
+.cab-stat span{display:block;color:var(--muted);font-size:14px}
+.cab-row+.cab-row{margin-top:14px}
+.cab-row-h{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.cab-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:150px}
+.cab-col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;min-width:0}
+.cab-col .stick{flex:1;width:100%;max-width:28px;background:var(--bg);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}
+.cab-col .stick i{display:block;width:100%;background:var(--blue);border-radius:8px 8px 0 0;min-height:0}
+.cab-col.today .stick i{background:var(--coral)}
+.cab-col .n{font-size:13px;font-weight:700}
+.cab-col .l{font-size:13px;color:var(--muted)}
+.cab-lesson{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
+.cab-lesson+.cab-lesson{border-top:1px solid var(--line)}
+.cab-lesson>div{min-width:0}
+.cab-lesson b{display:block;overflow-wrap:anywhere}
+.cab-score{flex:none;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--bg)}
+.cab-score.good{background:#E4EEDD;color:var(--lime-d)}
+.cab-score.low{background:#F4E4DD;color:var(--coral)}
+.cab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cab-pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:3px solid transparent;border-radius:18px;background:var(--bg);font:700 14px/1.1 Nunito,system-ui,sans-serif;color:var(--text);cursor:pointer;min-width:0}
+.cab-pick img{width:64px;height:64px;border-radius:50%}
+.cab-pick.on{border-color:var(--blue);background:#fff}
+.cab-file{display:block;width:100%;margin:8px 0 12px;font-size:16px}
+.cab-err{background:#F4E4DD;color:#7A3A26;padding:10px 14px;border-radius:14px;font-weight:700}
+@media (min-width:560px){.cab-grid{grid-template-columns:repeat(4,1fr)}.cab-stats{grid-template-columns:repeat(4,1fr)}}
