@@ -1,5 +1,7 @@
 from django.contrib import admin
 from django.http import HttpResponse
+from django.conf import settings
+from django.conf.urls.static import static
 from django.urls import include, path
 from apps.learning import offline_views
 
@@ -15,8 +17,12 @@ urlpatterns = [
     path("", include("apps.missions.urls")),
     path("", include("apps.learning.urls")),
     path("", include("apps.rewards.urls")),
+    path("", include("apps.cabinet.urls")),
     path("parent/", include("apps.parents.urls")),
     path("", include("apps.content.urls")),
     path("", include("apps.ai.urls")),
     path("", include("apps.homework.urls")),
 ]
+
+if settings.DEBUG:  # в проде /media/ отдаёт nginx (см. deploy/nginx.conf)
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
