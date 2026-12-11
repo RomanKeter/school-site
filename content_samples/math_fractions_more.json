@@ -1,1380 +1,3187 @@
 {
- "format_version": 1,
- "subject": "math",
- "unit": {
-  "key": "math.g5.u3",
-  "title": "Обыкновенные дроби",
-  "grade": 5,
-  "quarter": 2,
-  "order": 3
- },
- "topics": [
-  {
-   "key": "math.fractions",
-   "title": "Обыкновенные дроби",
-   "description": "",
-   "badge_code": "",
-   "synonyms": [],
-   "keywords": [],
-   "textbook_refs": [],
-   "skills": [
-    {
-     "key": "math.fr.notion",
-     "title": "Что такое дробь",
-     "description": "",
-     "rule_card": "Знаменатель показывает, на сколько равных частей разделили целое, числитель — сколько частей взяли.",
-     "worked_example": {
-      "title": "Дробь 3/5",
-      "steps": [
-       "Целое разделили на 5 равных частей.",
-       "Взяли 3 такие части.",
-       "Пишут 3/5."
-      ]
-     },
-     "exercises": [
-      {
-       "key": "math.fr.n.ex6",
-       "type": "fraction_input",
-       "difficulty": 1,
-       "est_seconds": 45,
-       "payload": {
-        "prompt": "Какая дробь означает «три из восьми равных частей»? Запиши числитель/знаменатель.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Числитель — сколько частей взяли (3)."
-         },
-         {
-          "level": 2,
-          "text": "Знаменатель — на сколько разделили (8)."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "3/8",
-        "require_reduced": false
-       },
-       "verify": {
-        "op": "frac_eq",
-        "value": "3/8"
-       }
-      },
-      {
-       "key": "math.fr.n.ex7",
-       "type": "fraction_input",
-       "difficulty": 1,
-       "est_seconds": 45,
-       "payload": {
-        "prompt": "Пирог разрезали на 6 равных кусков, съели 5. Какая дробь съеденного?",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Съели 5 из 6."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "5/6",
-        "require_reduced": false
-       },
-       "verify": {
-        "op": "frac_eq",
-        "value": "5/6"
-       }
-      },
-      {
-       "key": "math.fr.n.ex8",
-       "type": "single_choice",
-       "difficulty": 1,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "В дроби 4/9 число 9 — это…",
-        "options": [
-         {
-          "id": "a",
-          "text": "числитель"
-         },
-         {
-          "id": "b",
-          "text": "знаменатель"
-         },
-         {
-          "id": "c",
-          "text": "целое число"
-         },
-         {
-          "id": "d",
-          "text": "остаток"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Снизу — знаменатель, сверху — числитель."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "b"
-        ]
-       },
-       "verify": {
-        "op": "literal",
-        "expected": "знаменатель"
-       }
-      },
-      {
-       "key": "math.fr.n.ex9",
-       "type": "single_choice",
-       "difficulty": 1,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Какая дробь правильная?",
-        "options": [
-         {
-          "id": "a",
-          "text": "5/5"
-         },
-         {
-          "id": "b",
-          "text": "7/4"
-         },
-         {
-          "id": "c",
-          "text": "3/8"
-         },
-         {
-          "id": "d",
-          "text": "9/9"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Правильная — числитель меньше знаменателя."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "c"
-        ]
-       },
-       "verify": {
-        "op": "literal",
-        "expected": "3/8"
-       }
-      },
-      {
-       "key": "math.fr.n.ex10",
-       "type": "single_choice",
-       "difficulty": 1,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Какая дробь неправильная?",
-        "options": [
-         {
-          "id": "a",
-          "text": "2/5"
-         },
-         {
-          "id": "b",
-          "text": "3/7"
-         },
-         {
-          "id": "c",
-          "text": "8/3"
-         },
-         {
-          "id": "d",
-          "text": "1/9"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Неправильная — числитель больше знаменателя или равен ему."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "c"
-        ]
-       },
-       "verify": {
-        "op": "literal",
-        "expected": "8/3"
-       }
-      },
-      {
-       "key": "math.fr.n.ex11",
-       "type": "single_choice",
-       "difficulty": 2,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Дробь 5/5 — это…",
-        "options": [
-         {
-          "id": "a",
-          "text": "правильная дробь, меньше 1"
-         },
-         {
-          "id": "b",
-          "text": "неправильная дробь, равная 1"
-         },
-         {
-          "id": "c",
-          "text": "смешанное число"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Числитель равен знаменателю — это целое 1, дробь неправильная."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "b"
-        ]
-       },
-       "verify": {
-        "op": "frac_eq",
-        "value": "5/5"
-       }
-      },
-      {
-       "key": "math.fr.n.ex12",
-       "type": "fraction_input",
-       "difficulty": 1,
-       "est_seconds": 45,
-       "payload": {
-        "prompt": "Запиши в виде дроби число 1 (как дробь со знаменателем 4).",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Целая единица — это 4/4, если целое делили на 4."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "4/4",
-        "require_reduced": false
-       },
-       "verify": {
-        "op": "frac_eq",
-        "value": "4/4"
-       }
-      },
-      {
-       "key": "math.fr.n.ex13",
-       "type": "matching",
-       "difficulty": 1,
-       "est_seconds": 60,
-       "payload": {
-        "prompt": "Соедини запись и смысл",
-        "left": [
-         {
-          "id": "l0",
-          "text": "1/2"
-         },
-         {
-          "id": "l1",
-          "text": "1/4"
-         },
-         {
-          "id": "l2",
-          "text": "3/4"
-         },
-         {
-          "id": "l3",
-          "text": "2/3"
-         }
-        ],
-        "right": [
-         {
-          "id": "r0",
-          "text": "одна вторая, половина"
-         },
-         {
-          "id": "r1",
-          "text": "одна четвёртая"
-         },
-         {
-          "id": "r2",
-          "text": "три четвёртых"
-         },
-         {
-          "id": "r3",
-          "text": "две третьих"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Числитель читают как обычное число, знаменатель — как «вторых, третьих, четвёртых»…"
-         }
-        ]
-       },
-       "answer": {
-        "pairs": {
-         "l0": "r0",
-         "l1": "r1",
-         "l2": "r2",
-         "l3": "r3"
-        }
-       },
-       "verify": {
-        "op": "pairs",
-        "n": 4
-       }
-      },
-      {
-       "key": "math.fr.n.ex14",
-       "type": "single_choice",
-       "difficulty": 1,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Если целое разделили на 10 равных частей и взяли 1 часть, дробь равна…",
-        "options": [
-         {
-          "id": "a",
-          "text": "10/1"
-         },
-         {
-          "id": "b",
-          "text": "1/10"
-         },
-         {
-          "id": "c",
-          "text": "1/1"
-         },
-         {
-          "id": "d",
-          "text": "10/10"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатель 10, числитель 1."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "b"
-        ]
-       },
-       "verify": {
-        "op": "frac_eq",
-        "value": "1/10"
-       }
-      },
-      {
-       "key": "math.fr.n.ex15",
-       "type": "number_input",
-       "difficulty": 1,
-       "est_seconds": 40,
-       "payload": {
-        "prompt": "На сколько равных частей разделили целое в дроби 7/12? Введи знаменатель.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатель показывает число частей."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "12"
-       },
-       "verify": {
-        "op": "eval",
-        "expr": "12"
-       }
-      }
-     ],
-     "order": 0
-    },
-    {
-     "key": "math.fr.compare",
-     "title": "Сравнение дробей с одинаковыми знаменателями",
-     "description": "",
-     "rule_card": "Из двух дробей с одинаковыми знаменателями больше та, у которой числитель больше.",
-     "worked_example": {
-      "title": "Сравни 3/8 и 5/8",
-      "steps": [
-       "Знаменатели равны.",
-       "5>3, поэтому 5/8 > 3/8."
-      ]
-     },
-     "exercises": [
-      {
-       "key": "math.fr.c.ex6",
-       "type": "single_choice",
-       "difficulty": 1,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Какая дробь больше: 4/11 или 7/11?",
-        "options": [
-         {
-          "id": "a",
-          "text": "4/11"
-         },
-         {
-          "id": "b",
-          "text": "7/11"
-         },
-         {
-          "id": "c",
-          "text": "равны"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатели одинаковые — больше та, где числитель больше."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "b"
-        ]
-       },
-       "verify": {
-        "op": "frac_cmp",
-        "a": "4/11",
-        "b": "7/11",
-        "rel": "<"
-       }
-      },
-      {
-       "key": "math.fr.c.ex7",
-       "type": "single_choice",
-       "difficulty": 1,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Какая дробь меньше: 5/9 или 2/9?",
-        "options": [
-         {
-          "id": "a",
-          "text": "5/9"
-         },
-         {
-          "id": "b",
-          "text": "2/9"
-         },
-         {
-          "id": "c",
-          "text": "равны"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "2 < 5, знаменатель один, поэтому 2/9 меньше."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "b"
-        ]
-       },
-       "verify": {
-        "op": "frac_cmp",
-        "a": "2/9",
-        "b": "5/9",
-        "rel": "<"
-       }
-      },
-      {
-       "key": "math.fr.c.ex8",
-       "type": "single_choice",
-       "difficulty": 1,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Сравни 6/6 и 5/6.",
-        "options": [
-         {
-          "id": "a",
-          "text": "6/6 < 5/6"
-         },
-         {
-          "id": "b",
-          "text": "6/6 > 5/6"
-         },
-         {
-          "id": "c",
-          "text": "равны"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "6/6 — это целое, 5/6 — меньше целого."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "b"
-        ]
-       },
-       "verify": {
-        "op": "frac_cmp",
-        "a": "6/6",
-        "b": "5/6",
-        "rel": ">"
-       }
-      },
-      {
-       "key": "math.fr.c.ex9",
-       "type": "drag_order",
-       "difficulty": 2,
-       "est_seconds": 50,
-       "payload": {
-        "prompt": "Расставь дроби по возрастанию",
-        "items": [
-         {
-          "id": "a",
-          "text": "1/8"
-         },
-         {
-          "id": "b",
-          "text": "3/8"
-         },
-         {
-          "id": "c",
-          "text": "5/8"
-         },
-         {
-          "id": "d",
-          "text": "7/8"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатели равны — сортируй по числителям."
-         }
-        ]
-       },
-       "answer": {
-        "order": [
-         "a",
-         "b",
-         "c",
-         "d"
-        ]
-       },
-       "verify": {
-        "op": "frac_sort",
-        "items": [
-         "1/8",
-         "3/8",
-         "5/8",
-         "7/8"
-        ]
-       }
-      },
-      {
-       "key": "math.fr.c.ex10",
-       "type": "single_choice",
-       "difficulty": 1,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Какая дробь самая большая?",
-        "options": [
-         {
-          "id": "a",
-          "text": "2/10"
-         },
-         {
-          "id": "b",
-          "text": "9/10"
-         },
-         {
-          "id": "c",
-          "text": "5/10"
-         },
-         {
-          "id": "d",
-          "text": "1/10"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Одинаковый знаменатель 10, наибольший числитель 9."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "b"
-        ]
-       },
-       "verify": {
-        "op": "frac_max",
-        "options": [
-         "2/10",
-         "9/10",
-         "5/10",
-         "1/10"
-        ]
-       }
-      },
-      {
-       "key": "math.fr.c.ex11",
-       "type": "single_choice",
-       "difficulty": 1,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Верно ли, что 3/7 = 3/5?",
-        "options": [
-         {
-          "id": "a",
-          "text": "Да"
-         },
-         {
-          "id": "b",
-          "text": "Нет"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатели разные, доли разного размера. Равенства нет."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "b"
-        ]
-       },
-       "verify": {
-        "op": "frac_cmp",
-        "a": "3/7",
-        "b": "3/5",
-        "rel": "!="
-       }
-      },
-      {
-       "key": "math.fr.c.ex12",
-       "type": "single_choice",
-       "difficulty": 2,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Из дробей с числителем 1 больше та, у которой…",
-        "options": [
-         {
-          "id": "a",
-          "text": "знаменатель больше"
-         },
-         {
-          "id": "b",
-          "text": "знаменатель меньше"
-         },
-         {
-          "id": "c",
-          "text": "это не важно"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "1/2 больше 1/8: пирог делили на меньшее число кусков — кусок крупнее."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "b"
-        ]
-       },
-       "verify": {
-        "op": "literal",
-        "expected": "знаменатель меньше"
-       }
-      },
-      {
-       "key": "math.fr.c.ex13",
-       "type": "single_choice",
-       "difficulty": 2,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Какая дробь больше: 1/5 или 1/9?",
-        "options": [
-         {
-          "id": "a",
-          "text": "1/5"
-         },
-         {
-          "id": "b",
-          "text": "1/9"
-         },
-         {
-          "id": "c",
-          "text": "равны"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Пятая часть больше девятой."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "a"
-        ]
-       },
-       "verify": {
-        "op": "frac_cmp",
-        "a": "1/5",
-        "b": "1/9",
-        "rel": ">"
-       }
-      },
-      {
-       "key": "math.fr.c.ex14",
-       "type": "number_input",
-       "difficulty": 1,
-       "est_seconds": 40,
-       "payload": {
-        "prompt": "Сколько восьмых в целой единице?",
-        "hints": [
-         {
-          "level": 1,
-          "text": "8/8 = 1, значит восемь восьмых."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "8"
-       },
-       "verify": {
-        "op": "eval",
-        "expr": "8"
-       }
-      },
-      {
-       "key": "math.fr.c.ex15",
-       "type": "single_choice",
-       "difficulty": 1,
-       "est_seconds": 30,
-       "payload": {
-        "prompt": "Выбери верное сравнение.",
-        "options": [
-         {
-          "id": "a",
-          "text": "4/5 < 1/5"
-         },
-         {
-          "id": "b",
-          "text": "4/5 = 1/5"
-         },
-         {
-          "id": "c",
-          "text": "4/5 > 1/5"
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатели равны, 4>1."
-         }
-        ],
-        "solution_steps": []
-       },
-       "answer": {
-        "correct": [
-         "c"
-        ]
-       },
-       "verify": {
-        "op": "frac_cmp",
-        "a": "4/5",
-        "b": "1/5",
-        "rel": ">"
-       }
-      }
-     ],
-     "order": 1,
-     "prerequisites": [
-      "math.fr.notion"
-     ]
-    },
-    {
-     "key": "math.fr.add",
-     "title": "Сложение и вычитание дробей с одинаковыми знаменателями",
-     "description": "",
-     "rule_card": "Чтобы сложить дроби с одинаковыми знаменателями, сложи числители, а знаменатель оставь тем же.",
-     "worked_example": {
-      "title": "2/7 + 3/7",
-      "steps": [
-       "Знаменатель 7 оставляем.",
-       "Числители: 2+3=5.",
-       "Сумма 5/7."
-      ]
-     },
-     "exercises": [
-      {
-       "key": "math.fr.a.ex8",
-       "type": "fraction_input",
-       "difficulty": 1,
-       "est_seconds": 45,
-       "payload": {
-        "prompt": "Вычисли: 1/9 + 4/9. Запиши дробь.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатель не меняй."
-         },
-         {
-          "level": 2,
-          "text": "Сложи или вычти числители."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "5/9",
-        "require_reduced": false
-       },
-       "verify": {
-        "op": "frac_binop",
-        "binop": "add",
-        "a": "1/9",
-        "b": "4/9",
-        "reduced": false
-       }
-      },
-      {
-       "key": "math.fr.a.ex9",
-       "type": "fraction_input",
-       "difficulty": 1,
-       "est_seconds": 45,
-       "payload": {
-        "prompt": "Вычисли: 3/10 + 6/10. Запиши дробь.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатель не меняй."
-         },
-         {
-          "level": 2,
-          "text": "Сложи или вычти числители."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "9/10",
-        "require_reduced": false
-       },
-       "verify": {
-        "op": "frac_binop",
-        "binop": "add",
-        "a": "3/10",
-        "b": "6/10",
-        "reduced": false
-       }
-      },
-      {
-       "key": "math.fr.a.ex10",
-       "type": "fraction_input",
-       "difficulty": 1,
-       "est_seconds": 45,
-       "payload": {
-        "prompt": "Вычисли: 5/12 − 2/12. Запиши дробь.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатель не меняй."
-         },
-         {
-          "level": 2,
-          "text": "Сложи или вычти числители."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "3/12",
-        "require_reduced": false
-       },
-       "verify": {
-        "op": "frac_binop",
-        "binop": "sub",
-        "a": "5/12",
-        "b": "2/12",
-        "reduced": false
-       }
-      },
-      {
-       "key": "math.fr.a.ex11",
-       "type": "fraction_input",
-       "difficulty": 1,
-       "est_seconds": 45,
-       "payload": {
-        "prompt": "Вычисли: 8/15 − 3/15. Запиши дробь.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатель не меняй."
-         },
-         {
-          "level": 2,
-          "text": "Сложи или вычти числители."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "5/15",
-        "require_reduced": false
-       },
-       "verify": {
-        "op": "frac_binop",
-        "binop": "sub",
-        "a": "8/15",
-        "b": "3/15",
-        "reduced": false
-       }
-      },
-      {
-       "key": "math.fr.a.ex12",
-       "type": "fraction_input",
-       "difficulty": 1,
-       "est_seconds": 45,
-       "payload": {
-        "prompt": "Вычисли: 2/5 + 2/5. Запиши дробь.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатель не меняй."
-         },
-         {
-          "level": 2,
-          "text": "Сложи или вычти числители."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "4/5",
-        "require_reduced": false
-       },
-       "verify": {
-        "op": "frac_binop",
-        "binop": "add",
-        "a": "2/5",
-        "b": "2/5",
-        "reduced": false
-       }
-      },
-      {
-       "key": "math.fr.a.ex13",
-       "type": "fraction_input",
-       "difficulty": 1,
-       "est_seconds": 45,
-       "payload": {
-        "prompt": "Вычисли: 7/8 − 1/8. Запиши дробь.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Знаменатель не меняй."
-         },
-         {
-          "level": 2,
-          "text": "Сложи или вычти числители."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "6/8",
-        "require_reduced": false
-       },
-       "verify": {
-        "op": "frac_binop",
-        "binop": "sub",
-        "a": "7/8",
-        "b": "1/8",
-        "reduced": false
-       }
-      },
-      {
-       "key": "math.fr.a.ex14",
-       "type": "step_by_step",
-       "difficulty": 2,
-       "est_seconds": 120,
-       "payload": {
-        "prompt": "Вычисли 6/10 + 3/10",
-        "steps": [
-         {
-          "ask": "Знаменатель остаётся…",
-          "answer": 10
-         },
-         {
-          "ask": "Числитель: 6+3 = ?",
-          "answer": 9
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Пиши 9/10."
-         }
-        ]
-       },
-       "answer": {
-        "steps": [
-         {
-          "answer": 10
-         },
-         {
-          "answer": 9
-         }
-        ]
-       },
-       "verify": {
-        "op": "frac_binop",
-        "binop": "add",
-        "a": "6/10",
-        "b": "3/10",
-        "reduced": false
-       }
-      },
-      {
-       "key": "math.fr.a.ex15",
-       "type": "fraction_input",
-       "difficulty": 1,
-       "est_seconds": 45,
-       "payload": {
-        "prompt": "Вычисли: 11/12 − 11/12.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Одинаковые числители — получится нуль двенадцатых, то есть 0."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "0/12",
-        "require_reduced": false
-       },
-       "verify": {
-        "op": "frac_binop",
-        "binop": "sub",
-        "a": "11/12",
-        "b": "11/12",
-        "reduced": false
-       }
-      }
-     ],
-     "order": 2,
-     "prerequisites": [
-      "math.fr.compare"
-     ]
-    }
-   ],
-   "order": 0
+  "format_version": 1,
+  "subject": "math",
+  "unit": {
+    "key": "math.g5.u3",
+    "title": "Обыкновенные дроби",
+    "grade": 5,
+    "quarter": 2,
+    "order": 3
   },
-  {
-   "key": "math.equations",
-   "title": "Уравнения и текстовые задачи",
-   "description": "",
-   "badge_code": "",
-   "synonyms": [],
-   "keywords": [],
-   "textbook_refs": [],
-   "skills": [
+  "topics": [
     {
-     "key": "math.eq.simple",
-     "title": "Простые уравнения",
-     "description": "",
-     "rule_card": "Неизвестное слагаемое = сумма − известное слагаемое. Неизвестный множитель = произведение : известный множитель.",
-     "worked_example": {
-      "title": "x + 37 = 105",
-      "steps": [
-       "x = 105 − 37.",
-       "x = 68.",
-       "Проверка: 68+37=105."
-      ]
-     },
-     "exercises": [
-      {
-       "key": "math.eq.ex8",
-       "type": "equation",
-       "difficulty": 1,
-       "est_seconds": 40,
-       "payload": {
-        "prompt": "Реши уравнение x+19=50. Введи значение x.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Вспомни, каким действием находят неизвестное."
-         },
-         {
-          "level": 2,
-          "text": "x = 31."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "31"
-       },
-       "verify": {
-        "op": "eval",
-        "expr": "50-19"
-       }
-      },
-      {
-       "key": "math.eq.ex9",
-       "type": "equation",
-       "difficulty": 1,
-       "est_seconds": 40,
-       "payload": {
-        "prompt": "Реши уравнение x-14=27. Введи значение x.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Вспомни, каким действием находят неизвестное."
-         },
-         {
-          "level": 2,
-          "text": "x = 41."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "41"
-       },
-       "verify": {
-        "op": "eval",
-        "expr": "27+14"
-       }
-      },
-      {
-       "key": "math.eq.ex10",
-       "type": "equation",
-       "difficulty": 1,
-       "est_seconds": 40,
-       "payload": {
-        "prompt": "Реши уравнение 8x=56. Введи значение x.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Вспомни, каким действием находят неизвестное."
-         },
-         {
-          "level": 2,
-          "text": "x = 7."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "7"
-       },
-       "verify": {
-        "op": "eval",
-        "expr": "56/8"
-       }
-      },
-      {
-       "key": "math.eq.ex11",
-       "type": "equation",
-       "difficulty": 1,
-       "est_seconds": 40,
-       "payload": {
-        "prompt": "Реши уравнение x:4=9. Введи значение x.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Вспомни, каким действием находят неизвестное."
-         },
-         {
-          "level": 2,
-          "text": "x = 36."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "36"
-       },
-       "verify": {
-        "op": "eval",
-        "expr": "9*4"
-       }
-      },
-      {
-       "key": "math.eq.ex12",
-       "type": "equation",
-       "difficulty": 1,
-       "est_seconds": 40,
-       "payload": {
-        "prompt": "Реши уравнение x+100=250. Введи значение x.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Вспомни, каким действием находят неизвестное."
-         },
-         {
-          "level": 2,
-          "text": "x = 150."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "150"
-       },
-       "verify": {
-        "op": "eval",
-        "expr": "250-100"
-       }
-      },
-      {
-       "key": "math.eq.ex13",
-       "type": "equation",
-       "difficulty": 1,
-       "est_seconds": 40,
-       "payload": {
-        "prompt": "Реши уравнение 3x=96. Введи значение x.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Вспомни, каким действием находят неизвестное."
-         },
-         {
-          "level": 2,
-          "text": "x = 32."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "32"
-       },
-       "verify": {
-        "op": "eval",
-        "expr": "96/3"
-       }
-      },
-      {
-       "key": "math.eq.ex14",
-       "type": "equation",
-       "difficulty": 1,
-       "est_seconds": 40,
-       "payload": {
-        "prompt": "Реши уравнение x-70=15. Введи значение x.",
-        "hints": [
-         {
-          "level": 1,
-          "text": "Вспомни, каким действием находят неизвестное."
-         },
-         {
-          "level": 2,
-          "text": "x = 85."
-         }
-        ],
-        "solution_steps": [],
-        "distractor_feedback": {}
-       },
-       "answer": {
-        "value": "85"
-       },
-       "verify": {
-        "op": "eval",
-        "expr": "15+70"
-       }
-      },
-      {
-       "key": "math.eq.ex15",
-       "type": "step_by_step",
-       "difficulty": 2,
-       "est_seconds": 120,
-       "payload": {
-        "prompt": "Реши x + 45 = 102 по шагам",
-        "steps": [
-         {
-          "ask": "Неизвестное слагаемое: 102 − 45 = ?",
-          "answer": 57
-         }
-        ],
-        "hints": [
-         {
-          "level": 1,
-          "text": "Проверка: 57+45=102."
-         }
-        ]
-       },
-       "answer": {
-        "steps": [
-         {
-          "answer": 57
-         }
-        ]
-       },
-       "verify": {
-        "op": "eval",
-        "expr": "102-45"
-       }
-      }
-     ],
-     "order": 0
+      "key": "math.fractions",
+      "title": "Обыкновенные дроби",
+      "description": "",
+      "badge_code": "",
+      "synonyms": [],
+      "keywords": [],
+      "textbook_refs": [],
+      "skills": [
+        {
+          "key": "math.fr.notion",
+          "title": "Что такое дробь",
+          "description": "Дробь — это **части целого**: ==3/8== — «взяли 3 куска из 8».",
+          "rule_card": "==a/b==: **b** — на сколько равных частей делим (знаменатель).\n**a** — сколько частей взяли (числитель).\n++3/8++ пиццы — 3 куска из 8.\n!!Части должны быть равными!!",
+          "worked_example": {
+            "title": "Разбираем дробь 3/5",
+            "steps": [
+              "Полоску разрезали на 5 равных частей — это знаменатель **5**.",
+              "Закрасили 3 части — это числитель **3**.",
+              "Записываем: ==3/5== (три пятых)."
+            ],
+            "model": {
+              "kind": "strip",
+              "n": 5,
+              "parts": [
+                3
+              ]
+            },
+            "hook": "Пицца на 8 кусков, ты съел 3. Какую часть пиццы ты съел?",
+            "simpler": {
+              "analogy": "Знаменатель — на сколько кусков разрезали. Числитель — сколько кусков взяли. Снизу «режем», сверху «берём».",
+              "goal": "Цель: Что такое дробь",
+              "cheat": "Съели 5 из 6.",
+              "trap": "Части должны быть равными",
+              "check": {
+                "q": "Пиццу разрезали на 8 кусков, съели 3. Какую часть съели?",
+                "a": "3/8",
+                "why": "Числитель — сколько взяли."
+              }
+            },
+            "deeper": {
+              "rule": "==Знаменатель== показывает, на сколько **равных** частей разделили целое. ==Числитель== — сколько таких частей взяли.\nПример: в дроби ==3/5== целое разрезали на 5 частей и взяли 3.\nЛайфхак: представь шоколадку: знаменатель — на сколько долек разломили, числитель — сколько долек взяла.",
+              "examples": [
+                {
+                  "q": "Какая дробь меньше единицы?",
+                  "a": "4/9",
+                  "why": "Дробь меньше 1, если ==числитель== меньше знаменателя."
+                },
+                {
+                  "q": "Дробь 5/5 — это…",
+                  "a": "дробь, равная 1 (числитель равен знаменателю)",
+                  "why": "++Числитель равен знаменателю++ — это целое 1."
+                },
+                {
+                  "q": "Какая часть полоски закрашена?",
+                  "a": "2/7",
+                  "why": "Сколько закрашено?"
+                }
+              ],
+              "tip": "Реши один такой пример завтра и через 3 дня — так правило «прилипнет» надолго."
+            }
+          },
+          "exercises": [
+            {
+              "key": "math.fr.n.ex6",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Какая дробь означает «три из восьми равных частей»? Запиши числитель/знаменатель.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "++Числитель++ — сколько частей взяли (3)."
+                  },
+                  {
+                    "level": 2,
+                    "text": "++Знаменатель++ — на сколько разделили (8)."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Ответ: **3/8**. ++Числитель++ — сколько частей взяли (3). ++Знаменатель++ — на сколько разделили (8)."
+              },
+              "answer": {
+                "value": "3/8",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "3/8"
+              }
+            },
+            {
+              "key": "math.fr.n.ex7",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Пирог разрезали на 6 равных кусков, съели 5. Какая дробь съеденного?",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Съели 5 из 6."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Ответ: **5/6**. Съели 5 из 6."
+              },
+              "answer": {
+                "value": "5/6",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "5/6"
+              }
+            },
+            {
+              "key": "math.fr.n.ex8",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "В дроби 4/9 число 9 — это…",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "числитель"
+                  },
+                  {
+                    "id": "b",
+                    "text": "знаменатель"
+                  },
+                  {
+                    "id": "c",
+                    "text": "целое число"
+                  },
+                  {
+                    "id": "d",
+                    "text": "остаток"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "++Снизу++ — знаменатель, сверху — ==числитель==."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Верный ответ: **знаменатель**. ++Снизу++ — знаменатель, сверху — ==числитель==."
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "literal",
+                "expected": "знаменатель"
+              }
+            },
+            {
+              "key": "math.fr.n.ex9",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Какая дробь правильная?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "5/5"
+                  },
+                  {
+                    "id": "b",
+                    "text": "7/4"
+                  },
+                  {
+                    "id": "c",
+                    "text": "3/8"
+                  },
+                  {
+                    "id": "d",
+                    "text": "9/9"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "++Правильная++ — ==числитель== меньше знаменателя."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Верный ответ: **3/8**. ++Правильная++ — ==числитель== меньше знаменателя."
+              },
+              "answer": {
+                "correct": [
+                  "c"
+                ]
+              },
+              "verify": {
+                "op": "literal",
+                "expected": "3/8"
+              }
+            },
+            {
+              "key": "math.fr.n.ex10",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Какая дробь неправильная?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "2/5"
+                  },
+                  {
+                    "id": "b",
+                    "text": "3/7"
+                  },
+                  {
+                    "id": "c",
+                    "text": "8/3"
+                  },
+                  {
+                    "id": "d",
+                    "text": "1/9"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "++Дробь не меньше 1++ — ==числитель== больше знаменателя или равен ему."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Верный ответ: **8/3**. ++Дробь не меньше 1++ — ==числитель== больше знаменателя или равен ему."
+              },
+              "answer": {
+                "correct": [
+                  "c"
+                ]
+              },
+              "verify": {
+                "op": "literal",
+                "expected": "8/3"
+              }
+            },
+            {
+              "key": "math.fr.n.ex11",
+              "type": "single_choice",
+              "difficulty": 2,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Дробь 5/5 — это…",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "правильная дробь, меньше 1"
+                  },
+                  {
+                    "id": "b",
+                    "text": "дробь, равная 1 (числитель равен знаменателю)"
+                  },
+                  {
+                    "id": "c",
+                    "text": "смешанное число"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "++Числитель равен знаменателю++ — это целое 1."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Верный ответ: **дробь, равная 1 (числитель равен знаменателю)**. ++Числитель равен знаменателю++ — это целое 1."
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "5/5"
+              }
+            },
+            {
+              "key": "math.fr.n.ex12",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Запиши в виде дроби число 1 (как дробь со знаменателем 4).",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "++Целая единица++ — это 4/4, если целое делили на 4."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Ответ: **4/4**. ++Целая единица++ — это 4/4, если целое делили на 4."
+              },
+              "answer": {
+                "value": "4/4",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "4/4"
+              }
+            },
+            {
+              "key": "math.fr.n.ex13",
+              "type": "matching",
+              "difficulty": 1,
+              "est_seconds": 60,
+              "payload": {
+                "prompt": "Соедини запись и смысл",
+                "left": [
+                  {
+                    "id": "l0",
+                    "text": "1/2"
+                  },
+                  {
+                    "id": "l1",
+                    "text": "1/4"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "3/4"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "2/3"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r0",
+                    "text": "одна вторая, половина"
+                  },
+                  {
+                    "id": "r1",
+                    "text": "одна четвёртая"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "три четвёртых"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "две третьих"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "==Числитель== читают как обычное число, знаменатель — как «вторых, третьих, четвёртых»…"
+                  }
+                ],
+                "explain": "Верные пары: 1/2 — одна вторая, половина; 1/4 — одна четвёртая; 3/4 — три четвёртых; 2/3 — две третьих."
+              },
+              "answer": {
+                "pairs": {
+                  "l0": "r0",
+                  "l1": "r1",
+                  "l2": "r2",
+                  "l3": "r3"
+                }
+              },
+              "verify": {
+                "op": "pairs",
+                "n": 4
+              }
+            },
+            {
+              "key": "math.fr.n.ex14",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Если целое разделили на 10 равных частей и взяли 1 часть, дробь равна…",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "10/1"
+                  },
+                  {
+                    "id": "b",
+                    "text": "1/10"
+                  },
+                  {
+                    "id": "c",
+                    "text": "1/1"
+                  },
+                  {
+                    "id": "d",
+                    "text": "10/10"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Знаменатель 10, ==числитель== 1."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Верный ответ: **1/10**. Знаменатель 10, ==числитель== 1."
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "1/10"
+              }
+            },
+            {
+              "key": "math.fr.n.ex15",
+              "type": "number_input",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "На сколько равных частей разделили целое в дроби 7/12? Введи знаменатель.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "==Знаменатель== показывает число частей."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Ответ: **12**. ==Знаменатель== показывает число частей."
+              },
+              "answer": {
+                "value": "12"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "12"
+              }
+            },
+            {
+              "key": "math.fr.notion.g01",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Какая часть полоски закрашена?",
+                "model": {
+                  "kind": "strip",
+                  "n": 8,
+                  "parts": [
+                    3
+                  ]
+                },
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Сколько всего равных частей? Это знаменатель."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сколько частей закрашено? Это числитель."
+                  }
+                ],
+                "explain": "Полоска разделена на 8 равных частей, закрашены 3. Закрашена часть 3/8.",
+                "solution_steps": [
+                  "Полоска разделена на 8 равных частей, закрашены 3. Закрашена часть 3/8."
+                ]
+              },
+              "answer": {
+                "value": "3/8",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "3/8"
+              }
+            },
+            {
+              "key": "math.fr.notion.g02",
+              "type": "number_input",
+              "difficulty": 2,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Торт разрезали на 12 равных кусков. Таня съела 5 кусков. Какой знаменатель у дроби, показывающей, какую часть торта она съела?",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Знаменатель показывает, на сколько равных частей разделили целое."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Смотри, на сколько частей разрезали торт."
+                  }
+                ],
+                "explain": "Торт разделён на 12 равных частей, поэтому знаменатель 12. Таня съела 5/12 торта.",
+                "solution_steps": [
+                  "Торт разделён на 12 равных частей, поэтому знаменатель 12. Таня съела 5/12 торта."
+                ]
+              },
+              "answer": {
+                "value": "12"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "12"
+              }
+            },
+            {
+              "key": "math.fr.notion.g03",
+              "type": "fraction_input",
+              "difficulty": 2,
+              "est_seconds": 50,
+              "payload": {
+                "prompt": "В классе 25 учеников, 9 из них — мальчики. Какая часть класса — мальчики? Запиши дробь.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Всего — это знаменатель."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Мальчиков — числитель."
+                  }
+                ],
+                "explain": "Всего учеников 25, мальчиков 9. Часть мальчиков 9/25.",
+                "solution_steps": [
+                  "Всего учеников 25, мальчиков 9. Часть мальчиков 9/25."
+                ]
+              },
+              "answer": {
+                "value": "9/25",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "9/25"
+              }
+            },
+            {
+              "key": "math.fr.notion.g04",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Торт разрезали на 8 равных частей, съели 3. Какую часть торта съели? Запиши дробь.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Знаменатель — на сколько частей поделили."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Числитель — сколько частей взяли."
+                  }
+                ],
+                "explain": "Всего частей 8 — это знаменатель. Съели 3 — это числитель. Получается 3/8.",
+                "solution_steps": [
+                  "Всего частей 8 — это знаменатель. Съели 3 — это числитель. Получается 3/8."
+                ]
+              },
+              "answer": {
+                "value": "3/8",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "3/8"
+              }
+            },
+            {
+              "key": "math.fr.notion.g05",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "В классе 18 учеников, из них 3 любят математику. Какая это часть класса? Запиши дробь.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Всего — это знаменатель."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сколько любят математику — это числитель."
+                  }
+                ],
+                "explain": "Всего учеников 18, любят математику 3. Дробь 3/18.",
+                "solution_steps": [
+                  "Всего учеников 18, любят математику 3. Дробь 3/18."
+                ]
+              },
+              "answer": {
+                "value": "3/18",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "3/18"
+              }
+            },
+            {
+              "key": "math.fr.notion.g06",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 37,
+              "payload": {
+                "prompt": "Что показывает числитель в дроби 3/8?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "На сколько частей поделили"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Сколько всего целых"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Какая дробь больше"
+                  },
+                  {
+                    "id": "d",
+                    "text": "Сколько частей взяли"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Числитель стоит над чертой."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Он говорит, сколько частей мы взяли."
+                  }
+                ],
+                "explain": "В дроби 3/8 число 3 — числитель: сколько частей взяли. Знаменатель 8 — на сколько частей поделили.",
+                "solution_steps": [
+                  "В дроби 3/8 число 3 — числитель: сколько частей взяли. Знаменатель 8 — на сколько частей поделили."
+                ]
+              },
+              "answer": {
+                "correct": [
+                  "d"
+                ]
+              },
+              "verify": {
+                "op": "literal",
+                "expected": "Сколько частей взяли"
+              }
+            },
+            {
+              "key": "math.fr.notion.g07",
+              "type": "fraction_input",
+              "difficulty": 2,
+              "est_seconds": 60,
+              "payload": {
+                "prompt": "На прямой с делениями отмечено 15 из 18 равных частей. Какая дробь описывает отмеченную часть?",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Отмечено — числитель."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Всего частей — знаменатель."
+                  }
+                ],
+                "explain": "Отмечено 15 из 18: 15/18. Ответ: **15/18**.",
+                "solution_steps": [
+                  "Отмечено 15 из 18: 15/18. Ответ: **15/18**."
+                ]
+              },
+              "answer": {
+                "value": "15/18",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "15/18"
+              }
+            },
+            {
+              "key": "math.fr.notion.g08",
+              "type": "single_choice",
+              "difficulty": 2,
+              "est_seconds": 49,
+              "payload": {
+                "prompt": "Какая часть торта осталась, если разрезали на 8 частей и съели 3?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "5/3"
+                  },
+                  {
+                    "id": "b",
+                    "text": "3/8"
+                  },
+                  {
+                    "id": "c",
+                    "text": "5/8"
+                  },
+                  {
+                    "id": "d",
+                    "text": "8/5"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Сколько частей осталось?"
+                  },
+                  {
+                    "level": 2,
+                    "text": "Знаменатель — по-прежнему на сколько частей поделили."
+                  }
+                ],
+                "explain": "Осталось 8 − 3 = 5 частей из 8: 5/8. Ответ: **5/8**.",
+                "solution_steps": [
+                  "Осталось 8 − 3 = 5 частей из 8: 5/8. Ответ: **5/8**."
+                ]
+              },
+              "answer": {
+                "correct": [
+                  "c"
+                ]
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "5/8"
+              }
+            },
+            {
+              "key": "math.fr.notion.g09",
+              "type": "matching",
+              "difficulty": 2,
+              "est_seconds": 60,
+              "payload": {
+                "prompt": "Соедини дробь и её значение в «частях»",
+                "left": [
+                  {
+                    "id": "l0",
+                    "text": "1/2"
+                  },
+                  {
+                    "id": "l1",
+                    "text": "1/4"
+                  },
+                  {
+                    "id": "l2",
+                    "text": "3/4"
+                  },
+                  {
+                    "id": "l3",
+                    "text": "1/3"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "r0",
+                    "text": "треть"
+                  },
+                  {
+                    "id": "r1",
+                    "text": "три четверти"
+                  },
+                  {
+                    "id": "r2",
+                    "text": "четверть"
+                  },
+                  {
+                    "id": "r3",
+                    "text": "половина"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Подумай, на сколько равных частей поделили."
+                  },
+                  {
+                    "level": 2,
+                    "text": "1/2 — делим пополам."
+                  }
+                ],
+                "explain": "1/2 — половина, 1/4 — четверть, 3/4 — три четверти, 1/3 — треть.",
+                "solution_steps": [
+                  "1/2 — половина, 1/4 — четверть, 3/4 — три четверти, 1/3 — треть."
+                ]
+              },
+              "answer": {
+                "pairs": {
+                  "l0": "r3",
+                  "l1": "r2",
+                  "l2": "r1",
+                  "l3": "r0"
+                }
+              },
+              "verify": {
+                "op": "pairs",
+                "n": 4
+              }
+            },
+            {
+              "key": "math.fr.notion.g10",
+              "type": "fraction_input",
+              "difficulty": 3,
+              "est_seconds": 75,
+              "payload": {
+                "prompt": "В пакете 32 конфет. Мася съела 12 из них. Какая часть пакета съедена? Запиши несократимую дробь.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Сначала запиши дробь: сколько съела / сколько всего."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Числитель и знаменатель делятся на 4."
+                  }
+                ],
+                "explain": "Съела 12 из 32: 12/32. Сокращаем на 4: 3/8. Ответ: **3/8**.",
+                "solution_steps": [
+                  "Съела 12 из 32: 12/32. Сокращаем на 4: 3/8. Ответ: **3/8**."
+                ]
+              },
+              "answer": {
+                "value": "3/8",
+                "require_reduced": true
+              },
+              "verify": {
+                "op": "frac_reduce",
+                "value": "12/32"
+              }
+            }
+          ],
+          "order": 0
+        },
+        {
+          "key": "math.fr.compare",
+          "title": "Сравнение дробей с одинаковыми знаменателями",
+          "description": "Знаменатели одинаковые — **больше та дробь, у которой больше числитель**.",
+          "rule_card": "Если знаменатели **равны**, сравнивай ==числители==.\n++5/7 > 3/7++, потому что 5 > 3.\nДробь с числителем = знаменателю равна ==1==: 7/7 = 1.",
+          "worked_example": {
+            "title": "Сравниваем 3/8 и 5/8",
+            "steps": [
+              "++Знаменатели одинаковые++ — части одного размера.",
+              "3 части меньше, чем 5 частей.",
+              "Значит, ==3/8 < 5/8==."
+            ],
+            "model": {
+              "kind": "strip",
+              "n": 8,
+              "parts": [
+                3
+              ]
+            },
+            "hook": "Что больше: 3/7 или 5/7 шоколадки?",
+            "simpler": {
+              "analogy": "Шоколадка одна и та же, кусочки одинаковые. Кто взял больше кусочков — у того больше.",
+              "goal": "Цель: Сравнение дробей с одинаковыми знаменателями",
+              "cheat": "Где кусочков больше?",
+              "trap": "«Сравни: 3/8 ? 5/8» — легко выбрать «>», а верно ++<++.",
+              "check": {
+                "q": "Сравни: 3/8 ? 5/8",
+                "a": "<",
+                "why": "Сравни числители."
+              }
+            },
+            "deeper": {
+              "rule": "Из двух дробей с ==одинаковыми знаменателями== больше та, у которой **числитель больше**.\nЧасти одного размера, поэтому сравниваем, сколько их взяли: ==3/8 < 5/8==.\n!!Не сравнивай знаменатели, если они уже одинаковые — смотри на числители!!",
+              "examples": [
+                {
+                  "q": "Сравни: 3/5 ? 3/7",
+                  "a": ">",
+                  "why": "++На 7 частей++ — кусочки меньше, чем на 5."
+                },
+                {
+                  "q": "Из дробей с числителем 1 больше та, у которой…",
+                  "a": "знаменатель меньше",
+                  "why": "1/2 больше 1/8: пирог делили на меньшее число кусков — кусок крупнее."
+                },
+                {
+                  "q": "Какая дробь больше: 1/5 или 1/9?",
+                  "a": "1/5",
+                  "why": "Пятая часть больше девятой."
+                }
+              ],
+              "tip": "Реши один такой пример завтра и через 3 дня — так правило «прилипнет» надолго."
+            }
+          },
+          "exercises": [
+            {
+              "key": "math.fr.c.ex6",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Какая дробь больше: 4/11 или 7/11?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "4/11"
+                  },
+                  {
+                    "id": "b",
+                    "text": "7/11"
+                  },
+                  {
+                    "id": "c",
+                    "text": "равны"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "++Знаменатели одинаковые++ — больше та, где ==числитель== больше."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Приводим дроби к общему знаменателю 11: 4/11 = 4/11, 7/11 = 7/11. Сравниваем числители 4 и 7: 4/11 меньше 7/11. Верный ответ: **7/11**."
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_cmp",
+                "a": "4/11",
+                "b": "7/11",
+                "rel": "<"
+              }
+            },
+            {
+              "key": "math.fr.c.ex7",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Какая дробь меньше: 5/9 или 2/9?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "5/9"
+                  },
+                  {
+                    "id": "b",
+                    "text": "2/9"
+                  },
+                  {
+                    "id": "c",
+                    "text": "равны"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "2 < 5, ==знаменатель== один, поэтому 2/9 меньше."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Приводим дроби к общему знаменателю 9: 2/9 = 2/9, 5/9 = 5/9. Сравниваем числители 2 и 5: 2/9 меньше 5/9. Верный ответ: **2/9**."
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_cmp",
+                "a": "2/9",
+                "b": "5/9",
+                "rel": "<"
+              }
+            },
+            {
+              "key": "math.fr.c.ex8",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Сравни 6/6 и 5/6.",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "6/6 < 5/6"
+                  },
+                  {
+                    "id": "b",
+                    "text": "6/6 > 5/6"
+                  },
+                  {
+                    "id": "c",
+                    "text": "равны"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "++6/6++ — это целое, 5/6 — меньше целого."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Приводим дроби к общему знаменателю 6: 6/6 = 6/6, 5/6 = 5/6. Сравниваем числители 6 и 5: 6/6 больше 5/6. Верный ответ: **6/6 > 5/6**."
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_cmp",
+                "a": "6/6",
+                "b": "5/6",
+                "rel": ">"
+              }
+            },
+            {
+              "key": "math.fr.c.ex9",
+              "type": "drag_order",
+              "difficulty": 2,
+              "est_seconds": 50,
+              "payload": {
+                "prompt": "Расставь дроби по возрастанию",
+                "items": [
+                  {
+                    "id": "a",
+                    "text": "1/8"
+                  },
+                  {
+                    "id": "b",
+                    "text": "3/8"
+                  },
+                  {
+                    "id": "c",
+                    "text": "5/8"
+                  },
+                  {
+                    "id": "d",
+                    "text": "7/8"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "++Знаменатели равны++ — сортируй по ==числителям==."
+                  }
+                ],
+                "explain": "Правильный порядок: 1/8 → 3/8 → 5/8 → 7/8. ++Знаменатели равны++ — сортируй по ==числителям==."
+              },
+              "answer": {
+                "order": [
+                  "a",
+                  "b",
+                  "c",
+                  "d"
+                ]
+              },
+              "verify": {
+                "op": "frac_sort",
+                "items": [
+                  "1/8",
+                  "3/8",
+                  "5/8",
+                  "7/8"
+                ]
+              }
+            },
+            {
+              "key": "math.fr.c.ex10",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Какая дробь самая большая?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "2/10"
+                  },
+                  {
+                    "id": "b",
+                    "text": "9/10"
+                  },
+                  {
+                    "id": "c",
+                    "text": "5/10"
+                  },
+                  {
+                    "id": "d",
+                    "text": "1/10"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Одинаковый знаменатель 10, наибольший ==числитель== 9."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Верный ответ: **9/10**. Одинаковый знаменатель 10, наибольший ==числитель== 9."
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_max",
+                "options": [
+                  "2/10",
+                  "9/10",
+                  "5/10",
+                  "1/10"
+                ]
+              }
+            },
+            {
+              "key": "math.fr.c.ex11",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Верно ли, что 3/7 = 3/5?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Да"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Нет"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "==Знаменатели== разные, доли разного размера. Равенства нет."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Приводим дроби к общему знаменателю 35: 3/7 = 15/35, 3/5 = 21/35. Сравниваем числители 15 и 21: 3/7 не равна 3/5. Верный ответ: **Нет**."
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_cmp",
+                "a": "3/7",
+                "b": "3/5",
+                "rel": "!="
+              }
+            },
+            {
+              "key": "math.fr.c.ex12",
+              "type": "single_choice",
+              "difficulty": 2,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Из дробей с числителем 1 больше та, у которой…",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "знаменатель больше"
+                  },
+                  {
+                    "id": "b",
+                    "text": "знаменатель меньше"
+                  },
+                  {
+                    "id": "c",
+                    "text": "это не важно"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "1/2 больше 1/8: пирог делили на меньшее число кусков — кусок крупнее."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Верный ответ: **знаменатель меньше**. 1/2 больше 1/8: пирог делили на меньшее число кусков — кусок крупнее."
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "literal",
+                "expected": "знаменатель меньше"
+              }
+            },
+            {
+              "key": "math.fr.c.ex13",
+              "type": "single_choice",
+              "difficulty": 2,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Какая дробь больше: 1/5 или 1/9?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "1/5"
+                  },
+                  {
+                    "id": "b",
+                    "text": "1/9"
+                  },
+                  {
+                    "id": "c",
+                    "text": "равны"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Пятая часть больше девятой."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Приводим дроби к общему знаменателю 45: 1/5 = 9/45, 1/9 = 5/45. Сравниваем числители 9 и 5: 1/5 больше 1/9. Верный ответ: **1/5**."
+              },
+              "answer": {
+                "correct": [
+                  "a"
+                ]
+              },
+              "verify": {
+                "op": "frac_cmp",
+                "a": "1/5",
+                "b": "1/9",
+                "rel": ">"
+              }
+            },
+            {
+              "key": "math.fr.c.ex14",
+              "type": "number_input",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Сколько восьмых в целой единице?",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "8/8 = 1, значит восемь восьмых."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Ответ: **8**. 8/8 = 1, значит восемь восьмых."
+              },
+              "answer": {
+                "value": "8"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "8"
+              }
+            },
+            {
+              "key": "math.fr.c.ex15",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Выбери верное сравнение.",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "4/5 < 1/5"
+                  },
+                  {
+                    "id": "b",
+                    "text": "4/5 = 1/5"
+                  },
+                  {
+                    "id": "c",
+                    "text": "4/5 > 1/5"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "==Знаменатели== равны, 4>1."
+                  }
+                ],
+                "solution_steps": [],
+                "explain": "Приводим дроби к общему знаменателю 5: 4/5 = 4/5, 1/5 = 1/5. Сравниваем числители 4 и 1: 4/5 больше 1/5. Верный ответ: **4/5 > 1/5**."
+              },
+              "answer": {
+                "correct": [
+                  "c"
+                ]
+              },
+              "verify": {
+                "op": "frac_cmp",
+                "a": "4/5",
+                "b": "1/5",
+                "rel": ">"
+              }
+            },
+            {
+              "key": "math.fr.compare.g01",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 30,
+              "payload": {
+                "prompt": "Какая дробь больше: 3/7 или 5/7?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "3/7"
+                  },
+                  {
+                    "id": "b",
+                    "text": "5/7"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Они равны"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "У дробей одинаковые знаменатели."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Тогда больше та, у которой числитель больше."
+                  }
+                ],
+                "explain": "Знаменатели равны, поэтому сравниваем числители: 5 > 3, значит 5/7 больше.",
+                "solution_steps": [
+                  "Знаменатели равны, поэтому сравниваем числители: 5 > 3, значит 5/7 больше."
+                ]
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_cmp",
+                "a": "3/7",
+                "b": "5/7",
+                "rel": "<"
+              }
+            },
+            {
+              "key": "math.fr.compare.g02",
+              "type": "drag_order",
+              "difficulty": 2,
+              "est_seconds": 60,
+              "payload": {
+                "prompt": "Расставь дроби от **меньшей к большей**",
+                "items": [
+                  {
+                    "id": "a",
+                    "text": "8/9"
+                  },
+                  {
+                    "id": "b",
+                    "text": "1/9"
+                  },
+                  {
+                    "id": "c",
+                    "text": "5/9"
+                  },
+                  {
+                    "id": "d",
+                    "text": "4/9"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Знаменатели одинаковые."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сравни числители."
+                  }
+                ],
+                "explain": "При равных знаменателях большая дробь — с большим числителем: 1 < 4 < 5 < 8.",
+                "solution_steps": [
+                  "При равных знаменателях большая дробь — с большим числителем: 1 < 4 < 5 < 8."
+                ]
+              },
+              "answer": {
+                "order": [
+                  "b",
+                  "d",
+                  "c",
+                  "a"
+                ]
+              },
+              "verify": {
+                "op": "frac_sort",
+                "items": [
+                  "1/9",
+                  "4/9",
+                  "5/9",
+                  "8/9"
+                ]
+              }
+            },
+            {
+              "key": "math.fr.compare.g03",
+              "type": "single_choice",
+              "difficulty": 2,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Какая из дробей самая большая?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "7/15"
+                  },
+                  {
+                    "id": "b",
+                    "text": "11/15"
+                  },
+                  {
+                    "id": "c",
+                    "text": "9/15"
+                  },
+                  {
+                    "id": "d",
+                    "text": "2/15"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Одинаковые знаменатели."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Ищи самый большой числитель."
+                  }
+                ],
+                "explain": "У всех дробей знаменатель 15. Наибольший числитель 11, значит больше всех 11/15.",
+                "solution_steps": [
+                  "У всех дробей знаменатель 15. Наибольший числитель 11, значит больше всех 11/15."
+                ]
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_max",
+                "options": [
+                  "7/15",
+                  "11/15",
+                  "9/15",
+                  "2/15"
+                ]
+              }
+            },
+            {
+              "key": "math.fr.compare.g04",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 37,
+              "payload": {
+                "prompt": "Какая дробь больше: 2/13 или 3/13?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Они равны"
+                  },
+                  {
+                    "id": "b",
+                    "text": "3/13"
+                  },
+                  {
+                    "id": "c",
+                    "text": "2/13"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Знаменатели одинаковые."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Больше та дробь, у которой больше числитель."
+                  }
+                ],
+                "explain": "Знаменатели равны, сравниваем числители: 2 и 3. Больше 3/13.",
+                "solution_steps": [
+                  "Знаменатели равны, сравниваем числители: 2 и 3. Больше 3/13."
+                ]
+              },
+              "answer": {
+                "correct": [
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_cmp",
+                "a": "2/13",
+                "b": "3/13",
+                "rel": "<"
+              }
+            },
+            {
+              "key": "math.fr.compare.g05",
+              "type": "single_choice",
+              "difficulty": 1,
+              "est_seconds": 37,
+              "payload": {
+                "prompt": "Какая дробь меньше: 8/13 или 1/13?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "8/13"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Они равны"
+                  },
+                  {
+                    "id": "c",
+                    "text": "1/13"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Знаменатели одинаковые."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Меньше та, у которой числитель меньше."
+                  }
+                ],
+                "explain": "Числители 8 и 1. Меньше 1/13. Ответ: **1/13**.",
+                "solution_steps": [
+                  "Числители 8 и 1. Меньше 1/13. Ответ: **1/13**."
+                ]
+              },
+              "answer": {
+                "correct": [
+                  "c"
+                ]
+              },
+              "verify": {
+                "op": "frac_cmp",
+                "a": "8/13",
+                "b": "1/13",
+                "rel": ">"
+              }
+            },
+            {
+              "key": "math.fr.compare.g06",
+              "type": "drag_order",
+              "difficulty": 2,
+              "est_seconds": 60,
+              "payload": {
+                "prompt": "Расставь дроби от **меньшей к большей**",
+                "items": [
+                  {
+                    "id": "a",
+                    "text": "3/13"
+                  },
+                  {
+                    "id": "b",
+                    "text": "8/13"
+                  },
+                  {
+                    "id": "c",
+                    "text": "1/13"
+                  },
+                  {
+                    "id": "d",
+                    "text": "2/13"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Знаменатель одинаковый."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сравни числители."
+                  }
+                ],
+                "explain": "При одном знаменателе порядок задают числители: 1 < 2 < 3 < 8.",
+                "solution_steps": [
+                  "При одном знаменателе порядок задают числители: 1 < 2 < 3 < 8."
+                ]
+              },
+              "answer": {
+                "order": [
+                  "c",
+                  "d",
+                  "a",
+                  "b"
+                ]
+              },
+              "verify": {
+                "op": "frac_sort",
+                "items": [
+                  "1/13",
+                  "2/13",
+                  "3/13",
+                  "8/13"
+                ]
+              }
+            },
+            {
+              "key": "math.fr.compare.g07",
+              "type": "single_choice",
+              "difficulty": 2,
+              "est_seconds": 49,
+              "payload": {
+                "prompt": "Какая из дробей самая большая?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "2/13"
+                  },
+                  {
+                    "id": "b",
+                    "text": "1/13"
+                  },
+                  {
+                    "id": "c",
+                    "text": "3/13"
+                  },
+                  {
+                    "id": "d",
+                    "text": "8/13"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Одинаковые знаменатели."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Ищи самый большой числитель."
+                  }
+                ],
+                "explain": "У всех знаменатель 13. Наибольший числитель 8, значит больше всех 8/13.",
+                "solution_steps": [
+                  "У всех знаменатель 13. Наибольший числитель 8, значит больше всех 8/13."
+                ]
+              },
+              "answer": {
+                "correct": [
+                  "d"
+                ]
+              },
+              "verify": {
+                "op": "frac_max",
+                "options": [
+                  "2/13",
+                  "3/13",
+                  "8/13",
+                  "1/13"
+                ]
+              }
+            },
+            {
+              "key": "math.fr.compare.g08",
+              "type": "single_choice",
+              "difficulty": 2,
+              "est_seconds": 49,
+              "payload": {
+                "prompt": "Что больше: 1 или 7/9?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Сравнить нельзя"
+                  },
+                  {
+                    "id": "b",
+                    "text": "7/9"
+                  },
+                  {
+                    "id": "c",
+                    "text": "1"
+                  },
+                  {
+                    "id": "d",
+                    "text": "Они равны"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Запиши единицу в виде дроби со знаменателем 9."
+                  },
+                  {
+                    "level": 2,
+                    "text": "1 = 9/9."
+                  }
+                ],
+                "explain": "1 = 9/9, а 9/9 больше 7/9. Значит, единица больше.",
+                "solution_steps": [
+                  "1 = 9/9, а 9/9 больше 7/9. Значит, единица больше."
+                ]
+              },
+              "answer": {
+                "correct": [
+                  "c"
+                ]
+              },
+              "verify": {
+                "op": "literal",
+                "expected": "1"
+              }
+            },
+            {
+              "key": "math.fr.compare.g09",
+              "type": "single_choice",
+              "difficulty": 3,
+              "est_seconds": 61,
+              "payload": {
+                "prompt": "Сколько дробей со знаменателем 13 больше 6/13, но меньше 1? (Числитель целый.)",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "9"
+                  },
+                  {
+                    "id": "b",
+                    "text": "8"
+                  },
+                  {
+                    "id": "c",
+                    "text": "6"
+                  },
+                  {
+                    "id": "d",
+                    "text": "7"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Подумай, какие числители лежат строго между половиной и целым."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Посчитай эти целые числа."
+                  }
+                ],
+                "explain": "Числитель может быть 7, …, 12. Всего 6 чисел.",
+                "solution_steps": [
+                  "Числитель может быть 7, …, 12. Всего 6 чисел."
+                ]
+              },
+              "answer": {
+                "correct": [
+                  "c"
+                ]
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "6"
+              }
+            },
+            {
+              "key": "math.fr.compare.g10",
+              "type": "step_by_step",
+              "difficulty": 3,
+              "est_seconds": 120,
+              "payload": {
+                "prompt": "Мася съела 2/13 торта, а Миша — 3/13. Кто съел больше и на какую долю больше? Найди числитель разности.",
+                "steps": [
+                  {
+                    "ask": "Шаг 1: чему равен числитель большей доли?",
+                    "answer": 3
+                  },
+                  {
+                    "ask": "Шаг 2: чему равен числитель меньшей доли?",
+                    "answer": 2
+                  },
+                  {
+                    "ask": "Шаг 3: чему равен числитель разности?",
+                    "answer": 1
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Знаменатели одинаковые."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Вычти числители."
+                  }
+                ],
+                "explain": "Разность 3/13 − 2/13 = 1/13.",
+                "solution_steps": [
+                  "Разность 3/13 − 2/13 = 1/13."
+                ]
+              },
+              "answer": {
+                "steps": [
+                  {
+                    "answer": 3
+                  },
+                  {
+                    "answer": 2
+                  },
+                  {
+                    "answer": 1
+                  }
+                ]
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "3-2"
+              }
+            }
+          ],
+          "order": 1,
+          "prerequisites": [
+            "math.fr.notion"
+          ]
+        },
+        {
+          "key": "math.fr.add",
+          "title": "Сложение и вычитание дробей с одинаковыми знаменателями",
+          "description": "Знаменатели одинаковые — складываем **только числители**, знаменатель не трогаем.",
+          "rule_card": "==a/c + b/c = (a + b)/c==.\n++2/7 + 3/7 = 5/7++.\n==a/c − b/c = (a − b)/c==: ++5/9 − 1/9 = 4/9++.\n!!Знаменатели не складывай!!: не 5/14.",
+          "worked_example": {
+            "title": "Считаем 2/7 + 3/7",
+            "steps": [
+              "Полоска разрезана на 7 частей — знаменатель **7** не меняется.",
+              "Было 2 части и добавили 3 части: 2 + 3 = 5 частей.",
+              "Итог: ==2/7 + 3/7 = 5/7==."
+            ],
+            "model": {
+              "kind": "strip",
+              "n": 7,
+              "parts": [
+                2,
+                3
+              ]
+            },
+            "hook": "2/7 + 3/7 = 5/14? Ловушка! Давай разберёмся.",
+            "simpler": {
+              "analogy": "2 кусочка шоколадки + 3 таких же кусочка = 5 кусочков. Кусочки от этого не стали мельче — значит, «седьмые» остаются седьмыми.",
+              "goal": "Цель: Сложение и вычитание дробей с одинаковыми знаменателями",
+              "cheat": "==Знаменатель== не меняй.",
+              "trap": "Знаменатели не складывай",
+              "check": {
+                "q": "Сколько будет 4/9 − 1/9?",
+                "a": "3/9",
+                "why": "Что делаем со знаменателем при вычитании?"
+              }
+            },
+            "deeper": {
+              "rule": "Чтобы ==сложить или вычесть дроби с одинаковыми знаменателями==, действия делай только с **числителями**, а знаменатель оставь тем же.\nПример: ==2/7 + 3/7 = 5/7== — как 2 дольки и ещё 3 дольки той же шоколадки.\n!!Знаменатели не складывай!!: это не 5/14.",
+              "examples": [
+                {
+                  "q": "Найди x: x + 2/11 = 7/11",
+                  "a": "5/11",
+                  "why": "Неизвестное слагаемое = сумма − известное слагаемое."
+                },
+                {
+                  "q": "Сложи: 3/10 + 4/10 + 2/10",
+                  "a": "9/10",
+                  "why": "3 + 4 + 2."
+                },
+                {
+                  "q": "Сложи: 2/7 + 3/7",
+                  "a": "5/7",
+                  "why": "Похожий пример: 1/5 + 2/5 = 3/5."
+                }
+              ],
+              "tip": "Реши один такой пример завтра и через 3 дня — так правило «прилипнет» надолго."
+            }
+          },
+          "exercises": [
+            {
+              "key": "math.fr.a.ex8",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Вычисли: 1/9 + 4/9. Запиши дробь.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "==Знаменатель== не меняй."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сложи или вычти ==числители==."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Считаем: 1/9 + 4/9 = **5/9**. Знаменатель остаётся тем же, действия делаем с числителями."
+              },
+              "answer": {
+                "value": "5/9",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "binop": "add",
+                "a": "1/9",
+                "b": "4/9",
+                "reduced": false
+              }
+            },
+            {
+              "key": "math.fr.a.ex9",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Вычисли: 3/10 + 6/10. Запиши дробь.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "==Знаменатель== не меняй."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сложи или вычти ==числители==."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Считаем: 3/10 + 6/10 = **9/10**. Приводим к общему знаменателю 10: 3/10 и 6/10."
+              },
+              "answer": {
+                "value": "9/10",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "binop": "add",
+                "a": "3/10",
+                "b": "6/10",
+                "reduced": false
+              }
+            },
+            {
+              "key": "math.fr.a.ex10",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Вычисли: 5/12 − 2/12. Запиши дробь.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "==Знаменатель== не меняй."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сложи или вычти ==числители==."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Считаем: 5/12 − 2/12 = **3/12**. Приводим к общему знаменателю 12: 5/12 и 2/12."
+              },
+              "answer": {
+                "value": "3/12",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "binop": "sub",
+                "a": "5/12",
+                "b": "2/12",
+                "reduced": false
+              }
+            },
+            {
+              "key": "math.fr.a.ex11",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Вычисли: 8/15 − 3/15. Запиши дробь.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "==Знаменатель== не меняй."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сложи или вычти ==числители==."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Считаем: 8/15 − 3/15 = **5/15**. Приводим к общему знаменателю 15: 8/15 и 3/15."
+              },
+              "answer": {
+                "value": "5/15",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "binop": "sub",
+                "a": "8/15",
+                "b": "3/15",
+                "reduced": false
+              }
+            },
+            {
+              "key": "math.fr.a.ex12",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Вычисли: 2/5 + 2/5. Запиши дробь.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "==Знаменатель== не меняй."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сложи или вычти ==числители==."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Считаем: 2/5 + 2/5 = **4/5**. Знаменатель остаётся тем же, действия делаем с числителями."
+              },
+              "answer": {
+                "value": "4/5",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "binop": "add",
+                "a": "2/5",
+                "b": "2/5",
+                "reduced": false
+              }
+            },
+            {
+              "key": "math.fr.a.ex13",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Вычисли: 7/8 − 1/8. Запиши дробь.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "==Знаменатель== не меняй."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сложи или вычти ==числители==."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Считаем: 7/8 − 1/8 = **6/8**. Знаменатель остаётся тем же, действия делаем с числителями."
+              },
+              "answer": {
+                "value": "6/8",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "binop": "sub",
+                "a": "7/8",
+                "b": "1/8",
+                "reduced": false
+              }
+            },
+            {
+              "key": "math.fr.a.ex14",
+              "type": "step_by_step",
+              "difficulty": 2,
+              "est_seconds": 120,
+              "payload": {
+                "prompt": "Вычисли 6/10 + 3/10",
+                "steps": [
+                  {
+                    "ask": "Знаменатель остаётся…",
+                    "answer": 10
+                  },
+                  {
+                    "ask": "Числитель: 6+3 = ?",
+                    "answer": 9
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Пиши 9/10."
+                  }
+                ],
+                "explain": "Считаем: 6/10 + 3/10 = **9/10**. Приводим к общему знаменателю 10: 6/10 и 3/10."
+              },
+              "answer": {
+                "steps": [
+                  {
+                    "answer": 10
+                  },
+                  {
+                    "answer": 9
+                  }
+                ]
+              },
+              "verify": {
+                "op": "frac_binop",
+                "binop": "add",
+                "a": "6/10",
+                "b": "3/10",
+                "reduced": false
+              }
+            },
+            {
+              "key": "math.fr.a.ex15",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Вычисли: 11/12 − 11/12.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "++Одинаковые числители++ — получится нуль двенадцатых, то есть 0."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Считаем: 11/12 − 11/12 = **0/12**. Знаменатель остаётся тем же, действия делаем с числителями."
+              },
+              "answer": {
+                "value": "0/12",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "binop": "sub",
+                "a": "11/12",
+                "b": "11/12",
+                "reduced": false
+              }
+            },
+            {
+              "key": "math.fr.add.g01",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Вычисли: 2/9 + 4/9.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Знаменатель не меняется."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сложи числители."
+                  }
+                ],
+                "explain": "Знаменатели одинаковые, складываем числители: 2 + 4 = 6. Получается 6/9.",
+                "solution_steps": [
+                  "Знаменатели одинаковые, складываем числители: 2 + 4 = 6. Получается 6/9."
+                ]
+              },
+              "answer": {
+                "value": "6/9",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "a": "2/9",
+                "b": "4/9",
+                "binop": "add"
+              }
+            },
+            {
+              "key": "math.fr.add.g02",
+              "type": "fraction_input",
+              "difficulty": 2,
+              "est_seconds": 50,
+              "payload": {
+                "prompt": "Вычисли: 11/13 − 5/13.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вычитай числители, а знаменатель оставь."
+                  },
+                  {
+                    "level": 2,
+                    "text": "11 − 5 — это числитель ответа."
+                  }
+                ],
+                "explain": "11 − 5 = 6, знаменатель 13 остаётся: 6/13.",
+                "solution_steps": [
+                  "11 − 5 = 6, знаменатель 13 остаётся: 6/13."
+                ]
+              },
+              "answer": {
+                "value": "6/13",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "a": "11/13",
+                "b": "5/13",
+                "binop": "sub"
+              }
+            },
+            {
+              "key": "math.fr.add.g03",
+              "type": "fraction_input",
+              "difficulty": 3,
+              "est_seconds": 70,
+              "payload": {
+                "prompt": "Миша прочитал 3/10 книги в понедельник и 4/10 во вторник. Какую часть книги ему осталось прочитать?",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Целая книга — это 10/10."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сначала найди, сколько он уже прочитал."
+                  }
+                ],
+                "explain": "Прочитано: 3/10 + 4/10 = 7/10. Осталось: 10/10 − 7/10 = 3/10 книги.",
+                "solution_steps": [
+                  "Прочитано: 3/10 + 4/10 = 7/10. Осталось: 10/10 − 7/10 = 3/10 книги."
+                ]
+              },
+              "answer": {
+                "value": "3/10",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_eq",
+                "value": "3/10"
+              }
+            },
+            {
+              "key": "math.fr.add.g04",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Вычисли: 1/7 + 2/7.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Знаменатель не меняется."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сложи числители."
+                  }
+                ],
+                "explain": "1 + 2 = 3, знаменатель 7: 3/7. Ответ: **3/7**.",
+                "solution_steps": [
+                  "1 + 2 = 3, знаменатель 7: 3/7. Ответ: **3/7**."
+                ]
+              },
+              "answer": {
+                "value": "3/7",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "a": "1/7",
+                "b": "2/7",
+                "binop": "add"
+              }
+            },
+            {
+              "key": "math.fr.add.g05",
+              "type": "fraction_input",
+              "difficulty": 1,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Вычисли: 6/7 − 1/7.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вычитай числители, знаменатель оставь."
+                  },
+                  {
+                    "level": 2,
+                    "text": "6 − 1."
+                  }
+                ],
+                "explain": "6 − 1 = 5, получается 5/7. Ответ: **5/7**.",
+                "solution_steps": [
+                  "6 − 1 = 5, получается 5/7. Ответ: **5/7**."
+                ]
+              },
+              "answer": {
+                "value": "5/7",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "a": "6/7",
+                "b": "1/7",
+                "binop": "sub"
+              }
+            },
+            {
+              "key": "math.fr.add.g06",
+              "type": "drag_order",
+              "difficulty": 2,
+              "est_seconds": 60,
+              "payload": {
+                "prompt": "Расставь шаги сложения дробей 2/9 + 4/9 по порядку",
+                "items": [
+                  {
+                    "id": "a",
+                    "text": "Убедиться, что знаменатели одинаковые (9 и 9)"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Сложить числители: 2 + 4 = 6"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Записать ответ 6/9 (его можно сократить до 2/3)"
+                  },
+                  {
+                    "id": "d",
+                    "text": "Записать знаменатель 9 без изменений"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Сначала проверь знаменатели."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Знаменатель остаётся тем же."
+                  }
+                ],
+                "explain": "Сначала смотрим на знаменатели, потом складываем числители, знаменатель оставляем и записываем ответ: 2/9 + 4/9 = 6/9 = 2/3.",
+                "solution_steps": [
+                  "Сначала смотрим на знаменатели, потом складываем числители, знаменатель оставляем и записываем ответ: 2/9 + 4/9 = 6/9 = 2/3."
+                ]
+              },
+              "answer": {
+                "order": [
+                  "a",
+                  "b",
+                  "d",
+                  "c"
+                ]
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "2+4"
+              }
+            },
+            {
+              "key": "math.fr.add.g07",
+              "type": "fraction_input",
+              "difficulty": 2,
+              "est_seconds": 60,
+              "payload": {
+                "prompt": "Мася съела 1/7 пирога, Миша 2/7. Какую часть пирога они съели вместе?",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Складывай части."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Знаменатель общий."
+                  }
+                ],
+                "explain": "1/7 + 2/7 = 3/7. Ответ: **3/7**.",
+                "solution_steps": [
+                  "1/7 + 2/7 = 3/7. Ответ: **3/7**."
+                ]
+              },
+              "answer": {
+                "value": "3/7",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "a": "1/7",
+                "b": "2/7",
+                "binop": "add"
+              }
+            },
+            {
+              "key": "math.fr.add.g08",
+              "type": "fraction_input",
+              "difficulty": 2,
+              "est_seconds": 60,
+              "payload": {
+                "prompt": "Было 6/7 воды. Отлили 1/7. Сколько воды осталось (в долях)?",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вычти доли."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Знаменатель остаётся тем же."
+                  }
+                ],
+                "explain": "6 − 1 = 5, получается 5/7. Ответ: **5/7**.",
+                "solution_steps": [
+                  "6 − 1 = 5, получается 5/7. Ответ: **5/7**."
+                ]
+              },
+              "answer": {
+                "value": "5/7",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "a": "6/7",
+                "b": "1/7",
+                "binop": "sub"
+              }
+            },
+            {
+              "key": "math.fr.add.g09",
+              "type": "fraction_input",
+              "difficulty": 3,
+              "est_seconds": 75,
+              "payload": {
+                "prompt": "Найди значение выражения: 6/7 − 1/7 − 2/7.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вычитай по очереди слева направо."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сначала 6/7 − 1/7."
+                  }
+                ],
+                "explain": "6 − 1 − 2 = 3, ответ 3/7. Ответ: **3/7**.",
+                "solution_steps": [
+                  "6 − 1 − 2 = 3, ответ 3/7. Ответ: **3/7**."
+                ]
+              },
+              "answer": {
+                "value": "3/7",
+                "require_reduced": false
+              },
+              "verify": {
+                "op": "frac_binop",
+                "a": "5/7",
+                "b": "2/7",
+                "binop": "sub"
+              }
+            },
+            {
+              "key": "math.fr.add.g10",
+              "type": "step_by_step",
+              "difficulty": 3,
+              "est_seconds": 120,
+              "payload": {
+                "prompt": "Маша прочитала 1/7 книги в понедельник и 2/7 во вторник. Какую часть осталось прочитать? Запиши числитель при знаменателе 7.",
+                "steps": [
+                  {
+                    "ask": "Шаг 1: сколько частей прочитала за два дня?",
+                    "answer": 3
+                  },
+                  {
+                    "ask": "Шаг 2: сколько частей осталось?",
+                    "answer": 4
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вся книга — это 7/7."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Из целого вычти прочитанное."
+                  }
+                ],
+                "explain": "Прочитано 3/7. Осталось 7/7 − 3/7 = 4/7.",
+                "solution_steps": [
+                  "Прочитано 3/7. Осталось 7/7 − 3/7 = 4/7."
+                ]
+              },
+              "answer": {
+                "steps": [
+                  {
+                    "answer": 3
+                  },
+                  {
+                    "answer": 4
+                  }
+                ]
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "7-(1+2)"
+              }
+            }
+          ],
+          "order": 2,
+          "prerequisites": [
+            "math.fr.compare"
+          ]
+        }
+      ],
+      "order": 0
+    },
+    {
+      "key": "math.equations",
+      "title": "Уравнения и текстовые задачи",
+      "description": "",
+      "badge_code": "",
+      "synonyms": [],
+      "keywords": [],
+      "textbook_refs": [],
+      "skills": [
+        {
+          "key": "math.eq.simple",
+          "title": "Простые уравнения",
+          "description": "Уравнение — загадка: найди число, при котором получится **верное равенство**.",
+          "rule_card": "Неизвестное слагаемое: ==x = сумма − слагаемое==.\nНеизвестный множитель: ==x = произведение : множитель==.\n++x + 7 = 15 → x = 15 − 7 = 8++.\n**Проверка**: 8 + 7 = 15 ✔.",
+          "worked_example": {
+            "title": "Решаем уравнение x + 37 = 105",
+            "steps": [
+              "На весах слева x и 37, справа 105.",
+              "Уберём 37 с обеих чаш: ==x = 105 − 37==.",
+              "Считаем: ==x = 68==. Проверка: 68 + 37 = 105."
+            ],
+            "model": {
+              "kind": "scales"
+            },
+            "hook": "x + 7 = 15. Какое число спряталось под x?",
+            "simpler": {
+              "analogy": "Уравнение — весы. Чтобы найти x, убираем лишнее с обеих сторон, и весы остаются ровными.",
+              "goal": "Цель: Простые уравнения",
+              "cheat": "Вспомни, каким действием находят неизвестное.",
+              "trap": "",
+              "check": null
+            },
+            "deeper": {
+              "rule": "==Неизвестное слагаемое== = сумма − известное слагаемое.\n==Неизвестный множитель== = произведение : известный множитель.\nНайденный корень всегда проверяй подстановкой.",
+              "examples": [
+                {
+                  "q": "Реши уравнение: 3 · x + 5 = 32",
+                  "a": "9",
+                  "why": "Потом раздели на 3."
+                },
+                {
+                  "q": "Реши уравнение: 120 : x = 8",
+                  "a": "15",
+                  "why": "Неизвестный ==делитель== = делимое : частное."
+                },
+                {
+                  "q": "Реши уравнение: x + 37 = 105",
+                  "a": "68",
+                  "why": "Похожий: x + 5 = 12 → x = 7."
+                }
+              ],
+              "tip": "Реши один такой пример завтра и через 3 дня — так правило «прилипнет» надолго."
+            }
+          },
+          "exercises": [
+            {
+              "key": "math.eq.ex8",
+              "type": "equation",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Реши уравнение x+19=50. Введи значение x.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вспомни, каким действием находят неизвестное."
+                  },
+                  {
+                    "level": 2,
+                    "text": "x = 31."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Находим неизвестное: 50 − 19 = **31**. Можно проверить, подставив найденное число в уравнение."
+              },
+              "answer": {
+                "value": "31"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "50-19"
+              }
+            },
+            {
+              "key": "math.eq.ex9",
+              "type": "equation",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Реши уравнение x-14=27. Введи значение x.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вспомни, каким действием находят неизвестное."
+                  },
+                  {
+                    "level": 2,
+                    "text": "x = 41."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Находим неизвестное: 27 + 14 = **41**. Можно проверить, подставив найденное число в уравнение."
+              },
+              "answer": {
+                "value": "41"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "27+14"
+              }
+            },
+            {
+              "key": "math.eq.ex10",
+              "type": "equation",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Реши уравнение 8x=56. Введи значение x.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вспомни, каким действием находят неизвестное."
+                  },
+                  {
+                    "level": 2,
+                    "text": "x = 7."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Находим неизвестное: 56 : 8 = **7**. Можно проверить, подставив найденное число в уравнение."
+              },
+              "answer": {
+                "value": "7"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "56/8"
+              }
+            },
+            {
+              "key": "math.eq.ex11",
+              "type": "equation",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Реши уравнение x:4=9. Введи значение x.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вспомни, каким действием находят неизвестное."
+                  },
+                  {
+                    "level": 2,
+                    "text": "x = 36."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Находим неизвестное: 9 · 4 = **36**. Можно проверить, подставив найденное число в уравнение."
+              },
+              "answer": {
+                "value": "36"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "9*4"
+              }
+            },
+            {
+              "key": "math.eq.ex12",
+              "type": "equation",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Реши уравнение x+100=250. Введи значение x.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вспомни, каким действием находят неизвестное."
+                  },
+                  {
+                    "level": 2,
+                    "text": "x = 150."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Находим неизвестное: 250 − 100 = **150**. Можно проверить, подставив найденное число в уравнение."
+              },
+              "answer": {
+                "value": "150"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "250-100"
+              }
+            },
+            {
+              "key": "math.eq.ex13",
+              "type": "equation",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Реши уравнение 3x=96. Введи значение x.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вспомни, каким действием находят неизвестное."
+                  },
+                  {
+                    "level": 2,
+                    "text": "x = 32."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Находим неизвестное: 96 : 3 = **32**. Можно проверить, подставив найденное число в уравнение."
+              },
+              "answer": {
+                "value": "32"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "96/3"
+              }
+            },
+            {
+              "key": "math.eq.ex14",
+              "type": "equation",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Реши уравнение x-70=15. Введи значение x.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вспомни, каким действием находят неизвестное."
+                  },
+                  {
+                    "level": 2,
+                    "text": "x = 85."
+                  }
+                ],
+                "solution_steps": [],
+                "distractor_feedback": {},
+                "explain": "Находим неизвестное: 15 + 70 = **85**. Можно проверить, подставив найденное число в уравнение."
+              },
+              "answer": {
+                "value": "85"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "15+70"
+              }
+            },
+            {
+              "key": "math.eq.ex15",
+              "type": "step_by_step",
+              "difficulty": 2,
+              "est_seconds": 120,
+              "payload": {
+                "prompt": "Реши x + 45 = 102 по шагам",
+                "steps": [
+                  {
+                    "ask": "Неизвестное слагаемое: 102 − 45 = ?",
+                    "answer": 57
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Проверка: 57+45=102."
+                  }
+                ],
+                "explain": "Идём по шагам: Неизвестное слагаемое: 102 − 45 = ? → 57. Всё вместе: 102 − 45 = **57**."
+              },
+              "answer": {
+                "steps": [
+                  {
+                    "answer": 57
+                  }
+                ]
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "102-45"
+              }
+            },
+            {
+              "key": "math.eq.simple.g01",
+              "type": "equation",
+              "difficulty": 1,
+              "est_seconds": 35,
+              "payload": {
+                "prompt": "Реши уравнение: x + 15 = 42. Введи x.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Неизвестное слагаемое = сумма − известное слагаемое."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Вычти 15 из 42."
+                  }
+                ],
+                "explain": "x = 42 − 15 = 27. Проверка: 27 + 15 = 42.",
+                "solution_steps": [
+                  "x = 42 − 15 = 27. Проверка: 27 + 15 = 42."
+                ]
+              },
+              "answer": {
+                "value": "27"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "42-15"
+              }
+            },
+            {
+              "key": "math.eq.simple.g02",
+              "type": "equation",
+              "difficulty": 2,
+              "est_seconds": 45,
+              "payload": {
+                "prompt": "Реши уравнение: 7 · y = 84. Введи y.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Неизвестный множитель = произведение : известный множитель."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Раздели 84 на 7."
+                  }
+                ],
+                "explain": "y = 84 : 7 = 12. Проверка: 7 · 12 = 84.",
+                "solution_steps": [
+                  "y = 84 : 7 = 12. Проверка: 7 · 12 = 84."
+                ]
+              },
+              "answer": {
+                "value": "12"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "84/7"
+              }
+            },
+            {
+              "key": "math.eq.simple.g03",
+              "type": "equation",
+              "difficulty": 3,
+              "est_seconds": 70,
+              "payload": {
+                "prompt": "Реши уравнение: 3 · (a − 4) = 24. Введи a.",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Сначала найди, чему равна скобка (a − 4)."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Скобка = 24 : 3."
+                  }
+                ],
+                "explain": "a − 4 = 24 : 3 = 8, значит a = 8 + 4 = 12. Проверка: 3 · (12 − 4) = 24.",
+                "solution_steps": [
+                  "a − 4 = 24 : 3 = 8, значит a = 8 + 4 = 12. Проверка: 3 · (12 − 4) = 24."
+                ]
+              },
+              "answer": {
+                "value": "12"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "24/3+4"
+              }
+            },
+            {
+              "key": "math.eq.simple.g04",
+              "type": "equation",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Реши уравнение: x + 12 = 37",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Чтобы найти слагаемое, вычти известное слагаемое из суммы."
+                  },
+                  {
+                    "level": 2,
+                    "text": "x = сумма − слагаемое."
+                  }
+                ],
+                "explain": "x = 37 − 12 = 25. Ответ: **25**.",
+                "solution_steps": [
+                  "x = 37 − 12 = 25. Ответ: **25**."
+                ]
+              },
+              "answer": {
+                "value": "25"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "25"
+              }
+            },
+            {
+              "key": "math.eq.simple.g05",
+              "type": "equation",
+              "difficulty": 1,
+              "est_seconds": 40,
+              "payload": {
+                "prompt": "Реши уравнение: x − 12 = 25",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Уменьшаемое = разность + вычитаемое."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сложи два известных числа."
+                  }
+                ],
+                "explain": "x = 25 + 12 = 37. Ответ: **37**.",
+                "solution_steps": [
+                  "x = 25 + 12 = 37. Ответ: **37**."
+                ]
+              },
+              "answer": {
+                "value": "37"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "37"
+              }
+            },
+            {
+              "key": "math.eq.simple.g06",
+              "type": "equation",
+              "difficulty": 2,
+              "est_seconds": 55,
+              "payload": {
+                "prompt": "Реши уравнение: 8 · x = 48",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Множитель = произведение : известный множитель."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Раздели правую часть на число перед x."
+                  }
+                ],
+                "explain": "x = 48 : 8 = 6. Ответ: **6**.",
+                "solution_steps": [
+                  "x = 48 : 8 = 6. Ответ: **6**."
+                ]
+              },
+              "answer": {
+                "value": "6"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "6"
+              }
+            },
+            {
+              "key": "math.eq.simple.g07",
+              "type": "equation",
+              "difficulty": 2,
+              "est_seconds": 55,
+              "payload": {
+                "prompt": "Реши уравнение: x : 8 = 6",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Делимое = частное · делитель."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Умножь известные числа."
+                  }
+                ],
+                "explain": "x = 6 · 8 = 48. Ответ: **48**.",
+                "solution_steps": [
+                  "x = 6 · 8 = 48. Ответ: **48**."
+                ]
+              },
+              "answer": {
+                "value": "48"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "48"
+              }
+            },
+            {
+              "key": "math.eq.simple.g08",
+              "type": "equation",
+              "difficulty": 2,
+              "est_seconds": 55,
+              "payload": {
+                "prompt": "Реши уравнение: 37 − x = 25",
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Вычитаемое = уменьшаемое − разность."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Из большего числа вычти меньшее."
+                  }
+                ],
+                "explain": "x = 37 − 25 = 12. Ответ: **12**.",
+                "solution_steps": [
+                  "x = 37 − 25 = 12. Ответ: **12**."
+                ]
+              },
+              "answer": {
+                "value": "12"
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "12"
+              }
+            },
+            {
+              "key": "math.eq.simple.g09",
+              "type": "single_choice",
+              "difficulty": 2,
+              "est_seconds": 49,
+              "payload": {
+                "prompt": "Какое число является корнем уравнения x + 12 = 18?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "12"
+                  },
+                  {
+                    "id": "b",
+                    "text": "18"
+                  },
+                  {
+                    "id": "c",
+                    "text": "6"
+                  },
+                  {
+                    "id": "d",
+                    "text": "7"
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Подставь число вместо x в уравнение."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Проверь, получится ли верное равенство."
+                  }
+                ],
+                "explain": "Подставим 6: 6 + 12 = 18 — верно. Остальные числа не подходят.",
+                "solution_steps": [
+                  "Подставим 6: 6 + 12 = 18 — верно. Остальные числа не подходят."
+                ]
+              },
+              "answer": {
+                "correct": [
+                  "c"
+                ]
+              },
+              "verify": {
+                "op": "literal",
+                "expected": "6"
+              }
+            },
+            {
+              "key": "math.eq.simple.g10",
+              "type": "step_by_step",
+              "difficulty": 3,
+              "est_seconds": 120,
+              "payload": {
+                "prompt": "Задумали число. Если к нему прибавить 12 и результат умножить на 8, получится 144. Какое число задумали?",
+                "steps": [
+                  {
+                    "ask": "Шаг 1: сколько получилось после прибавления 12?",
+                    "answer": 18
+                  },
+                  {
+                    "ask": "Шаг 2: какое число задумали?",
+                    "answer": 6
+                  }
+                ],
+                "hints": [
+                  {
+                    "level": 1,
+                    "text": "Работай с конца задачи."
+                  },
+                  {
+                    "level": 2,
+                    "text": "Сначала отмени умножение, потом сложение."
+                  }
+                ],
+                "explain": "144 : 8 = 18. 18 − 12 = 6.",
+                "solution_steps": [
+                  "144 : 8 = 18. 18 − 12 = 6."
+                ]
+              },
+              "answer": {
+                "steps": [
+                  {
+                    "answer": 18
+                  },
+                  {
+                    "answer": 6
+                  }
+                ]
+              },
+              "verify": {
+                "op": "eval",
+                "expr": "144//8-12"
+              }
+            }
+          ],
+          "order": 0
+        }
+      ],
+      "order": 0
     }
-   ],
-   "order": 0
-  }
- ]
+  ]
 }
