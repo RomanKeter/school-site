@@ -1,8 +1,10 @@
 from django.urls import path
 
-from . import views, offline_views, app_api, known_views
+from . import views, offline_views, app_api, known_views, academy_views
 
 urlpatterns = [
+    path("api/academy/position/<int:revision_id>/", academy_views.position, name="academy_position"),
+    path("api/academy/<slug:operation>/", academy_views.interact, name="academy_interact"),
     path("play/<int:block_id>/", views.play_block, name="play_block"),
     path("play/<int:block_id>/worked/", views.worked_next, name="worked_next"),
     path("play/<int:block_id>/ex/<int:exercise_id>/check/", views.check_exercise, name="check_exercise"),
