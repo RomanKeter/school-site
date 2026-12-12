@@ -1,5 +1,6 @@
 from django.contrib import admin
 
+from .models import AcademyAsset, BookEdition, BookPage, ContentRevision, RevisionReview, SourceExercise
 from .models import Exercise, Skill, Subject, Topic, Unit, VocabularyWord
 
 
@@ -65,3 +66,31 @@ class WordAdmin(admin.ModelAdmin):
     list_display = ("word", "translation_ru", "topic", "order", "status")
     list_filter = ("language", "topic")
     search_fields = ("word", "translation_ru")
+
+
+
+
+class AcademyReadOnly(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(ContentRevision)
+class RevisionRegistry(AcademyReadOnly):
+    list_display = ("id", "address", "stage", "algorithm", "created_at")
+    list_filter = ("stage", "position__page__edition__part", "position__section")
+    list_select_related = ("position",)
+    search_fields = ("position__address", "digest")
+
+    @admin.display(description="Адрес задания")
+    def address(self, obj):
+        return obj.position.address
+
+
+admin.site.register([AcademyAsset, BookEdition, BookPage, RevisionReview, SourceExercise], AcademyReadOnly)
