@@ -190,3 +190,6 @@ else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", os.environ.get("EMAIL_HOST_USER") or "noreply@school-site.local")
 PASSWORD_RESET_TIMEOUT = 3 * 3600
+
+# Pilot requires both an explicit flag and an edition grant for this family.
+ACADEMY_MATH_P0 = os.environ.get("ACADEMY_MATH_P0", "0") == "1"
