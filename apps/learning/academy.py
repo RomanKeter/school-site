@@ -13,6 +13,7 @@ from django.shortcuts import get_object_or_404
 
 from apps.accounts.models import ChildProfile
 from apps.content.models import ContentRevision
+from .academy_progress import pause_reason
 from .models import AcademyEvent, AcademySession
 
 TOKEN = re.compile(r"(-?)([0-9]{1,9})(?:[ ]*/[ ]*([0-9]{1,9}))?")
@@ -116,8 +117,15 @@ def validate(operation, payload):
 
 
 def _classify(session):
-    history = AcademyEvent.objects.filter(child=session.child,
-                                          revision__position=session.revision.position)
+    from django.db.models import Q
+
+    rev = session.revision
+    same = Q(revision__position=rev.position)
+    for field in ("expression", "equivalence_id"):
+        if rev.data.get(field):
+            same |= Q(**{f"revision__data__{field}": rev.data[field]})
+    history = AcademyEvent.objects.filter(same, child=session.child, policy="pilot-v1",
+                                          revision__position__skill_code=rev.position.skill_code)
     if history.filter(category__in=SUCCESS).exists():
         return "repeat"
     if session.solution_seen or history.filter(category="solution").exists():
@@ -141,6 +149,9 @@ def apply(child, operation, payload):
             return {"status": "conflict", "feedback": "Этот запрос уже использован."}
         return prior.response
 
+    reason = pause_reason(child)
+    if reason and operation != "save":
+        return {"status": "paused", "reason": reason, "feedback": "Сейчас перерыв. Можно продолжить позже."}
     normalized = category = ""
     if operation == "start":
         session, _ = AcademySession.objects.get_or_create(
@@ -175,6 +186,8 @@ def apply(child, operation, payload):
             session.state_version += 1
             session.save()
     result.update(snapshot(session))
+    if reason:
+        result.update(reason=reason, next=["save"])
     AcademyEvent.objects.create(**identity, session=session, revision=rev, payload_digest=digest,
                                 response=result, normalized=normalized, category=category)
     return result

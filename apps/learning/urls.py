@@ -3,6 +3,7 @@ from django.urls import path
 from . import views, offline_views, app_api, known_views, academy_views
 
 urlpatterns = [
+    path("api/academy/parent/<int:child_id>/", academy_views.parent_report, name="academy_parent"),
     path("api/academy/position/<int:revision_id>/", academy_views.position, name="academy_position"),
     path("api/academy/<slug:operation>/", academy_views.interact, name="academy_interact"),
     path("play/<int:block_id>/", views.play_block, name="play_block"),

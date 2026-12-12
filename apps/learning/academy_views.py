@@ -5,11 +5,14 @@ from django.core.cache import cache
 from django.core.exceptions import RequestDataTooBig
 from django.db import OperationalError
 from django.http import Http404, JsonResponse
+from django.shortcuts import get_object_or_404
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_POST
 
-from apps.accounts.utils import get_child
+from apps.accounts.models import ChildProfile
+from apps.accounts.utils import get_child, get_parent
+from .academy_progress import report
 from . import academy
 
 
@@ -50,3 +53,14 @@ def interact(request, operation):
     except OperationalError:
         return JsonResponse({"status": "unavailable"}, status=503)
     return JsonResponse(result, status=409 if result["status"] == "conflict" else 200)
+
+
+@never_cache
+@require_GET
+def parent_report(request, child_id):
+    parent = get_parent(request)
+    if not settings.ACADEMY_MATH_P0 or not parent or not academy.positive_id(child_id):
+        raise Http404
+    child = get_object_or_404(ChildProfile, pk=child_id, family=parent.family)
+    skills = report(child)
+    return JsonResponse({"skills": skills, "no_data": not skills})
