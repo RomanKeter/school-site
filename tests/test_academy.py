@@ -178,3 +178,37 @@ def test_revision_constraints(pilot):
     duplicate = ContentRevision.objects.create(position=rev.position, digest="c"*64, data=rev.data)
     with pytest.raises(IntegrityError), transaction.atomic():
         ContentRevision.objects.filter(pk=duplicate.pk).update(stage="published")
+
+
+def test_no_external_ai_or_html_execution(pilot, client, monkeypatch):
+    import socket
+
+    def reject(*args, **kwargs):
+        pytest.fail("A deterministic operation tried to open a network connection")
+    monkeypatch.setattr(socket.socket, "connect", reject)
+    state = post(client, "start", pilot).json()
+    draft = "<b>plain text</b>"
+    state = post(client, "save", change(state, answer=draft)).json()
+    response = client.get(reverse("academy_position", args=[pilot["revision"]]))
+    assert response["Content-Type"] == "application/json"
+    assert response.json()["session"]["answer"] == draft
+    state = post(client, "help", change(state, level="solution")).json()
+    assert state["feedback"] == "Hidden solution"
+    assert post(client, "check", change(state, answer="4/7")).json()["category"] == "after_solution"
+
+
+def test_api_rate_limit(pilot, client, family):
+    from django.core.cache import cache
+    cache.set(f"academy:write:{family[1].pk}", 119, timeout=60)
+    assert post(client, "start", pilot).status_code == 200
+    assert post(client, "start", pilot).status_code == 429
+    assert AcademyEvent.objects.count() == 1
+
+
+def test_revoking_family_invalidates_replay(pilot, client, family):
+    state = post(client, "start", pilot).json()
+    req = change(state, level="solution")
+    assert post(client, "help", req).status_code == 200
+    BookEdition.objects.get().families.remove(family[0].family)
+    assert post(client, "help", req).status_code == 404
+    assert client.get(reverse("academy_position", args=[pilot["revision"]])).status_code == 404

@@ -1,5 +1,5 @@
 /* Service worker: оболочка приложения и пакет дня (IMP-OFF-1, IMP-OFF-2). */
-const SHELL = "masya-shell-v10";
+const SHELL = "masya-shell-v11";
 const PAGES = "masya-pages-v2";
 const SHELL_URLS = [
   "/static/css/app.css",
@@ -13,6 +13,16 @@ const SHELL_URLS = [
   "/home/",
   "/start/",
 ];
+
+function privateAcademy(input) {
+  try {
+    const url = new URL(input, self.location.origin);
+    const path = decodeURIComponent(url.pathname).replace(/\/{2,}/g, "/");
+    return url.origin !== self.location.origin || /^\/(?:api\/)?academy(?:\/|$)/.test(path);
+  } catch {
+    return true;
+  }
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_URLS)).then(() => self.skipWaiting()));
@@ -30,6 +40,10 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname === "/sw.js") return;
+  if (privateAcademy(req.url)) {
+    event.respondWith(fetch(req, { cache: "no-store" }));
+    return;
+  }
   // «Все уроки без интернета» (D-710): страница — сначала сеть, без сети — из кэша
   if (url.pathname === "/offline/library/") {
     event.respondWith(
@@ -80,6 +94,6 @@ self.addEventListener("sync", (event) => {
 self.addEventListener("message", (event) => {
   const data = event.data || {};
   if (data.type === "cache-urls" && Array.isArray(data.urls)) {
-    event.waitUntil(caches.open(PAGES).then((c) => Promise.all(data.urls.map((u) => c.add(u).catch(() => {})))));
+    event.waitUntil(caches.open(PAGES).then((c) => Promise.all(data.urls.filter((u) => !privateAcademy(u)).map((u) => c.add(u).catch(() => {})))));
   }
 });

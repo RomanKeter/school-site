@@ -37,8 +37,11 @@ def position(request, revision_id):
 def interact(request, operation):
     child = _child(request)
     throttle = f"academy:write:{child.pk}"
-    cache.add(throttle, 0, timeout=60)
-    if cache.incr(throttle) > 120:
+    try:
+        count = 1 if cache.add(throttle, 1, timeout=60) else cache.incr(throttle)
+    except ValueError:  # expiration between add and increment
+        return JsonResponse({"status": "unavailable"}, status=503)
+    if count > 120:
         return JsonResponse({"status": "unavailable"}, status=429)
     try:
         if request.content_type != "application/json" or int(request.META.get("CONTENT_LENGTH") or 0) > 4096:
