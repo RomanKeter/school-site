@@ -1,4 +1,5 @@
 """Анимация и звук нажатия кнопок (pop.css / pop.js)."""
+import os
 from pathlib import Path
 
 import pytest
@@ -39,8 +40,8 @@ def _chrome_kwargs():
     from pathlib import Path as P
 
     kwargs = {"args": ["--no-sandbox", "--disable-dev-shm-usage"]}
-    for candidate in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"):
-        if P(candidate).exists():
+    for candidate in (os.getenv("TEST_BROWSER", ""), "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"):
+        if candidate and P(candidate).is_file():
             kwargs["executable_path"] = candidate
             break
     return kwargs

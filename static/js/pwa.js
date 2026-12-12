@@ -237,8 +237,12 @@
     setOnlineUI();
     downloadPackage();
     flushQueue();
-    if (navigator.serviceWorker && "sync" in window.ServiceWorkerRegistration.prototype) {
-      navigator.serviceWorker.ready.then((reg) => { try { reg.sync.register("masya-sync"); } catch (e) {} });
+    if (navigator.serviceWorker && window.ServiceWorkerRegistration && "sync" in window.ServiceWorkerRegistration.prototype) {
+      // Registration may reject asynchronously if background sync is disabled.
+      // Keep the queued work for flushQueue on the next online or load event.
+      navigator.serviceWorker.ready
+        .then((reg) => reg.sync.register("masya-sync"))
+        .catch(() => {});
     }
     document.querySelectorAll('form[action*="logout"]').forEach((f) => {
       f.addEventListener("submit", () => {
