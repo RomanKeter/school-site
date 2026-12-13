@@ -1,0 +1,24 @@
+[Unit]
+Description=Receive reviewed school source archives only
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=school-delivery
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 -I /usr/local/lib/school-delivery/delivery.py
+UMask=0077
+TimeoutStartSec=4min
+LimitFSIZE=134217728
+MemoryMax=512M
+TasksMax=32
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+InaccessiblePaths=-/srv/school-site -/var/www -/run/school-site -/run/postgresql
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=

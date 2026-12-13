@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the selected school source revision every ten minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=10min
+RandomizedDelaySec=30s
+Unit=school-delivery.service
+
+[Install]
+WantedBy=timers.target
