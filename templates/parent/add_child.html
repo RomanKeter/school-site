@@ -3,7 +3,7 @@
 <h1>Новый профиль ребёнка</h1>
 <form method="post" class="card form">{% csrf_token %}
   {{ form.as_p }}
-  <p class="muted">Ребёнок будет входить, нажав на аватарку и введя этот PIN из 4 цифр.</p>
+  <p class="muted">Для входа нужны логин ребёнка и его личный код из четырёх цифр.</p>
   <button class="btn">Создать</button>
 </form>
 {% endblock %}

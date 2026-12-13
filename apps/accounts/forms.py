@@ -18,11 +18,10 @@ class ChildCreateForm(forms.Form):
     grade = forms.IntegerField(label="Класс", initial=5, min_value=1, max_value=11)
     pin = forms.CharField(
         label="PIN-код (4 цифры)",
-        initial="1234",
         min_length=4,
         max_length=4,
         help_text="Ребёнок входит со своим логином, а этот код вводит вместо пароля (потом сможет сменить его в кабинете).",
-        widget=forms.TextInput(attrs={"inputmode": "numeric", "pattern": "[0-9]{4}", "autocomplete": "off"}),
+        widget=forms.PasswordInput(attrs={"inputmode": "numeric", "pattern": "[0-9]{4}", "autocomplete": "new-password"}),
     )
 
     def clean_pin(self):

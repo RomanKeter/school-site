@@ -147,6 +147,10 @@ class ChildProfile(models.Model):
             return False
         return bool(self.pin_hash) and check_password(raw, self.pin_hash)
 
+    @property
+    def needs_login_setup(self):
+        return not self.pin_hash and (not self.user.password or not self.user.has_usable_password())
+
     def check_secret(self, raw):
         """Вход ребёнка: пароль аккаунта или (у старых профилей) прежний PIN из 4 цифр — он работает как пароль."""
         raw = str(raw or "")

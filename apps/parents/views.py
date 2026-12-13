@@ -1,12 +1,20 @@
 import datetime as dt
 
 from django.contrib import messages
+from django.contrib.auth import password_validation
+from django.core.cache import cache
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from django.http import Http404
+from django.views.decorators.cache import never_cache
+from django.views.decorators.debug import sensitive_post_parameters
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from apps.accounts.devices import revoke_all_for_child
 from apps.accounts.forms import ChildCreateForm
+from apps.accounts.models import ChildProfile
 from apps.accounts.services import create_child
 from apps.accounts.utils import family_child_or_404, hide_child_on_device, local_today, parent_required, set_trusted_device
 from apps.content.models import Skill, Subject
@@ -92,6 +100,60 @@ def dashboard(request):
     return render(request, "parent/dashboard.html", ctx)
 
 
+@sensitive_post_parameters("parent_password", "new1", "new2")
+@never_cache
+@parent_required
+@require_POST
+def child_recovery(request, child_id):
+    """The signed-in parent may set up a child who has no usable credential."""
+    if request.user.role != "parent" or not request.user.is_active:
+        raise Http404
+    target = f"/parent/settings/?child={child_id}"
+    family = request.parent.family
+    child = family_child_or_404(family, child_id)
+    if not child.needs_login_setup or not child.user.is_active or not child.user.is_child:
+        raise Http404
+    key = f"child-setup:{request.user.pk}"
+    if cache.get(key, 0) >= 5:
+        messages.error(request, "Подождите пять минут и повторите попытку.")
+        return redirect(target)
+    current = request.POST.get("parent_password", "")
+    if not current or len(current) > 1024 or not request.user.check_password(current):
+        try:
+            if not cache.add(key, 1, timeout=300):
+                cache.incr(key)
+        except ValueError:
+            cache.add(key, 1, timeout=300)
+        messages.error(request, "Проверьте пароль родителя.")
+        return redirect(target)
+    cache.delete(key)
+    new = request.POST.get("new1", "")
+    if not new.strip() or len(new) > 128 or new != request.POST.get("new2"):
+        messages.error(request, "Введите один и тот же новый пароль дважды, до 128 символов.")
+        return redirect(target)
+    if new == current:
+        messages.error(request, "Для ребёнка нужен отдельный пароль.")
+        return redirect(target)
+    try:
+        password_validation.validate_password(new, child.user)
+        password_validation.CommonPasswordValidator().validate(new)
+    except ValidationError:
+        messages.error(request, "Выберите менее распространённый пароль длиной от четырёх символов.")
+        return redirect(target)
+    with transaction.atomic():
+        locked = get_object_or_404(
+            ChildProfile.objects.select_for_update().select_related("user"),
+            pk=child_id, family=family, user__role="child", user__is_active=True)
+        if not locked.needs_login_setup:
+            raise Http404
+        locked.set_secret(new)
+        revoke_all_for_child(locked)
+        transaction.on_commit(lambda: cache.delete(f"pinfail:{child_id}"))
+    messages.success(request, "Вход восстановлен. Используйте логин ребёнка и новый пароль.")
+    return redirect(target)
+
+
+@never_cache
 @parent_required
 def settings_view(request):
     parent = request.parent
@@ -101,6 +163,9 @@ def settings_view(request):
     child = family_child_or_404(parent.family, request.GET.get("child") or first.pk)
     s = child.settings
     if request.method == "POST":
+        if request.POST.get("pin") and child.needs_login_setup:
+            messages.error(request, "Сначала восстановите вход ребёнка в отдельной форме.")
+            return redirect(f"/parent/settings/?child={child.pk}")
         s.daily_limit_min = int(request.POST.get("daily_limit_min", s.daily_limit_min))
         s.break_every_min = int(request.POST.get("break_every_min", s.break_every_min))
         s.srs_daily_limit = int(request.POST.get("srs_daily_limit", s.srs_daily_limit))

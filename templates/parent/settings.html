@@ -1,6 +1,30 @@
 {% extends "parent/base_parent.html" %}
+{% block head %}
+{{ block.super }}
+{% if child.needs_login_setup %}
+<style>
+  .child-recovery label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 14px 0; max-width: 26rem; }
+  .child-recovery input { min-width: 0; width: 100%; min-height: 44px; }
+</style>
+{% endif %}
+{% endblock %}
 {% block pcontent %}
 <h1>Настройки: {{ child.display_name }}</h1>
+<p>Логин ребёнка <strong>{{ child.user.username }}</strong></p>
+{% if child.needs_login_setup %}
+<form method="post" action="{% url 'child_recovery' child.pk %}" class="card form child-recovery">
+  {% csrf_token %}
+  <h2>Восстановить вход ребёнка</h2>
+  <p>Создайте отдельный пароль для прежнего профиля. Уроки и результаты сохранятся.</p>
+  <label>Ваш пароль родителя
+    <input required type="password" name="parent_password" autocomplete="current-password"></label>
+  <label>Новый пароль ребёнка
+    <input required type="password" name="new1" minlength="4" maxlength="128" autocomplete="new-password"></label>
+  <label>Повторите новый пароль
+    <input required type="password" name="new2" minlength="4" maxlength="128" autocomplete="new-password"></label>
+  <button class="btn">Восстановить вход</button>
+</form>
+{% endif %}
 <form method="post" class="card form">{% csrf_token %}
   <p><label>Дневной лимит, мин <select name="daily_limit_min">    <option value="15" {% if settings.daily_limit_min == 15 %}selected{% endif %}>15</option>
     <option value="20" {% if settings.daily_limit_min == 20 %}selected{% endif %}>20</option>
@@ -10,9 +34,11 @@
   <p><label>Карточек повторения в миссии <input type="number" name="srs_daily_limit" min="5" max="30" value="{{ settings.srs_daily_limit }}"></label></p>
   <p>Дни без миссии:
     {% for d, name in days %}<label><input type="checkbox" name="days_off" value="{{ d }}" {% if d in settings.days_off %}checked{% endif %}> {{ name }}</label> {% endfor %}</p>
+  {% if not child.needs_login_setup %}
   <p><label>Новый PIN-код ребёнка (4 цифры)
-    <input type="text" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="оставьте пустым, чтобы не менять"></label></p>
-  <p class="muted">Ребёнок входит по аватарке и этому коду. Текущий PIN не показывается — можно только задать новый.</p>
+    <input type="password" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="оставьте пустым, чтобы не менять"></label></p>
+  <p class="muted">Ребёнок может ввести свой логин и этот код вместо пароля. Текущий код не показывается.</p>
+  {% endif %}
   <h2>Семейный приз</h2>
   <p class="muted">Реальный подарок за звёзды: поход, фильм, общее дело. Ребёнок увидит прогресс у себя на главной и в наградах.</p>
   <p><label>Что получит ребёнок
