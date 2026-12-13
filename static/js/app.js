@@ -21,26 +21,31 @@
     if (sp) { e.preventDefault(); speak(sp.dataset.speak, sp.dataset.lang); }
   });
 
-  // ---------- Картинный пароль ----------
-  function initPictures() {
-    const form = document.getElementById("pwform");
+  // ---------- PIN-код ребёнка ----------
+  function initPin() {
+    const form = document.getElementById("pinform");
     if (!form) return;
-    const seq = [];
+    const hidden = form.querySelector("input[name=pin]");
     const dots = form.querySelectorAll(".pwdots span");
-    const hidden = form.querySelector("input[name=sequence]");
-    function render() { dots.forEach((d, i) => (d.textContent = i < seq.length ? "●" : "○")); }
-    form.querySelectorAll("[data-pic]").forEach((b) =>
-      b.addEventListener("click", function () {
-        if (seq.length >= 4) return;
-        seq.push(b.dataset.pic);
-        render();
-        if (seq.length === 4) { hidden.value = seq.join(","); form.submit(); }
-      })
+    function current() { return hidden.value || ""; }
+    function set(v) {
+      hidden.value = String(v).replace(/\D/g, "").slice(0, 4);
+      dots.forEach((d, i) => (d.textContent = i < hidden.value.length ? "●" : "○"));
+      if (hidden.value.length === 4) form.submit();
+    }
+    form.querySelectorAll("[data-digit]").forEach((b) =>
+      b.addEventListener("click", () => { if (current().length < 4) set(current() + b.dataset.digit); })
     );
     const erase = form.querySelector("[data-erase]");
-    if (erase) erase.addEventListener("click", function () { seq.pop(); render(); });
-    render();
+    if (erase) erase.addEventListener("click", () => set(current().slice(0, -1)));
+    document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key >= "0" && e.key <= "9") { e.preventDefault(); if (current().length < 4) set(current() + e.key); }
+      else if (e.key === "Backspace") { e.preventDefault(); set(current().slice(0, -1)); }
+    });
+    set(current());
   }
+
 
   // ---------- Плеер задания ----------
   function initTask(root) {
@@ -255,6 +260,10 @@
     const t = e.detail.target;
     if (t.id === "hint-panel" || (t.id === "ai-panel" && t.querySelector("[data-ai-hint]"))) {
       tf.dataset.hints = String(Number(tf.dataset.hints || 0) + 1);
+      if (t.id === "hint-panel" && t.querySelector("[data-last]")) {
+        const hb = document.querySelector("[data-hint-btn]");
+        if (hb) { hb.disabled = true; hb.setAttribute("aria-disabled", "true"); }
+      }
       return;
     }
     if (t.id === "feedback") {
@@ -268,7 +277,22 @@
         const actions = document.querySelector(".task-actions");
         if (actions) actions.hidden = true;
         const nx = t.querySelector(".next");
-        if (nx) nx.focus();
+        const why = t.querySelector("[data-why-btn]");
+        if (why) {
+          why.addEventListener("click", () => {
+            const box = document.getElementById("why-box");
+            if (!box) return;
+            box.hidden = !box.hidden;
+            why.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+            if (!box.hidden) box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          });
+        }
+        // верный ответ: только похвала, следующее задание само через ~1 с, без кнопок
+        const delay = Number(fb.dataset.auto || 0);
+        if (nx && delay > 0) {
+          setTimeout(() => { window.location.assign(nx.getAttribute("href")); }, delay);
+        }
+        if (nx && !(delay > 0)) nx.focus();
       } else {
         tf.dataset.attempt = String(Number(tf.dataset.attempt || 1) + 1);
         tf.dataset.choice = "";
@@ -333,7 +357,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    initPictures(); initAll(document); initWorked(); initBreak(); initActivity();
+    initPin(); initAll(document); initWorked(); initBreak(); initActivity();
   });
   document.addEventListener("htmx:load", (e) => initAll(e.detail.elt));
 })();

@@ -93,3 +93,10 @@ def publish_course(book):
     Exercise.objects.filter(skill__topic__unit__subject=subject, skill__topic__unit__grade=5).exclude(
         pk__in=installed_exercises
     ).update(status="archived")
+
+
+def course_active() -> bool:
+    """True, если курс математики по учебнику импортирован и опубликован (тогда старые файлы математики не нужны)."""
+    from .math_textbook import catalog
+
+    return bool(catalog()) and Skill.objects.filter(topic__external_key__startswith=PREFIX, status="published").exists()

@@ -142,3 +142,70 @@ class SyncConflict(models.Model):
         verbose_name = "конфликт синхронизации"
         verbose_name_plural = "конфликты синхронизации"
 
+
+class KnownTopic(models.Model):
+    """Тема (навык в списке тем), которую ребёнок отметил как уже знакомую.
+
+    Без прохождения теста и без звёзд. Нужна, чтобы ученик, пришедший
+    в середине года, мог пропустить уже знакомый материал.
+    """
+
+    SOURCES = [("manual", "вручную"), ("sync", "синхронизация")]
+    child = models.ForeignKey("accounts.ChildProfile", on_delete=models.CASCADE, related_name="known_topics")
+    skill = models.ForeignKey("content.Skill", on_delete=models.CASCADE, related_name="known_by")
+    marked_at = models.DateTimeField(auto_now_add=True)
+    source = models.CharField(max_length=12, choices=SOURCES, default="manual")
+
+    class Meta:
+        unique_together = [("child", "skill")]
+        indexes = [models.Index(fields=["child", "skill"])]
+        verbose_name = "знакомая тема"
+        verbose_name_plural = "знакомые темы"
+
+    def __str__(self):
+        return f"{self.child_id}: {self.skill_id}"
+
+
+
+class AcademySession(models.Model):
+    child = models.ForeignKey("accounts.ChildProfile", on_delete=models.CASCADE)
+    revision = models.ForeignKey("content.ContentRevision", on_delete=models.PROTECT)
+    activity = models.CharField(max_length=20, default="homework")
+    route = models.JSONField(default=dict)
+    step = models.PositiveSmallIntegerField(default=1)
+    draft = models.CharField(max_length=256, blank=True)
+    help_level = models.PositiveSmallIntegerField(default=0)
+    solution_seen = models.BooleanField(default=False)
+    state_version = models.PositiveIntegerField(default=0)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["child", "revision", "activity"], name="academy_resume"),
+        ]
+
+
+class AcademyEvent(models.Model):
+    """Server receipt, including non-attempts. Never pass the whole object to the client."""
+    child = models.ForeignKey("accounts.ChildProfile", on_delete=models.CASCADE)
+    session = models.ForeignKey(AcademySession, on_delete=models.PROTECT, related_name="events")
+    revision = models.ForeignKey("content.ContentRevision", on_delete=models.PROTECT)
+    operation = models.CharField(max_length=16)
+    request_id = models.UUIDField()
+    payload_digest = models.CharField(max_length=64)
+    response = models.JSONField()
+    normalized = models.CharField(max_length=80, blank=True)
+    category = models.CharField(max_length=32, blank=True)
+    policy = models.CharField(max_length=20, default="pilot-v1")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["child", "operation", "request_id"], name="academy_once"),
+        ]
+        indexes = [models.Index(fields=["child", "revision", "created_at"], name="academy_history")]
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            raise ValueError("Events are append-only.")
+        return super().save(*args, **kwargs)

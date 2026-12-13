@@ -1,7 +1,8 @@
 import random
+import re
 
 from django import template
-from django.utils.html import format_html, mark_safe
+from django.utils.html import escape, format_html, mark_safe
 
 register = template.Library()
 
@@ -80,3 +81,119 @@ def tiles_for(word, extra=2):
         letters.append(random.choice([c for c in pool if c not in letters] or pool))
     random.shuffle(letters)
     return letters
+
+
+# ---------- Цветовая разметка текста (rich_text / plain_text) ----------
+_TAG_SPLIT = re.compile(r"(</?(?:span|strong)\b[^>]*>)", re.I)
+
+_EXPLICIT = [
+    (re.compile(r"==(.+?)=="), r'<span class="hl-rule">\1</span>'),
+    (re.compile(r"\+\+(.+?)\+\+"), r'<span class="hl-good">\1</span>'),
+    (re.compile(r"!!(.+?)!!"), r'<span class="hl-warn">\1</span>'),
+    (re.compile(r"\*\*(.+?)\*\*"), r'<strong class="hl-emph">\1</strong>'),
+]
+
+_FRAC = r"\d+\s*/\s*\d+"
+_OPS = r"\s*[=+\u2212\u00d7\u00b7:]\s*"
+_RE_EXPR = re.compile(rf"(?<![\d/])((?:{_FRAC})(?:{_OPS}{_FRAC})+)(?![\d/])")
+_RE_FRAC = re.compile(rf"(?<![\d/])({_FRAC})(?![\d/])")
+_RE_BLANK_RUN = re.compile(r"_{3,}")
+_RE_BLANK_IN_WORD = re.compile(r"(?<=[\w«»„“\"])_(?=[\w«»„“\"»])")
+_RE_ANSWER = re.compile(r"(^|[.!?…]\s+|;\s+)Ответ:\s*(.+?)(?=\s*[.!?…](?:\s|$)|$)", re.M)
+_RE_WARN = re.compile(
+    r"(^|[.!?…]\s+|;\s+)(Исключения|Исключение|Ловушка|Внимание):\s*(.+?)(?=\s*[.!?…](?:\s|$)|$)",
+    re.M,
+)
+_ACTION_START = re.compile(
+    r"^(Вставь|Выбери|Найди|Реши|Посчитай|Запиши|Впиши|Укажи|Определи|Вычисли|"
+    r"Сложи|Вычти|Умножь|Раздели|Прочитай|Переведи|Дополни|Исправь|Расставь|"
+    r"Подбери|Соедини|Отметь|Сравни|Введи|Напиши|Посмотри|Проверь|"
+    r"Fill|Choose|Find|Write|Complete|Select|Read|Translate|Solve|Calculate)\b",
+    re.I,
+)
+
+
+def _map_text_nodes(html, fn):
+    """Применить fn только к тексту вне <span> / <strong> (без двойного оборачивания)."""
+    depth = 0
+    out = []
+    for part in _TAG_SPLIT.split(html):
+        if part.lower().startswith("</") and part.endswith(">"):
+            depth = max(0, depth - 1)
+            out.append(part)
+        elif part.startswith("<") and part.endswith(">"):
+            depth += 1
+            out.append(part)
+        else:
+            out.append(fn(part) if depth == 0 and part else part)
+    return "".join(out)
+
+
+def _rich_text_html(value: str) -> str:
+    html = escape(str(value))
+    for rx, repl in _EXPLICIT:
+        html = _map_text_nodes(html, lambda t, rx=rx, repl=repl: rx.sub(repl, t))
+
+    def markers(t):
+        t = _RE_ANSWER.sub(
+            lambda m: f'{m.group(1)}Ответ: <span class="hl-good">{m.group(2).strip()}</span>',
+            t,
+        )
+        t = _RE_WARN.sub(
+            lambda m: f'{m.group(1)}<span class="hl-warn">{m.group(2)}: {m.group(3).strip()}</span>',
+            t,
+        )
+        return t
+
+    html = _map_text_nodes(html, markers)
+    html = _map_text_nodes(html, lambda t: _RE_EXPR.sub(r'<span class="hl-rule">\1</span>', t))
+    html = _map_text_nodes(html, lambda t: _RE_FRAC.sub(r'<span class="hl-rule">\1</span>', t))
+    html = _map_text_nodes(html, lambda t: _RE_BLANK_RUN.sub('<span class="hl-blank">?</span>', t))
+    html = _map_text_nodes(html, lambda t: _RE_BLANK_IN_WORD.sub('<span class="hl-blank">?</span>', t))
+    return _wrap_rt_lines(html)
+
+
+def _wrap_rt_lines(html: str) -> str:
+    """Многострочный текст — каждая непустая строка в <span class="rt-line"> (блок)."""
+    if "\n" not in html and "\r" not in html:
+        return html
+    parts = []
+    for line in html.splitlines():
+        if line.strip():
+            parts.append(f'<span class="rt-line">{line}</span>')
+    return "".join(parts)
+
+
+@register.filter(is_safe=True)
+def rich_text(value):
+    """Экранирует HTML, затем расставляет смысловую цветовую разметку и переносы строк."""
+    if value is None or value == "":
+        return ""
+    return mark_safe(_rich_text_html(value))
+
+
+@register.filter
+def plain_text(value):
+    """Убирает теги == ++ !! ** — для data-speak и обычного текста."""
+    if value is None:
+        return ""
+    s = str(value)
+    for rx, _repl in _EXPLICIT:
+        s = rx.sub(r"\1", s)
+    return s
+
+
+@register.filter
+def split_prompt(value):
+    """Разделить prompt на короткую инструкцию и условие, если это однозначно."""
+    text = str(value or "").strip()
+    if not text:
+        return {"action": "", "condition": ""}
+    if "\n" in text:
+        first, rest = text.split("\n", 1)
+        if first.strip() and rest.strip():
+            return {"action": first.strip(), "condition": rest.strip()}
+    m = re.match(r"^(.+?[.!?])\s+(.+)$", text, re.S)
+    if m and _ACTION_START.match(m.group(1)) and len(m.group(1)) <= 140:
+        return {"action": m.group(1).strip(), "condition": m.group(2).strip()}
+    return {"action": "", "condition": text}

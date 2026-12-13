@@ -10,3 +10,8 @@ staticfiles/
 media/
 .pytest_cache/
 *.log
+android/app/src/main/assets/www/static/
+android/app/src/main/assets/www/data/
+*.keystore
+*.jks
+android/app/src/main/res/mipmap-*/ic_launcher.png

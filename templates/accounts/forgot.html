@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Забыл пароль — Учимся с Масей{% endblock %}
+{% block content %}
+{% include "partials/fenya.html" with size="small" say="Ничего страшного, бывает. Поможем." %}
+<div class="card auth-card">
+  <h1>Забыл пароль?</h1>
+  <p>{{ msg }}</p>
+  <p class="muted auth-small">Сначала попробуй войти не по логину, а по почте или телефону, если привязывал(а) их в кабинете. А если раньше был PIN из 4 цифр — он подходит вместо пароля.</p>
+  <a class="btn auth-wide" href="{% url 'child_start' %}">← Назад ко входу</a>
+</div>
+{% endblock %}

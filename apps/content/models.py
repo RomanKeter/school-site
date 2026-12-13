@@ -154,3 +154,103 @@ class VocabularyWord(ContentBase):
 
     def __str__(self):
         return f"{self.word} — {self.translation_ru}"
+
+
+# Academy P0. Keep textbooks out of public media and separate from offline payloads.
+class BookEdition(models.Model):
+    code = models.SlugField(max_length=100)
+    subject = models.ForeignKey(Subject, on_delete=models.PROTECT)
+    title = models.CharField(max_length=240)
+    authors = models.TextField()
+    grade = models.PositiveSmallIntegerField()
+    language = models.CharField(max_length=12)
+    year = models.PositiveSmallIntegerField()
+    part = models.PositiveSmallIntegerField()
+    sha256 = models.CharField(max_length=64)
+    families = models.ManyToManyField("accounts.Family", blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["code", "part"], name="academy_edition_part"),
+            models.UniqueConstraint(fields=["sha256", "part"], name="academy_digest_part"),
+        ]
+
+
+class BookPage(models.Model):
+    edition = models.ForeignKey(BookEdition, on_delete=models.PROTECT)
+    printed = models.PositiveSmallIntegerField()
+    pdf_index = models.PositiveIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["edition", "printed"], name="academy_print_page"),
+            models.UniqueConstraint(fields=["edition", "pdf_index"], name="academy_pdf_page"),
+        ]
+
+
+class SourceExercise(models.Model):
+    # A stable address points to the existing catalog, never to a screen or PDF offset.
+    address = models.CharField(max_length=180, unique=True)
+    page = models.ForeignKey(BookPage, on_delete=models.PROTECT)
+    section = models.PositiveSmallIntegerField()
+    number = models.PositiveIntegerField()
+    letter = models.CharField(max_length=8, blank=True)
+    ordinal = models.PositiveSmallIntegerField()
+    exercise = models.ForeignKey(Exercise, on_delete=models.PROTECT)
+    skill_code = models.CharField(max_length=32)
+
+    class Meta:
+        indexes = [models.Index(fields=["number", "letter"], name="academy_number_idx")]
+
+
+class AcademyAsset(models.Model):
+    sha256 = models.CharField(max_length=64, unique=True)
+    origin = models.CharField(max_length=250)
+    rights = models.CharField(max_length=140)
+    version = models.PositiveIntegerField()
+    width = models.PositiveIntegerField()
+    height = models.PositiveIntegerField()
+    alt = models.TextField(blank=True)
+    kind = models.CharField(max_length=32)
+    private_key = models.CharField(max_length=200)
+
+
+class ContentRevision(models.Model):
+    class Stage(models.TextChoices):
+        DRAFT = "draft"
+        EXTRACTED = "extracted"
+        SOURCE = "source_verified"
+        METHOD = "method_verified"
+        READY = "ready"
+        LIVE = "published"
+        ARCHIVED = "archived"
+
+    position = models.ForeignKey(SourceExercise, on_delete=models.PROTECT, related_name="revisions")
+    digest = models.CharField(max_length=64)
+    data = models.JSONField()
+    asset = models.ForeignKey(AcademyAsset, null=True, blank=True, on_delete=models.PROTECT)
+    algorithm = models.CharField(max_length=32, default="fraction-v1")
+    stage = models.CharField(max_length=20, choices=Stage, default=Stage.DRAFT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["position", "digest"], name="academy_revision_once"),
+            models.UniqueConstraint(fields=["position"], condition=models.Q(stage="published"),
+                                    name="academy_one_live"),
+        ]
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            raise ValueError("Create a revision, or use the editorial transition service.")
+        if self.stage != self.Stage.DRAFT:
+            raise ValueError("Start as draft.")
+        return super().save(*args, **kwargs)
+
+
+class RevisionReview(models.Model):
+    revision = models.ForeignKey(ContentRevision, on_delete=models.PROTECT, related_name="reviews")
+    reviewer = models.ForeignKey("accounts.User", null=True, on_delete=models.SET_NULL)
+    stage = models.CharField(max_length=20, choices=ContentRevision.Stage)
+    evidence = models.CharField(max_length=300)
+    created_at = models.DateTimeField(auto_now_add=True)

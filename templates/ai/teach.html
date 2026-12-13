@@ -3,6 +3,7 @@
 {% block content %}
 <div class="task card">
   <div class="muted">{% include "partials/icon.html" with n="together" %} Научи Масю · {{ skill.title }}</div>
+  <p class="muted">Мама и папа могут видеть этот разговор.</p>
   {% if result and result.finished %}
     {% include "partials/mascot.html" with state="party" size="big" say=result.reply %}
     {% if result.stars %}<p class="prompt center">{% include "partials/icon.html" with n="star" %} +{{ result.stars }} звёзд за урок для Маси!</p>

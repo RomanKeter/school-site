@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Мой кабинет{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/cabinet.css' %}?v=1">{% endblock %}
+{% block content %}
+<section class="cab">
+  <div class="cab-hero card">
+    <a class="cab-ava" href="{% url 'avatar_picker' %}" aria-label="Сменить аватар"><img src="{{ current_child.avatar_url }}" alt="" data-fallback="{{ current_child.avatar }}"><span class="cab-edit">{% include "partials/icon.html" with n="pencil" %}</span></a>
+    <div>
+      <h1>{{ current_child.display_name }}</h1>
+      <a class="cab-link" href="{% url 'avatar_picker' %}">Сменить аватар</a>
+    </div>
+  </div>
+
+  <div class="cab-stats">
+    <div class="cab-stat"><b>{% include "partials/icon.html" with n="star" %} {{ s.stars }}</b><span>звёзд</span></div>
+    <div class="cab-stat"><b>{% include "partials/icon.html" with n="flame" %} {{ s.streak }}</b><span>дней подряд{% if s.best > s.streak %} · рекорд {{ s.best }}{% endif %}</span></div>
+    <div class="cab-stat"><b>{% include "partials/icon.html" with n="rocket" %} {{ s.missions_done }}</b><span>миссий пройдено</span></div>
+    <div class="cab-stat"><b>{% include "partials/icon.html" with n="trophy" %} {{ s.skills_mastered }}</b><span>тем освоено</span></div>
+  </div>
+
+  <h2>Мои предметы</h2>
+  <div class="card cab-subj">
+    {% for x in s.subjects %}
+    <div class="cab-row">
+      <div class="cab-row-h"><span>{{ x.icon }} {{ x.title }}</span><b>{{ x.done }} из {{ x.total }}</b></div>
+      <div class="bar" aria-hidden="true" style="margin:6px 0 0"><span style="width:{{ x.pct }}%"></span></div>
+    </div>
+    {% empty %}<p class="muted">Предметы скоро появятся.</p>{% endfor %}
+  </div>
+
+  <h2>Эта неделя</h2>
+  <div class="card">
+    <div class="cab-chart" role="img" aria-label="Задания по дням недели">
+      {% for d in s.days %}<div class="cab-col{% if d.today %} today{% endif %}"><span class="n">{{ d.n }}</span><div class="stick"><i style="height:{{ d.h }}%"></i></div><span class="l">{{ d.label }}</span></div>{% endfor %}
+    </div>
+    <p class="muted">{% if s.week_total %}Решено заданий за неделю: <b>{{ s.week_total }}</b>.{% else %}Пока тихо. Начни миссию — и столбики вырастут!{% endif %}</p>
+  </div>
+
+  <h2>Недавние уроки</h2>
+  <div class="card">
+    {% for r in s.recent %}
+    <div class="cab-lesson"><div><b>{{ r.title }}</b><span class="muted">{{ r.date|date:"j E" }}</span></div>
+      {% if r.stars is not None %}<span class="cab-score{% if r.stars == 3 %} good{% endif %}" title="Звёздочки за урок" aria-label="{{ r.stars }} из 3 звёзд">{% for i in "123" %}{% if forloop.counter <= r.stars %}★{% else %}☆{% endif %}{% endfor %}</span>{% endif %}</div>
+    {% empty %}<p class="muted">Здесь появятся твои уроки.</p>{% endfor %}
+  </div>
+
+  <h2>Стоит повторить</h2>
+  <div class="card">
+    {% for w in s.weak %}
+    <div class="cab-lesson"><div><b>{{ w.title }}</b><span class="muted">{{ w.topic }}</span></div><span class="cab-score low">повторить</span></div>
+    {% empty %}<p class="muted">Всё идёт отлично, повторять пока нечего!</p>{% endfor %}
+  </div>
+  <h2>Вход и безопасность</h2>
+  <div class="card cab-sound">
+    <span>Логин: <b>{{ current_child.user.username }}</b><br><small class="muted">Почта: {% if current_child.email %}<b>{{ current_child.email }}</b>{% else %}не привязана{% endif %} · Телефон: {% if current_child.phone %}<b>{{ current_child.phone }}</b>{% else %}не привязан{% endif %}</small></span>
+    <a class="btn secondary small" href="{% url 'cabinet_account' %}">Почта, телефон, пароль</a>
+  </div>
+  <h2>Настройки</h2>
+  <form class="card cab-sound" method="post" action="{% url 'sound_toggle' %}">{% csrf_token %}
+    <span>Звук кнопок: <b>{% if current_child.sound_on %}включён{% else %}выключен{% endif %}</b></span>
+    <button class="btn secondary small" name="on" value="{% if current_child.sound_on %}0{% else %}1{% endif %}" data-sound-toggle>{% if current_child.sound_on %}Выключить{% else %}Включить{% endif %}</button>
+  </form>
+  <p class="center"><a class="btn secondary small" href="{% url 'rewards' %}">Мои награды</a></p>
+</section>
+{% endblock %}

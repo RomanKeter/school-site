@@ -1,15 +1,25 @@
-{% if blk.kind == "diagnostic" %}
-<div class="fb ok" data-final="1"><span class="ic">{% include "partials/icon.html" with n="check-circle" %}</span><div>Записал! Идём дальше.{% if next_url %}<div style="margin-top:12px"><a class="btn next" href="{{ next_url }}">Дальше {% include "partials/icon.html" with n="arrow-right" %}</a></div>{% endif %}</div></div>
-{% elif fb.correct %}
-<div class="fb ok" data-final="1"><span class="ic">{% include "partials/icon.html" with n="check-circle" %}</span><div>{{ fb.phrase }}{% if fb.stars %} <span class="stars-earned">{% include "partials/icon.html" with n="star" %} +{{ fb.stars }}</span>{% endif %}
-  {% if fb.explain %}<div class="fb-explain">{{ fb.explain }}</div>{% endif %}
-  {% if next_url %}<div style="margin-top:12px"><a class="btn next" href="{{ next_url }}">Дальше {% include "partials/icon.html" with n="arrow-right" %}</a></div>{% endif %}</div></div>
+{% load learn %}
+{% if fb.correct %}
+<div class="fb ok" data-final="1" data-auto="{% if next_url %}1000{% endif %}"><span class="ic">{% include "partials/icon.html" with n="check-circle" %}</span><div>{% if blk.kind == "diagnostic" %}Записал! Идём дальше.{% else %}{{ fb.phrase }}{% if fb.stars %} <span class="stars-earned">{% include "partials/icon.html" with n="star" %} +{{ fb.stars }}</span>{% endif %}{% endif %}
+  {% if next_url %}<a class="next" href="{{ next_url }}" hidden tabindex="-1" aria-hidden="true">Дальше</a>{% endif %}</div></div>
 {% elif fb.is_final %}
-<div class="fb almost" data-final="1"><span class="ic">{% include "partials/icon.html" with n="hint" %}</span><div>{% if blk.kind == "diagnostic" %}Записал! Идём дальше.{% else %}{{ fb.phrase }}{% if fb.stars %} <span class="stars-earned">{% include "partials/icon.html" with n="star" %} +{{ fb.stars }} за упорство</span>{% endif %}
-  {% if fb.correct_answer %}<div>Ответ: <mark>{{ fb.correct_answer }}</mark></div>{% endif %}
-  {% if fb.solution_steps %}<ol>{% for s in fb.solution_steps %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}
-  <div class="muted">Повторим завтра</div>{% endif %}
-  {% if next_url %}<div style="margin-top:12px"><a class="btn next" href="{{ next_url }}">Понятно, дальше {% include "partials/icon.html" with n="arrow-right" %}</a></div>{% endif %}</div></div>
+<div class="fb almost" data-final="1"><span class="ic">{% include "partials/icon.html" with n="hint" %}</span><div>{% if show_fenya %}{% include "partials/fenya.html" with size="small" say="Спокойно. Разберём по шагам — и ты увидишь, как это решается." %}{% endif %}{{ fb.phrase }}{% if fb.stars %} <span class="stars-earned">{% include "partials/icon.html" with n="star" %} +{{ fb.stars }} за упорство</span>{% endif %}
+  {% if fb.correct_answer %}<div>Ответ: <span class="hl-good">{{ fb.correct_answer }}</span></div>{% endif %}
+  <div class="muted">Повторим завтра</div>
+  {% if next_url %}<div class="fb-actions" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn next" href="{{ next_url }}">Дальше {% include "partials/icon.html" with n="arrow-right" %}</a>
+    <button class="btn secondary" type="button" data-why-btn aria-expanded="false">Почему так?</button>
+  </div>{% endif %}
+  {% if why %}<div class="why-box" id="why-box" hidden>
+    <div class="lbl">Почему так</div>
+    {% if why.chosen %}<p>Твой ответ: <b>{{ why.chosen }}</b>{% if why.distractor %} — {{ why.distractor }}{% endif %}</p>{% elif why.distractor %}<p>{{ why.distractor }}</p>{% endif %}
+    {% if why.correct_answer %}<p>Правильно: <span class="hl-good">{{ why.correct_answer }}</span></p>{% endif %}
+    {% if why.explain %}<div class="fb-explain">{{ why.explain|rich_text }}</div>{% endif %}
+    {% if why.steps %}<ol class="steps-rich">{% for s in why.steps %}<li{% if forloop.last %} class="step-final"{% endif %}><span class="step-num">{{ forloop.counter }}</span><div>{{ s|rich_text }}</div></li>{% endfor %}</ol>{% endif %}
+    {% if why.hint %}<div class="fb-explain">{{ why.hint|rich_text }}</div>{% endif %}
+    {% if exercise.skill.worked_example.simpler %}{% include "partials/explain_buttons.html" with skill=exercise.skill %}{% endif %}
+  </div>{% endif %}
+  </div></div>
 {% else %}
 <div class="fb almost" data-final="0" data-autohint="{% if attempt_no >= 2 %}1{% else %}0{% endif %}"><span class="ic">{% include "partials/icon.html" with n="hint" %}</span><div>{{ fb.phrase }}</div></div>
 {% endif %}

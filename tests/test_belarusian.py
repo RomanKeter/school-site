@@ -11,6 +11,7 @@ from apps.learning.ru_types import check_dictation
 from apps.learning.models import Block
 from apps.missions.builder import ensure_mission
 
+from .conftest import map_pages_html
 from .test_integration import login_child
 
 BASE = Path(__file__).resolve().parent.parent / "content_samples"
@@ -30,7 +31,7 @@ def _by_exercises():
 
 def test_by_content_volume_and_shape(by):
     exs = _by_exercises()
-    assert exs.count() == 565  # D-800..D-807: 6 юнитов, 42 правила, 565 заданий
+    assert exs.count() == 709  # D-800..D-807: 6 юнитов, 42 правила, 709 заданий (565 + 144 новых)
     skills = Skill.objects.filter(topic__unit__subject__code="by")
     assert skills.count() == 42
     assert Skill.objects.filter(topic__unit__subject__code="by", exercises__isnull=False).distinct().count() == 42
@@ -83,7 +84,8 @@ def test_by_map_and_home_tile(client, family, by):
     login_child(client, child)
     r = client.get(reverse("map", args=["by"]))
     assert r.status_code == 200
-    assert "Фанетыка" in r.content.decode() or "Сінтаксіс" in r.content.decode()
+    body = map_pages_html(client, "by")
+    assert "Фанетыка" in body or "Сінтаксіс" in body
     assert reverse("map", args=["by"]) in client.get(reverse("home")).content.decode()
 
 

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block bodyclass %}parent{% endblock %}
+{% block content %}
+<div class="card" style="max-width:440px;margin:24px auto">
+<h1>Ссылка не работает</h1>
+<p>Она устарела или уже использована. Запросите новую.</p>
+<a class="btn" href="{% url 'forgot_password' %}">Запросить заново</a>
+</div>
+{% endblock %}

@@ -31,27 +31,31 @@ with sync_playwright() as p:
     page.on("request", lambda r: external.append(r.url) if not r.url.startswith(BASE) else None)
     page.on("response", lambda r: problems.append(f"HTTP {r.status} {r.url}") if r.status >= 500 else None)
 
-    # 1. Родитель создаёт ребёнка и делает устройство семейным
+    # 1. Родитель создаёт ребёнка с PIN
     page.goto(f"{BASE}/parent/login/")
     page.fill("input[name=username]", "roman"); page.fill("input[name=password]", "ChildPass123!")
     page.click("button.btn"); page.wait_for_url("**/parent/**")
     page.click("text=+ Ребёнок")
     page.fill("input[name=display_name]", NAME); page.fill("input[name=login]", LOGIN)
     page.select_option("select[name=avatar_code]", "owl")
-    page.fill("input[name=picture_password]", "moon,fish,star,bike")
+    page.fill("input[name=pin]", "1234")
     page.click("button:has-text('Создать')"); page.wait_for_url("**/parent/")
     assert "создан" in page.content(), "child not created"
-    page.click("text=Сделать это устройство семейным")
     page.click("text=Выход")
-    log("1 ok: parent created child + trusted device")
+    log("1 ok: parent created child")
 
-    # 2. Ребёнок входит нажатием аватарки на доверенном устройстве (без картинного пароля)
+    # 2. Ребёнок входит: аватарка + PIN 1234
     page.goto(f"{BASE}/start/")
     page.click(f"text={NAME}")
+    page.wait_for_selector("#pinform")
+    page.click("[data-digit='1']")
+    page.click("[data-digit='2']")
+    page.click("[data-digit='3']")
+    page.click("[data-digit='4']")
     page.wait_for_url("**/home/")
     assert "познакомимся" in page.content()
     page.screenshot(path=str(OUT / "10_first_login_diagnostic_home.png"), full_page=True)
-    log("2 ok: avatar tap login, diagnostic offered")
+    log("2 ok: avatar + PIN login, diagnostic offered")
 
     # 3. Проходим всё подряд: диагностика + миссия
     page.click("button:has-text('миссию')")

@@ -1,0 +1,10 @@
+<div id="topic-list" class="topic-list" hx-target="this" hx-swap="outerHTML show:window:top">
+<section class="tiles">
+{% for t, open in topics %}
+  {% if open %}<a class="tile" href="{% url 'ai_teach' t.skill.id %}"><span class="ico{% if t.skill.topic.unit.subject.code == 'en' %} coral{% endif %}">{% if t.skill.topic.unit.subject.code == "en" %}{% include "partials/icon.html" with n="lang" %}{% else %}{% include "partials/icon.html" with n="book" %}{% endif %}</span><span class="meta"><span class="t">{{ t.skill.title }}</span><small class="muted">{{ t.skill.topic.unit.subject.title }}</small></span><span class="go" aria-hidden="true">{% include "partials/icon.html" with n="arrow-right" %}</span></a>
+  {% else %}<span class="tile disabled" aria-disabled="true"><span class="ico gray">{% include "partials/icon.html" with n="lock" %}</span><span class="meta"><span class="t">{{ t.skill.title }}</span><small class="muted">Сначала освой эту тему</small></span></span>{% endif %}
+{% empty %}<p class="muted">Темы скоро появятся.</p>
+{% endfor %}
+</section>
+{% include "partials/pager.html" %}
+</div>

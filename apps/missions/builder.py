@@ -26,20 +26,23 @@ def _skills_for(child, subject_code: str):
 
 
 def current_skill(child, subject_code: str):
-    """Следующий незакрытый навык с учётом prerequisites и диагностики."""
+    """Следующий незакрытый навык с учётом prerequisites, диагностики и знакомых тем."""
+    from apps.learning.known import known_skill_ids, prereq_status
+
     skills = _skills_for(child, subject_code)
     masteries = {m.skill_id: m for m in SkillMastery.objects.filter(child=child, skill__in=skills)}
+    known = known_skill_ids(child)
     for sk in skills:
         m = masteries.get(sk.id)
         status = m.status if m else "not_started"
-        if status == "mastered" or (m and m.lessons_done and sk.worked_example.get("textbook")):
+        if status == "mastered" or sk.id in known or (m and m.lessons_done and sk.worked_example.get("textbook")):
             continue
         # prerequisites
         prereqs = list(sk.prerequisites.all())
         ok = True
         for p in prereqs:
             pm = masteries.get(p.id)
-            if not mastery_mod.is_unlocked([(pm.status if pm else "not_started")]):
+            if not mastery_mod.is_unlocked([prereq_status(pm, p.id in known)]):
                 ok = False
                 break
         if not ok:
@@ -182,9 +185,17 @@ def build_regular(child, mission: DailyMission, today: dt.date, order: int = 0) 
     # 3. Назначенный родителем навык
     assigned = AssignedSkill.objects.filter(child=child, date=today, used=False, skill__status="published").select_related("skill").first()
     lesson_skill = assigned.skill if assigned else None
-    # приоритет предметов по дню недели: Пн/Пт/Вс — math, Вт/Чт — русский (D-204), Ср/Сб — белорусский (D-805); en — урок слов отдельно
+    if lesson_skill is not None:
+        from apps.learning.known import is_known
+        if is_known(child, lesson_skill):
+            assigned.used = True
+            assigned.save(update_fields=["used"])
+            assigned = None
+            lesson_skill = None
+    # приоритет предметов по дню недели (D-204, D-805, D-900): Пн/Пт — math, Вт/Чт — русский,
+    # Ср/Сб — белорусский, Вс — «Человек и мир»; en — урок слов отдельно. Нет контента — математика.
     if lesson_skill is None:
-        primary = {1: "ru", 3: "ru", 2: "by", 5: "by"}.get(today.weekday(), "math")
+        primary = {1: "ru", 3: "ru", 2: "by", 5: "by", 6: "cim"}.get(today.weekday(), "math")
         lesson_skill = current_skill(child, primary) or current_skill(child, "math")
     if lesson_skill:
         Block.objects.create(

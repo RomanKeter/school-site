@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+  {% if locked %}{% include "partials/mascot.html" with state="hello" say="Слишком много попыток. Подожди 5 минут и попробуй снова." %}
+  {% elif retry %}{% include "partials/mascot.html" with state="hello" say="Попробуй ещё раз — этот код не подошёл." %}
+  {% else %}{% include "partials/mascot.html" with state="hello" say="Привет, "|add:child.display_name|add:"! Введи свой код из 4 цифр" %}{% endif %}
+  {% if not locked %}<form method="post" id="pinform" class="center">{% csrf_token %}
+    <input type="password" name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" class="pin-hidden" aria-label="Код из 4 цифр">
+    <div class="pwdots {% if retry %}wobble{% endif %}" aria-live="polite"><span>○</span><span>○</span><span>○</span><span>○</span></div>
+    <div class="pwgrid pingrid">
+      {% for d in "123456789" %}<button type="button" data-digit="{{ d }}" aria-label="{{ d }}">{{ d }}</button>{% endfor %}
+      <button type="button" class="btn-erase" data-erase aria-label="Стереть">{% include "partials/icon.html" with n="erase" %}</button>
+      <button type="button" data-digit="0" aria-label="0">0</button>
+    </div>
+    <noscript><p><button class="btn">Войти</button></p></noscript>
+  </form>{% endif %}
+  <p class="center"><a class="btn secondary small" href="{% url 'child_start' %}">Назад</a></p>
+{% endblock %}

@@ -13,6 +13,7 @@ from apps.learning.models import Block
 from apps.missions.builder import ensure_mission
 from apps.srs.models import ReviewItem
 
+from .conftest import map_pages_html
 from .test_integration import login_child
 
 BASE = Path(__file__).resolve().parent.parent / "content_samples"
@@ -80,7 +81,7 @@ def test_ru_map_and_home_tile(client, family, ru):
     login_child(client, child)
     r = client.get(reverse("map", args=["ru"]))
     assert r.status_code == 200
-    assert "Безударные гласные" in r.content.decode()
+    assert "Безударные гласные" in map_pages_html(client, "ru")
     assert reverse("map", args=["ru"]) in client.get(reverse("home")).content.decode()
 
 
@@ -105,10 +106,8 @@ def test_ru_wrong_answer_full_word_explain_and_review_tomorrow(client, family, r
     b = Block.objects.create(child=child, kind="lesson", title="t", skill=ex.skill, subject_code="ru",
                              queue=[{"t": "ex", "id": ex.id}])
     url = reverse("check_exercise", args=[b.id, ex.id])
-    html = ""
-    for n in (1, 2, 3):
-        html = client.post(url, {"answer": json.dumps({"id": "а"}), "attempt_no": n, "hints_used": 0,
-                                 "duration_ms": 4000}).content.decode()
+    html = client.post(url, {"answer": json.dumps({"id": "а"}), "attempt_no": 1, "hints_used": 0,
+                             "duration_ms": 4000}).content.decode()
     assert "вода" in html and "во́ды" in html and "Повторим завтра" in html
     item = ReviewItem.objects.get(child=child, skill=ex.skill)
     assert item.due_date <= timezone.localdate() + dt.timedelta(days=1)
@@ -122,7 +121,11 @@ def test_ru_correct_punctuation_shows_rule(client, family, ru):
     html = client.post(reverse("check_exercise", args=[b.id, ex.id]),
                        {"answer": json.dumps({"commas": [1, 2]}), "attempt_no": 1, "hints_used": 0,
                         "duration_ms": 4000}).content.decode()
-    assert 'class="fb ok"' in html and "fb-explain" in html
+    # верный ответ: только похвала, без правила и кнопок «Понятнее»/«Подробнее»/«Дальше»
+    assert 'class="fb ok"' in html and 'data-auto="1000"' in html
+    assert "fb-explain" not in html
+    assert "Понятнее" not in html and "Подробнее" not in html
+    assert 'class="btn next"' not in html
 
 
 def test_parent_dashboard_lists_russian(client, family, ru):
@@ -159,10 +162,8 @@ def test_morphemes_flow_shows_parsed_word(client, family, ru):
     ex = Exercise.objects.get(external_key="ru.rp.mo.ex12")  # подоконник
     b = Block.objects.create(child=child, kind="free", title="t", skill=ex.skill, queue=[{"t": "ex", "id": ex.id}])
     url = reverse("check_exercise", args=[b.id, ex.id])
-    html = ""
-    for n in (1, 2, 3):
-        html = client.post(url, {"answer": json.dumps({"labels": "kkkkkkkkkk", "zero": False}), "attempt_no": n,
-                                 "hints_used": 0, "duration_ms": 4000}).content.decode()
+    html = client.post(url, {"answer": json.dumps({"labels": "kkkkkkkkkk", "zero": False}), "attempt_no": 1,
+                             "hints_used": 0, "duration_ms": 4000}).content.decode()
     assert "под-окон-ник-□" in html and "приставка под" in html
 
 
@@ -186,6 +187,6 @@ def test_rule_keeper_badge_after_ten_ru_skills(family, ru):
 def test_ru_map_groups_by_units(client, family, ru):
     _, child = family
     login_child(client, child)
-    html = client.get(reverse("map", args=["ru"])).content.decode()
+    html = map_pages_html(client, "ru")
     for title in ("Повторение: состав слова и орфограммы", "Фонетика, графика, орфоэпия", "Лексика", "Диктанты"):
         assert f'<h2 class="sea-unit">{title}</h2>' in html

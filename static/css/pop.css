@@ -1,0 +1,33 @@
+/* Нажатие кнопок: пружинка и лёгкая рябь. Звук — в pop.js. */
+.pop-rel{position:relative}
+.pop-press{
+  animation:pop-squish .38s cubic-bezier(.22,1.4,.36,1);
+  -webkit-tap-highlight-color:transparent;
+}
+@keyframes pop-squish{
+  0%{transform:scale(1)}
+  28%{transform:scale(.94)}
+  58%{transform:scale(1.035)}
+  76%{transform:scale(.985)}
+  100%{transform:scale(1)}
+}
+.pop-ripple{
+  position:absolute;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  margin:0;
+  padding:0;
+  border:0;
+  background:radial-gradient(circle,rgba(76,106,133,.28) 0%,rgba(76,106,133,0) 70%);
+  pointer-events:none;
+  z-index:1;
+  animation:pop-ripple .42s ease-out forwards;
+}
+@keyframes pop-ripple{
+  0%{transform:translate(-50%,-50%) scale(.2);opacity:.35}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .pop-press,.pop-ripple{animation:none!important}
+}

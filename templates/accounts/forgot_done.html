@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block bodyclass %}parent{% endblock %}
+{% block content %}
+<div class="card" style="max-width:440px;margin:24px auto">
+<h1>Проверьте почту</h1>
+<p>{{ msg }}</p>
+<p class="muted">Письмо может идти несколько минут. Загляните и в папку «Спам».</p>
+<a class="btn" href="{% url 'parent_login' %}">Ко входу</a>
+</div>
+{% endblock %}

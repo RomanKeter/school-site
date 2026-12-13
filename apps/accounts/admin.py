@@ -20,6 +20,7 @@ class SettingsInline(admin.StackedInline):
 
 @admin.register(ChildProfile)
 class ChildAdmin(admin.ModelAdmin):
-    list_display = ("display_name", "family", "grade", "avatar_code")
-    exclude = ("picture_password_hash",)
+    list_display = ("display_name", "user", "email", "phone", "family", "grade", "avatar_code")
+    search_fields = ("display_name", "user__username", "email", "phone")
+    exclude = ("picture_password_hash", "pin_hash",)
     inlines = [SettingsInline]

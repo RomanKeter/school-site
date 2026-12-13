@@ -7,6 +7,7 @@ from django.urls import reverse
 
 from apps.content.models import Exercise, Skill
 
+from .conftest import map_pages_html
 from .test_integration import login_child
 
 BASE = Path(__file__).resolve().parent.parent / "content_samples"
@@ -26,10 +27,11 @@ def _cim_exercises():
 
 def test_cim_content_volume_and_shape(cim):
     exs = _cim_exercises()
-    assert exs.count() == 110  # 2 юнита, 4 темы, 10 навыков
+    # D-900 + доп. тренировка: 36 навыков, не меньше 20 заданий в каждом (720)
+    assert exs.count() == 720
     skills = Skill.objects.filter(topic__unit__subject__code="cim")
-    assert skills.count() == 10
-    assert Skill.objects.filter(topic__unit__subject__code="cim", exercises__isnull=False).distinct().count() == 10
+    assert skills.count() == 36
+    assert Skill.objects.filter(topic__unit__subject__code="cim", exercises__isnull=False).distinct().count() == 36
     for s in skills:
         assert s.rule_card and (s.worked_example or {}).get("steps"), s.external_key
     types = set(exs.values_list("type", flat=True))
@@ -59,6 +61,8 @@ def test_cim_map_and_home_tile(client, family, cim):
     login_child(client, child)
     r = client.get(reverse("map", args=["cim"]))
     assert r.status_code == 200
-    body = r.content.decode()
+    body = map_pages_html(client, "cim")
     assert "Природа родного края" in body and "Здоровье и безопасность" in body
+    for title in ("Введение. Мир вокруг нас", "Земля и Вселенная", "Как люди открывали Землю", "Природа Земли"):
+        assert title in body, title
     assert reverse("map", args=["cim"]) in client.get(reverse("home")).content.decode()

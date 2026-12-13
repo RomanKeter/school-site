@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_GET
 
-from apps.accounts.utils import parent_required
+from apps.accounts.utils import family_child_or_404, parent_required
 
 from .models import WeeklyReport
 from .senders import FakeSender, get_sender
@@ -21,7 +21,10 @@ def _settings_redirect(child, preview=None):
 @require_http_methods(["POST"])
 def telegram_settings(request):
     parent = request.parent
-    child = get_object_or_404(parent.family.children, pk=request.POST.get("child") or request.GET.get("child") or parent.family.children.first().pk)
+    first = parent.family.children.first()
+    if first is None and not (request.POST.get("child") or request.GET.get("child")):
+        return redirect("add_child")
+    child = family_child_or_404(parent.family, request.POST.get("child") or request.GET.get("child") or first.pk)
     raw = (request.POST.get("telegram_chat_id") or "").strip()
     if raw and not _ok_chat_id(raw):
         messages.error(request, "Chat id — только цифры, для группы можно с минусом в начале.")

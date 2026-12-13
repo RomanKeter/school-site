@@ -3,7 +3,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from apps.accounts.utils import child_required, local_today, parent_required
+from apps.accounts.utils import child_required, family_child_or_404, local_today, parent_required
 from apps.content.models import Exercise, Skill
 from apps.learning import player
 from apps.learning.models import Block
@@ -51,7 +51,27 @@ def teach_list(request):
     child = request.child
     if not limits.settings_for(child).teach_enabled:
         raise Http404
-    return render(request, "ai/teach_list.html", {"topics": feynman.topics_for(child)})
+    from django.urls import reverse
+
+    from apps.learning.paging import is_htmx, page_for_index, paginate, requested_page
+
+    topics = list(feynman.topics_for(child))
+    default_page = 1
+    for i, (_t, open_) in enumerate(topics):
+        if open_:
+            default_page = page_for_index(i)
+            break
+    paging = paginate(topics, requested_page(request, default_page))
+    ctx = {
+        "topics": paging["items"],
+        "list_url": reverse("ai_teach_list"),
+        **{k: paging[k] for k in (
+            "page", "pages", "has_prev", "has_next", "prev_page", "next_page", "show_pager",
+        )},
+    }
+    if is_htmx(request):
+        return render(request, "ai/_teach_topics.html", ctx)
+    return render(request, "ai/teach_list.html", ctx)
 
 
 @child_required
@@ -84,7 +104,10 @@ def teach(request, skill_id):
 def parent_ai(request):
     parent = request.parent
     children = parent.family.children.all()
-    child = get_object_or_404(children, pk=request.GET.get("child") or children.first().pk)
+    first = children.first()
+    if first is None and not (request.GET.get("child")):
+        return redirect("add_child")
+    child = family_child_or_404(parent.family, request.GET.get("child") or first.pk)
     s, _ = AISettings.objects.get_or_create(child=child)
     if request.method == "POST":
         s.enabled = request.POST.get("enabled") == "1"

@@ -45,3 +45,4 @@ class Streak(models.Model):
     last_counted_date = models.DateField(null=True, blank=True)
     freezes_available = models.PositiveSmallIntegerField(default=1)
     freezes_week = models.PositiveSmallIntegerField(default=0)  # номер недели ISO, когда начислили
+    welcome_date = models.DateField("день возвращения", null=True, blank=True)

@@ -30,7 +30,7 @@ def set_trusted_device(response, family):
         max_age=settings.TRUSTED_DEVICE_DAYS * 24 * 3600,
         httponly=True,
         samesite="Lax",
-        secure=not settings.DEBUG,
+        secure=getattr(settings, "USE_HTTPS", not settings.DEBUG),
     )
     return response
 
@@ -86,3 +86,49 @@ def parent_required(view):
         return view(request, *args, **kwargs)
 
     return wrapper
+
+
+def trusted_family(request):
+    """Семья, чьё «семейное устройство» — этот телефон/браузер (подписанная cookie)."""
+    from .models import Family
+
+    fid = trusted_family_id(request)
+    if not fid:
+        return None
+    return Family.objects.filter(pk=fid).first()
+
+
+def family_child_or_404(family, raw):
+    """Ребёнок семьи по id из запроса; чужой id или мусор («abc») — 404, а не 500."""
+    from django.shortcuts import get_object_or_404
+
+    try:
+        pk = int(raw)
+    except (TypeError, ValueError):
+        raise Http404
+    return get_object_or_404(family.children, pk=pk)
+
+
+HIDDEN_COOKIE = "masya_hidden"
+_HIDDEN_SALT = "hidden-children"
+
+
+def hidden_child_ids(request):
+    """Дети, которых родитель убрал с ЭТОГО устройства (подписанная cookie)."""
+    raw = request.COOKIES.get(HIDDEN_COOKIE)
+    if not raw:
+        return set()
+    try:
+        return set(int(x) for x in signing.loads(raw, salt=_HIDDEN_SALT, max_age=400 * 24 * 3600))
+    except (signing.BadSignature, ValueError, TypeError):
+        return set()
+
+
+def hide_child_on_device(request, response, child_id):
+    ids = hidden_child_ids(request) | {int(child_id)}
+    response.set_cookie(
+        HIDDEN_COOKIE, signing.dumps(sorted(ids), salt=_HIDDEN_SALT),
+        max_age=400 * 24 * 3600, httponly=True, samesite="Lax",
+        secure=getattr(settings, "USE_HTTPS", not settings.DEBUG),
+    )
+    return response

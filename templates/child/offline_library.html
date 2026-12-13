@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Все уроки без интернета — Учимся с Масей{% endblock %}
+{% block bodyclass %}offline-lib-page{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/offline-library.css' %}?v=5">
+<section class="lib card" id="lib" data-lib-version="{{ lib_version }}" data-child-id="{{ current_child.pk }}">
+  <div class="lib-head">
+    <h1 class="lib-title">Все уроки без интернета</h1>
+    <p class="lib-status muted" id="lib-status">Проверяю, что уже скачано…</p>
+    <div class="lib-bar" id="lib-bar" hidden><span></span></div>
+    <div class="lib-actions">
+      <button type="button" class="btn" id="lib-download" data-lib-download>Скачать все уроки</button>
+      <a class="btn secondary small" href="#/" id="lib-to-list">К списку тем</a>
+    </div>
+    <p class="lib-queue muted" id="lib-queue" hidden></p>
+  </div>
+</section>
+<div id="lib-view" class="lib-view" aria-live="polite"></div>
+<script src="{% static 'js/offline-library.js' %}?v=5" defer></script>
+{% endblock %}

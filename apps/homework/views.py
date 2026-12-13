@@ -5,6 +5,8 @@ from django.views.decorators.http import require_POST
 from apps.accounts.utils import child_required, local_today, parent_required
 from apps.learning.views import _gate
 
+from apps.content.models import Subject
+
 from . import services
 from .models import ContentRequest, HomeworkRequest
 
@@ -16,7 +18,8 @@ def homework(request):
     if gated:
         return gated
     child = request.child
-    ctx = {"subject": request.POST.get("subject", ""), "text": "", "req": None, "msg": "", "max_chars": services.MAX_CHARS}
+    subjects = list(Subject.objects.order_by("order", "id"))
+    ctx = {"subject": request.POST.get("subject", ""), "text": "", "req": None, "msg": "", "max_chars": services.MAX_CHARS, "subjects": subjects}
     if request.method == "POST":
         req, msg = services.submit(child, request.POST.get("text", ""), request.POST.get("subject"))
         ctx.update(text=request.POST.get("text", "")[:services.MAX_CHARS], req=req, msg=msg)

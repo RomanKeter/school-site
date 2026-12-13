@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Регистрация — Учимся с Масей{% endblock %}
+{% block content %}
+{% include "partials/mascot.html" with state="party" size="big" say="Давай знакомиться! Придумай логин и пароль — почта не нужна." %}
+<div class="card auth-card">
+  <h1>Регистрация</h1>
+  <form method="post" class="form auth-form" novalidate>{% csrf_token %}
+    {% if form.non_field_errors %}<p class="auth-err" role="alert">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</p>{% endif %}
+    {% for f in form %}{% if f.name == "avatar_code" %}
+    <fieldset class="auth-avas"><legend>Выбери аватар (можно потом поменять или поставить своё фото)</legend>
+      {% for code, emoji, name in avatars %}<label class="auth-ava"><input type="radio" name="avatar_code" value="{{ code }}"{% if picked == code %} checked{% endif %}><img src="{% get_static_prefix %}img/avatars/{{ code }}.svg" alt="{{ name }}" title="{{ name }}"></label>{% endfor %}
+    </fieldset>
+    {% elif f.is_hidden %}<div style="position:absolute;left:-9999px" aria-hidden="true">{{ f }}</div>
+    {% else %}
+    <label>{{ f.label }}{{ f }}</label>
+    {% if f.name == "login" %}<small class="muted auth-small">Латинские буквы, цифры и . _ - , начинается с буквы. С ним ты будешь входить на любом устройстве.</small>{% endif %}
+    {% for e in f.errors %}<span class="auth-err" role="alert">{{ e }}</span>{% endfor %}
+    {% endif %}{% endfor %}
+    <button class="btn auth-wide">Создать аккаунт</button>
+  </form>
+  <p class="muted auth-small">Почту или телефон можно привязать потом в личном кабинете — тогда по ним тоже можно будет входить.</p>
+  <p><a href="{% url 'child_start' %}">← У меня уже есть аккаунт</a></p>
+</div>
+{% endblock %}

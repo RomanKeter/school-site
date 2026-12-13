@@ -1,0 +1,83 @@
+/* «Все уроки без интернета» (D-710). Отдельный файл, чтобы не пересекаться с правками app.css. */
+.lib-head{display:flex;flex-direction:column;gap:12px}
+.lib-title{margin:0;font-size:28px}
+.lib-status{margin:0}
+.lib-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.lib-bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.lib-bar>span{display:block;height:100%;width:0;background:var(--subj,#4C6A85);transition:width .2s}
+.lib-queue{margin:0;font-weight:700}
+.lib-tiles .tile{min-height:88px}
+.lib-unit summary{cursor:pointer;font-size:21px;padding:4px 0}
+.lib-topic h4{margin:16px 0 8px;font-size:19px}
+.lib-skills{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lib-skill{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);text-decoration:none;font-weight:700}
+.lib-skill.done{border-color:var(--ok,#5E7A52);background:var(--ok-bg,#EEF5E9)}
+.lib-back{font-weight:700;text-decoration:none;color:var(--subj,#4C6A85)}
+.lib-theory h2{margin:6px 0 12px}
+.lib-rule{background:#F8FAFC;border:1.5px solid #DCE6F0;border-radius:14px;padding:14px 16px;font-size:20px;line-height:1.5}
+.lib-steps li{margin:6px 0;line-height:1.45}
+.lib-hook{font-size:20px;font-weight:700}
+.lib-start{justify-content:center}
+.lib-exhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.lib-dots{margin-bottom:16px}
+.lib-task.is-correct{box-shadow:0 0 0 3px var(--ok,#5E7A52)}
+.lib-ok{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--ok-bg,#EEF5E9);color:var(--lime-d,#3E5A33);font-weight:800;font-size:22px;text-align:center}
+.lib-bad{margin-top:16px;padding:14px 16px;border-radius:14px;background:#FCEDEA;color:#9A3B2E;font-weight:800;font-size:20px;text-align:center}
+.lib-wrong-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.lib-wrong-actions .btn{min-width:0;width:100%;padding:0 10px}
+.lib-why{margin-top:12px;padding:14px 16px;border-radius:14px;background:#F8FAFC;border:1.5px solid #DCE6F0;line-height:1.5;white-space:normal}
+.lib-hint{margin:10px 0;padding:10px 14px;border-radius:12px;background:#FFF7E3}
+.lib-actions-row{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+.lib-frac{flex-direction:column;gap:6px}
+.lib-frac .line{display:block;width:120px;height:4px;background:var(--text,#2B2B33);border-radius:2px}
+.lib-frac .bigin{width:120px}
+.lib-cat{display:flex;flex-direction:column;gap:10px}
+.lib-cat-row{display:flex;flex-direction:column;gap:6px;padding:10px;border:1.5px solid var(--line);border-radius:14px}
+.lib-cat-text{font-weight:700;font-size:20px}
+.lib-cat-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.lib-cat-btns .opt{min-height:52px;font-size:17px}
+.opt.paired{border-color:var(--subj,#4C6A85);background:var(--subj-bg,#E6EFFD)}
+.opt.paired::after{content:" · " attr(data-pair-mark);font-size:.8em;color:var(--muted)}
+.built{min-height:48px;font-size:28px;font-weight:800;letter-spacing:.05em}
+.lib-order .chip{display:inline-block;margin:2px;padding:4px 10px;border-radius:10px;background:var(--subj-bg,#E6EFFD);font-size:20px;letter-spacing:0}
+.gapbtn.on{background:var(--subj,#4C6A85);color:#fff}
+.lib-done h2{margin-top:0}
+.lib-done .actions{display:flex;flex-direction:column;align-items:center;gap:12px}
+textarea.bigin{width:100%;font-size:22px;text-align:left;padding:10px}
+@media (max-width:600px){
+  .lib-title{font-size:23px}
+  .lib .btn,.lib-start .btn,.lib-done .btn{min-width:0;width:100%}
+  .lib-wrong-actions{grid-template-columns:1fr}
+  .lib-actions-row .btn{flex:1;min-width:0}
+}
+/* Компактный список тем: строка на тему, по 12 на страницу */
+.lib-subj-head{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.lib-subj-head .lib-back{font-size:24px;padding:4px 10px}
+.lib-subj-title{margin:0;font-size:22px;line-height:1.2}
+.lib-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lib-row-topic{margin:10px 2px 2px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted,#6B6F7A);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-row-topic:first-child{margin-top:0}
+.lib-skill.lib-row{min-height:48px;padding:8px 12px;border-width:1.5px;border-radius:12px;font-size:16px}
+.lib-row-t{flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.25}
+.lib-row-n{flex:0 0 auto;font-weight:800;color:var(--muted,#6B6F7A)}
+.lib-row.done .lib-row-n{color:var(--ok,#5E7A52)}
+.lib-pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0 4px}
+.lib-pager .btn{min-width:0}
+.lib-pager > :last-child{justify-self:end}
+/* Знакомые темы («Знаю, пропустить») — бирюзовая отметка, отличается от «освоено» */
+.lib-row.known{border-color:#2A8F84;background:#F2FAF8}
+.lib-row-known{flex:none;padding:2px 8px;border-radius:999px;background:#E6F3F1;color:#1F6F68;font-weight:800;font-size:12px}
+.lib-know{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.lib-know p{margin:0}
+.lib-know-on{color:#1F6F68;font-weight:800}
+.lib-know-until{appearance:none;border:0;background:none;color:var(--subj,#4C6A85);font:800 14px/1.2 inherit;text-decoration:underline;cursor:pointer;padding:4px}
+/* Персонажи в офлайн-уроках и приложении */
+.lib-hero{margin-bottom:16px}
+.lib-hero .hero-topic{font-weight:800;font-size:18px;margin:12px 0 4px;line-height:1.25}
+.lib-hero .fenya.greet{margin-top:14px}
+#lib-view > .mascot.small,.lib-why .mascot.small,.lib-praise .mascot.small{margin:8px 0 12px}
+.mascot.small .bubble{font-size:16px;padding:10px 14px}
+.lib-praise .mascot.small .bubble{font-weight:800;color:#2E7D46}
+.lib-done .mascot.big{justify-content:center;flex-direction:column}
+.lib-done .fenya.full{justify-content:center;margin:8px 0}
+.fb-fenya,.lib-task + * .fenya.small{margin:8px 0}

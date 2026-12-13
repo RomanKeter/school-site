@@ -1,0 +1,17 @@
+{% if show_pager %}
+<nav class="pager" aria-label="Страницы списка">
+  {% if has_prev %}
+  <a class="btn pager-btn pager-prev" href="{{ list_url }}?page={{ prev_page }}{% if pager_extra %}&{{ pager_extra }}{% endif %}"
+     hx-get="{{ list_url }}?page={{ prev_page }}{% if pager_extra %}&{{ pager_extra }}{% endif %}" hx-push-url="true">Назад</a>
+  {% else %}
+  <span class="btn pager-btn pager-prev is-off" aria-disabled="true">Назад</span>
+  {% endif %}
+  <span class="pager-ind" aria-live="polite">{{ page }} из {{ pages }}</span>
+  {% if has_next %}
+  <a class="btn pager-btn pager-next" href="{{ list_url }}?page={{ next_page }}{% if pager_extra %}&{{ pager_extra }}{% endif %}"
+     hx-get="{{ list_url }}?page={{ next_page }}{% if pager_extra %}&{{ pager_extra }}{% endif %}" hx-push-url="true">Дальше</a>
+  {% else %}
+  <span class="btn pager-btn pager-next is-off" aria-disabled="true">Дальше</span>
+  {% endif %}
+</nav>
+{% endif %}

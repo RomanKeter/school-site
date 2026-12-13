@@ -9,6 +9,7 @@ from apps.content.models import Exercise, Skill, Unit, VocabularyWord
 from apps.learning.checkers import check
 from apps.learning.models import Block
 
+from .conftest import map_pages_html
 from .test_integration import login_child
 
 BASE = Path(__file__).resolve().parent.parent / "content_samples"
@@ -134,7 +135,7 @@ def test_every_en_exercise_renders_and_hides_answer(client, family, content):
 def test_en_map_lists_units_and_home_tile(client, family, content):
     _, child = family
     login_child(client, child)
-    html = client.get(reverse("map", args=["en"])).content.decode()
+    html = map_pages_html(client, "en")
     assert "was / were" in html
     assert "should / shouldn’t" in html or "should / shouldn" in html
     assert "Future Simple" in html

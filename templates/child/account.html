@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Вход и безопасность{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/cabinet.css' %}?v=1">{% endblock %}
+{% block content %}
+<section class="cab">
+  {% if ok %}{% include "partials/mascot.html" with state="party" size="small" say=ok %}
+  {% else %}{% include "partials/mascot.html" with state="hello" size="small" say="Здесь можно привязать почту или телефон — и входить по ним на сайте вместо логина." %}{% endif %}
+  <h1>Вход и безопасность</h1>
+  {% if err.form %}<p class="auth-err" role="alert">{{ err.form }}</p>{% endif %}
+  <div class="card">
+    <div class="acc-row"><span>Логин: <b>{{ current_child.user.username }}</b></span><small class="muted">его поменять нельзя</small></div>
+  </div>
+
+  <h2>Почта</h2>
+  <div class="card">
+    {% if current_child.email %}
+    <div class="acc-row"><span>Привязана: <b>{{ current_child.email }}</b></span>
+      <form method="post">{% csrf_token %}<button class="btn secondary small" name="action" value="remove_email">Отвязать</button></form></div>
+    {% endif %}
+    <form method="post" class="acc-inline">{% csrf_token %}
+      <input type="email" name="email" value="{{ vals.email|default:'' }}" placeholder="{% if current_child.email %}новая почта{% else %}name@mail.ru{% endif %}" autocomplete="email" maxlength="254" required aria-label="Почта">
+      <button class="btn small" name="action" value="set_email">{% if current_child.email %}Изменить{% else %}Привязать{% endif %}</button>
+    </form>
+    {% if err.email %}<p class="auth-err" role="alert">{{ err.email }}</p>{% endif %}
+  </div>
+
+  <h2>Телефон</h2>
+  <div class="card">
+    {% if current_child.phone %}
+    <div class="acc-row"><span>Привязан: <b>{{ current_child.phone }}</b></span>
+      <form method="post">{% csrf_token %}<button class="btn secondary small" name="action" value="remove_phone">Отвязать</button></form></div>
+    {% endif %}
+    <form method="post" class="acc-inline">{% csrf_token %}
+      <input type="tel" name="phone" value="{{ vals.phone|default:'' }}" placeholder="+375 29 123-45-67" autocomplete="tel" maxlength="25" required aria-label="Телефон">
+      <button class="btn small" name="action" value="set_phone">{% if current_child.phone %}Изменить{% else %}Привязать{% endif %}</button>
+    </form>
+    {% if err.phone %}<p class="auth-err" role="alert">{{ err.phone }}</p>{% endif %}
+  </div>
+  <p class="muted auth-small">Почта и телефон нужны только для входа: на сайте и в приложении их можно писать вместо логина. Писем и SMS мы не присылаем.</p>
+
+  <h2>Сменить пароль</h2>
+  <form method="post" class="card auth-form">{% csrf_token %}
+    <label>Старый пароль (или прежний PIN)<input type="password" name="old" autocomplete="current-password" required></label>
+    <label>Новый пароль (не короче 4 символов)<input type="password" name="new1" autocomplete="new-password" required></label>
+    <label>Новый пароль ещё раз<input type="password" name="new2" autocomplete="new-password" required></label>
+    {% if err.password %}<p class="auth-err" role="alert">{{ err.password }}</p>{% endif %}
+    <button class="btn" name="action" value="password">Сменить пароль</button>
+  </form>
+  <p class="center"><a class="btn secondary small" href="{% url 'cabinet' %}">Назад в кабинет</a></p>
+</section>
+{% endblock %}
