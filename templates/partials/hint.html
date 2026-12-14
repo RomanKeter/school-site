@@ -1,2 +1,4 @@
 {% load learn %}<div class="hint hint-rich"{% if last %} data-last="1"{% endif %}>{% include "partials/mascot.html" with state="hint" size="small" %}
-<div class="lvl">Подсказка {{ level }} из {{ total }} · {{ phrase }}</div>{{ text|rich_text }}</div>
+<div class="lvl">Подсказка {{ level }}{% if not has_expanded %} из {{ total }}{% endif %} · {{ phrase }}</div>{{ text|rich_text|terms }}
+{% if has_expanded %}<button type="button" class="hint-more" hx-post="{% url 'hint' blk.id exercise.id %}" hx-target="#hint-panel" hx-swap="innerHTML">Развёрнутая подсказка <span class="hint-cost">−1 ⭐</span> →</button>{% endif %}
+</div>

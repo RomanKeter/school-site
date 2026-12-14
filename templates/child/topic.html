@@ -11,7 +11,7 @@
     <img src="{% get_static_prefix %}img/mastery/{{ status }}.svg" alt="" width="36" height="36">
     <span>{{ status_label }}</span>
   </p>
-  {% if skill.description %}<div class="topic-desc">{{ skill.description|rich_text }}</div>{% endif %}
+  {% if skill.description %}<div class="topic-desc">{{ skill.description|rich_text|terms }}</div>{% endif %}
   <div class="topic-actions">
     {% if not locked %}
     <form method="post" action="{% url 'practice_skill' skill.id %}">

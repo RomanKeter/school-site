@@ -183,6 +183,8 @@ def submit_answer(child, *, exercise=None, word=None, word_mode="", block: Block
         amount = 0
         if result.correct and attempt_no == 1 and hints_used == 0:
             amount = 2
+        elif result.correct and hints_used >= 3:
+            amount = 0  # ТЗ: развёрнутая (третья) подсказка снимает звёздочку из возможных
         elif result.correct:
             amount = 1
         else:

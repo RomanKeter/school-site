@@ -1,0 +1,10 @@
+{% load learn %}
+{# ТЗ: объяснение темы, первая стадия — коротко. Вторая стадия — «Объяснить подробнее ↓» справа внизу. #}
+<section class="xp xp-short" data-mode="short">
+  {% include "partials/mascot.html" with state="hint" size="small" %}
+  <div class="lvl">Объяснение · {{ skill.title }}</div>
+  {% if skill.description %}<div class="xp-short-say">{{ skill.description|rich_text|terms }}</div>{% endif %}
+  {% if skill.rule_card %}<div class="xp-book"><div class="lbl">Главное правило</div>{{ skill.rule_card|rich_text|terms }}</div>{% endif %}
+  {% include "partials/explain_buttons.html" with slot="-s" %}
+  <button type="button" class="btn secondary small xp-close" hx-get="{% url 'explain' skill.id 'close' %}" hx-target="#explain-panel" hx-swap="innerHTML">Свернуть</button>
+</section>

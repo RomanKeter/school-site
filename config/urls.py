@@ -22,6 +22,7 @@ urlpatterns = [
     path("", include("apps.content.urls")),
     path("", include("apps.ai.urls")),
     path("", include("apps.homework.urls")),
+    path("", include("apps.glossary.urls")),
 ]
 
 if settings.DEBUG:  # в проде /media/ отдаёт nginx (см. deploy/nginx.conf)

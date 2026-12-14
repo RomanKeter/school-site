@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load learn %}
+{% block title %}Ты уже решал(а){% endblock %}
+{% block bodyclass %}subj-{{ exercise.skill.topic.unit.subject.code }} has-back-fixed{% endblock %}
+{% block content %}
+<a class="back-fixed" href="{% if back %}{{ back }}{% else %}{% url 'home' %}{% endif %}" data-back-fixed aria-label="Вернуться к заданию">←</a>
+<article class="task card solved-card">
+  <p class="muted">📗 Уже решено тобой · {{ att.created_at|date:"j E" }} · тема «{{ exercise.skill.title }}»</p>
+  <div class="condition-box">{{ payload.prompt|rich_text }}</div>
+  {% if mine %}<p>Твой ответ: <b class="hl-good">{{ mine }}</b> ✅</p>{% elif correct %}<p>Ответ: <b class="hl-good">{{ correct }}</b> ✅</p>{% endif %}
+  {% if explain %}<div class="fb-explain">{{ explain|rich_text|terms }}</div>{% endif %}
+  {% if steps %}<ol class="steps-rich">{% for s in steps %}<li{% if forloop.last %} class="step-final"{% endif %}><span class="step-num">{{ forloop.counter }}</span><div>{{ s|rich_text|terms }}</div></li>{% endfor %}</ol>{% endif %}
+  {% include "partials/mascot.html" with state="hello" size="small" say="Видишь? Ты это уже умеешь. Возвращайся к заданию — там то же самое, только числа другие!" %}
+  {% if back %}<p><a class="btn" href="{{ back }}" data-back-fixed>← Вернуться к заданию</a></p>{% endif %}
+</article>
+{% endblock %}

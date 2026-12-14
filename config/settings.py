@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "apps.ai",
     "apps.homework",
     "apps.reports",
+    "apps.glossary",
 ]
 
 MIDDLEWARE = [

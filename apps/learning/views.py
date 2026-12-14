@@ -15,7 +15,7 @@ from apps.missions import builder as mission_builder
 from . import player, services
 from .feedback import phrase
 from .why import build_why
-from .models import Block, DiagnosticResult
+from .models import Attempt, Block, DiagnosticResult
 
 
 def _gate(request):
@@ -89,7 +89,8 @@ def play_block(request, block_id):
     return redirect("home")
 
 
-EXPLAIN_MODES = {"more": "partials/explain_more.html", "simpler": "partials/explain_simpler.html"}
+EXPLAIN_MODES = {"more": "partials/explain_more.html", "simpler": "partials/explain_simpler.html",
+                 "short": "partials/explain_short.html"}
 
 
 @child_required
@@ -103,7 +104,7 @@ def explain(request, skill_id, mode):
     if mode not in EXPLAIN_MODES:
         return HttpResponseBadRequest("bad mode")
     we = skill.worked_example or {}
-    data = we.get("deeper" if mode == "more" else "simpler") or {}
+    data = we.get({"more": "deeper", "simpler": "simpler"}.get(mode, "")) or {}
     return render(request, EXPLAIN_MODES[mode], {"skill": skill, "x": data, "hook": we.get("hook", "")})
 
 
@@ -191,14 +192,46 @@ def hint(request, block_id, exercise_id):
     child = request.child
     block = get_object_or_404(Block, pk=block_id, child=child)
     ex = get_object_or_404(Exercise, pk=exercise_id)
-    from apps.learning.hints import hint_for_level
-    level = int(request.POST.get("hints_used", 0)) + 1
+    from apps.learning.hints import expanded_hint, hint_for_level
+    try:
+        level = int(request.POST.get("hints_used", 0)) + 1
+    except ValueError:
+        level = 1
+    asked = level
     text, level, total, last = hint_for_level(ex, level)
+    if asked == 3:
+        # Третья подсказка — развёрнутая: открывается только кнопкой внутри второй.
+        return render(request, "partials/hint_expanded.html", {
+            "x": expanded_hint(child, ex), "phrase": phrase("hint"), "blk": block,
+        })
     return render(request, "partials/hint.html", {
         "text": text or "Подумай ещё раз — у тебя получится!",
         "level": level, "total": total,
-        "last": last,
-        "phrase": phrase("hint"),
+        # вторая подсказка закрывает основную кнопку: третья открывается изнутри неё
+        "last": last or (asked == 2 and level == 2),
+        "has_expanded": asked == 2 and level == 2,
+        "phrase": phrase("hint"), "blk": block, "exercise": ex,
+    })
+
+
+@child_required
+def solved_view(request, attempt_id):
+    """Уже решённое ребёнком задание (из развёрнутой подсказки). Стрелка слева сверху ведёт обратно."""
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    from .services import correct_answer_text
+    from .why import chosen_text
+
+    att = get_object_or_404(Attempt, pk=attempt_id, child=request.child, exercise__isnull=False)
+    ex = att.exercise
+    back = request.GET.get("back", "")
+    if not (back.startswith("/") and url_has_allowed_host_and_scheme(back, allowed_hosts={request.get_host()})):
+        back = ""
+    payload = ex.payload or {}
+    return render(request, "child/solved.html", {
+        "att": att, "exercise": ex, "payload": payload, "back": back,
+        "mine": chosen_text(ex, att.answer_given), "correct": correct_answer_text(exercise=ex),
+        "steps": payload.get("solution_steps") or [], "explain": payload.get("explain") or "",
     })
 
 

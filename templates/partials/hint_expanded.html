@@ -1,0 +1,19 @@
+{% load learn %}<div class="hint hint-rich hint-expanded" data-last="1">{% include "partials/mascot.html" with state="hint" size="small" %}
+<div class="lvl">Развёрнутая подсказка · −{{ x.cost }} ⭐ из возможных</div>
+{% if x.text %}<div>{{ x.text|rich_text|terms }}</div>{% endif %}
+{% if x.solved %}
+  <p class="hint-sub"><b>Ты уже решал(а) практически такое же!</b> Посмотри, как получилось тогда, и сделай так же — только со своими числами:</p>
+  <ul class="hint-links">{% for a in x.solved %}
+    <li><a href="{% url 'solved' a.id %}" data-solved-link>📗 {{ a.exercise.payload.prompt|plain_text|truncatechars:70 }}</a></li>
+  {% endfor %}</ul>
+{% elif x.steps %}
+  <p class="hint-sub"><b>Такое задание у тебя впервые.</b> Оно стоит на ступеньках, которые ты уже проходил(а) — вспомним их снизу вверх:</p>
+  <ol class="hint-ladder">{% for s in x.steps reversed %}
+    <li><a href="{% url 'topic_page' s.id %}" data-solved-link><b>{{ s.title }}</b></a>{% if s.rule_card %}<div class="muted">{{ s.rule_card|plain_text|truncatechars:160 }}</div>{% endif %}</li>
+  {% endfor %}
+    <li class="hint-ladder-now"><b>{{ x.skill.title }}</b> — это задание: используй то, что вспомнил(а) на ступеньках ниже.</li>
+  </ol>
+{% endif %}
+{% if x.skill.rule_card and not x.solved %}<details class="hint-rule"><summary>Правило темы</summary>{{ x.skill.rule_card|rich_text|terms }}</details>{% endif %}
+<p class="hint-sub muted">Слова с подчёркиванием можно нажать — откроется их объяснение. Стрелка слева вверху вернёт сюда.</p>
+</div>

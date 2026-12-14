@@ -197,3 +197,13 @@ def split_prompt(value):
     if m and _ACTION_START.match(m.group(1)) and len(m.group(1)) <= 140:
         return {"action": m.group(1).strip(), "condition": m.group(2).strip()}
     return {"action": "", "condition": text}
+
+
+@register.filter
+def terms(value):
+    """Ссылки терминов (ТЗ): слова из словарика в объяснениях и подсказках становятся неприметными ссылками."""
+    from apps.glossary.linking import link_terms
+
+    if value is None or value == "":
+        return ""
+    return mark_safe(link_terms(str(value)))

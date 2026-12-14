@@ -1,6 +1,6 @@
-{# D-904: две необязательные кнопки под объяснением. skill обязателен; target — куда вставлять. #}
+{# D-904 + ТЗ: «Понятнее» и вторая стадия объяснения — надпись «Объяснить подробнее ↓» справа внизу. #}
 <div class="xp-btns" role="group" aria-label="Объяснить по-другому">
-  <button type="button" class="btn secondary small xp-btn xp-btn-simpler" hx-get="{% url 'explain' skill.id 'simpler' %}" hx-target="#xp-{{ skill.id }}" hx-swap="innerHTML">💡 Понятнее</button>
-  <button type="button" class="btn secondary small xp-btn xp-btn-more" hx-get="{% url 'explain' skill.id 'more' %}" hx-target="#xp-{{ skill.id }}" hx-swap="innerHTML">📚 Подробнее</button>
+  {% if skill.worked_example.simpler %}<button type="button" class="btn secondary small xp-btn xp-btn-simpler" hx-get="{% url 'explain' skill.id 'simpler' %}" hx-target="#xp-{{ skill.id }}{{ slot }}" hx-swap="innerHTML">💡 Понятнее</button>{% endif %}
+  <button type="button" class="xp-more-link xp-btn-more" hx-get="{% url 'explain' skill.id 'more' %}" hx-target="#xp-{{ skill.id }}{{ slot }}" hx-swap="innerHTML">Объяснить подробнее <span aria-hidden="true">↓</span></button>
 </div>
-<div id="xp-{{ skill.id }}" class="xp-slot" aria-live="polite"></div>
+<div id="xp-{{ skill.id }}{{ slot }}" class="xp-slot" aria-live="polite"></div>

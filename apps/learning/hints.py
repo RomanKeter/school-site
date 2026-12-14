@@ -116,3 +116,58 @@ def hint_for_level(exercise, level: int) -> tuple[str, int, int, bool]:
     if level > total:
         return NO_MORE, total, total, True
     return ladder[level - 1], level, total, level >= total
+
+
+
+# ---------- Третья, развёрнутая подсказка (ТЗ) ----------
+# Открывается изнутри второй подсказки, не нумеруется и стоит звёздочку (см. services.submit_answer).
+# Опирается на уже решённые ребёнком похожие задания, а если их нет — на ступеньки ниже (до 4).
+EXPANDED_COST = 1
+LADDER_DEPTH = 4
+
+
+def similar_solved(child, exercise, limit: int = 3):
+    """Похожие задания, которые ребёнок уже решил сам верно: та же тема, последние сначала."""
+    from .models import Attempt
+
+    if child is None or exercise is None or not exercise.skill_id:
+        return []
+    out, seen = [], set()
+    qs = (Attempt.objects.filter(child=child, is_final=True, is_correct=True, exercise__skill_id=exercise.skill_id)
+          .exclude(exercise_id=exercise.id).select_related("exercise").order_by("-created_at")[:40])
+    for a in qs:
+        if a.exercise_id in seen:
+            continue
+        seen.add(a.exercise_id)
+        out.append(a)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def ladder_down(skill, depth: int = LADDER_DEPTH):
+    """Ступеньки обучения ниже текущей темы (предшествующие темы), не больше depth ступенек."""
+    if skill is None:
+        return []
+    steps, seen, frontier = [], {skill.id}, [skill]
+    for _ in range(depth):
+        nxt = []
+        for s in frontier:
+            for p in s.prerequisites.filter(status="published"):
+                if p.id not in seen:
+                    seen.add(p.id)
+                    nxt.append(p)
+        if not nxt:
+            break
+        steps.append(nxt[0])
+        frontier = nxt[:1]
+    return steps
+
+
+def expanded_hint(child, exercise) -> dict:
+    ladder = hint_ladder(exercise)
+    text = ladder[2] if len(ladder) >= 3 else ""
+    solved = similar_solved(child, exercise)
+    steps = [] if solved else ladder_down(getattr(exercise, "skill", None))
+    skill = getattr(exercise, "skill", None)
+    return {"text": text, "solved": solved, "steps": steps, "skill": skill, "cost": EXPANDED_COST}

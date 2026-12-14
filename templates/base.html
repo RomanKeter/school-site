@@ -6,6 +6,7 @@
 <title>{% block title %}Учимся с Масей{% endblock %}</title>
 <link rel="stylesheet" href="{% static 'css/app.css' %}?v=13">
 <link rel="stylesheet" href="{% static 'css/pop.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/terms.css' %}?v=1">
 <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#4C6A85">
@@ -13,6 +14,7 @@
 <script src="{% static 'js/htmx.min.js' %}" defer></script>
 <script src="{% static 'js/app.js' %}?v=5" defer></script>
 <script src="{% static 'js/pop.js' %}?v=1" defer></script>
+<script src="{% static 'js/terms.js' %}?v=1" defer></script>
 <script src="{% static 'js/pwa.js' %}?v=4" defer></script>
 </head>
 <body class="{% block bodyclass %}{% endblock %}" data-csrf="{{ csrf_token }}" {% if current_child %}data-sound-on="{% if current_child.sound_on %}1{% else %}0{% endif %}"{% endif %} hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'

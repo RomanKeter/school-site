@@ -134,7 +134,7 @@ def test_worked_screen_has_hook_and_buttons(client, family, all_content):
 
     html = render_to_string("child/worked.html", {"blk": B(), "skill": sk, "example": sk.worked_example})
     assert "kid-hook" in html and "Главное за 30 секунд" in html
-    assert "💡 Понятнее" in html and "📚 Подробнее" in html
+    assert "💡 Понятнее" in html and "Объяснить подробнее" in html
     assert "Мася: коротко" in html
 
 

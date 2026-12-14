@@ -122,11 +122,12 @@ def test_hint_button_one_at_a_time_and_level1_no_answer(client, family, content)
     assert "was" not in h1.lower()
     assert "был)" not in h1 and "был." not in h1
     h2 = client.post(url, {"hints_used": 1}).content.decode()
-    assert "Подсказка 2 из" in h2
+    assert "Подсказка 2" in h2
+    assert "Развёрнутая подсказка" in h2  # ТЗ: третья открывается изнутри второй
     assert "was" not in h2.lower()
     assert h2 != h1
     h3 = client.post(url, {"hints_used": 2}).content.decode()
-    assert "Подсказка 3 из" in h3
+    assert "Развёрнутая подсказка" in h3 and "Подсказка 3" not in h3  # третья не нумеруется
     assert 'data-last="1"' in h3
     h4 = client.post(url, {"hints_used": 3}).content.decode()
     assert "Больше подсказок нет" in h4

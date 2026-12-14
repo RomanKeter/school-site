@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Словарик терминов{% endblock %}
+{% block bodyclass %}subj-math{% if back %} has-back-fixed{% endif %}{% endblock %}
+{% block content %}
+{% if back %}<a class="back-fixed" href="{{ back }}" data-back-fixed aria-label="Назад к заданию">←</a>{% endif %}
+<section class="gl">
+  <div class="gl-head">
+    {% include "partials/mascot.html" with state="hint" size="small" %}
+    <div><h1>Словарик терминов</h1><p class="muted">Нажми на слово — Мася объяснит его по-простому.</p></div>
+  </div>
+  <form class="gl-search" method="get">
+    <input name="q" value="{{ q }}" placeholder="Найти слово: дробь, угол…" aria-label="Найти термин">
+    {% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
+    <button class="btn">Найти</button>
+  </form>
+  {% for letter, items in groups %}
+    <h2 class="gl-letter">{{ letter }}</h2>
+    <ul class="gl-list">{% for t in items %}
+      <li><a href="{% url 'term_detail' t.slug %}{% if back %}?back={{ back|urlencode }}{% endif %}"><span class="e" aria-hidden="true">{{ t.emoji|default:"📘" }}</span><span><b>{{ t.title|capfirst }}</b><small>{{ t.short|truncatechars:70 }}</small></span></a></li>
+    {% endfor %}</ul>
+  {% empty %}
+    <p class="muted">Такого слова пока нет в словарике.</p>
+  {% endfor %}
+</section>
+{% endblock %}

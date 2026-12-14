@@ -14,10 +14,10 @@
     <div class="lbl">Почему так</div>
     {% if why.chosen %}<p>Твой ответ: <b>{{ why.chosen }}</b>{% if why.distractor %} — {{ why.distractor }}{% endif %}</p>{% elif why.distractor %}<p>{{ why.distractor }}</p>{% endif %}
     {% if why.correct_answer %}<p>Правильно: <span class="hl-good">{{ why.correct_answer }}</span></p>{% endif %}
-    {% if why.explain %}<div class="fb-explain">{{ why.explain|rich_text }}</div>{% endif %}
-    {% if why.steps %}<ol class="steps-rich">{% for s in why.steps %}<li{% if forloop.last %} class="step-final"{% endif %}><span class="step-num">{{ forloop.counter }}</span><div>{{ s|rich_text }}</div></li>{% endfor %}</ol>{% endif %}
-    {% if why.hint %}<div class="fb-explain">{{ why.hint|rich_text }}</div>{% endif %}
-    {% if exercise.skill.worked_example.simpler %}{% include "partials/explain_buttons.html" with skill=exercise.skill %}{% endif %}
+    {% if why.explain %}<div class="fb-explain">{{ why.explain|rich_text|terms }}</div>{% endif %}
+    {% if why.steps %}<ol class="steps-rich">{% for s in why.steps %}<li{% if forloop.last %} class="step-final"{% endif %}><span class="step-num">{{ forloop.counter }}</span><div>{{ s|rich_text|terms }}</div></li>{% endfor %}</ol>{% endif %}
+    {% if why.hint %}<div class="fb-explain">{{ why.hint|rich_text|terms }}</div>{% endif %}
+    {% if exercise.skill %}{% include "partials/explain_buttons.html" with skill=exercise.skill %}{% endif %}
   </div>{% endif %}
   </div></div>
 {% else %}

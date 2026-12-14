@@ -1,0 +1,52 @@
+/* Ссылки терминов, стрелка «назад», словарик (ТЗ: ссылки неприметны — обычный текст с тонким подчёркиванием). */
+a.term-link{color:inherit;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--subj) 60%,transparent);text-underline-offset:3px;text-decoration-thickness:2px}
+a.term-link:hover,a.term-link:focus-visible{color:var(--subj);text-decoration-style:solid}
+.back-fixed{position:fixed;top:10px;left:10px;z-index:50;width:48px;height:48px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--subj);text-decoration:none;font-size:26px;font-weight:800;border:2px solid var(--line)}
+.back-fixed:active{transform:scale(.94)}
+.has-back-fixed .topbar{padding-left:68px}
+.gl{max-width:720px;margin:0 auto}
+.gl-head{display:flex;align-items:center;gap:14px}
+.gl-head .mascot.small img{width:72px;height:72px}
+.gl-search{display:flex;gap:8px;margin:12px 0 16px}
+.gl-search input{flex:1;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:18px}
+.gl-letter{font-size:18px;color:var(--muted);margin:16px 0 6px}
+.gl-list{display:grid;grid-template-columns:1fr;gap:8px;list-style:none;margin:0;padding:0}
+.gl-list a{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px 14px;text-decoration:none;color:var(--text)}
+.gl-list a b{display:block}
+.gl-list a span.e{font-size:26px;flex:none;width:36px;text-align:center}
+.gl-list a small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+@media (min-width:600px){.gl-list{grid-template-columns:1fr 1fr}}
+.gl-term h1{display:flex;align-items:center;gap:10px;text-transform:none}
+.gl-term h1 .e{font-size:40px}
+.gl-short{font-size:20px;font-weight:700;background:var(--subj-bg);border-radius:16px;padding:14px 16px}
+.gl-pic{margin:14px 0;background:#FBFAF7;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.gl-more{display:block;margin:14px 0 0 auto;width:max-content;max-width:100%;background:none;border:0;color:var(--subj);font:inherit;font-weight:800;cursor:pointer;padding:6px 0}
+.gl-more::after{content:" ↓";display:inline-block;transition:transform .2s}
+details[open]>summary.gl-more::after{transform:rotate(180deg)}
+details.gl-details>summary{list-style:none}
+details.gl-details>summary::-webkit-details-marker{display:none}
+.gl-detail{font-size:18px}
+.gl-ex{list-style:none;padding:0;margin:10px 0}
+.gl-ex li{background:var(--hint-bg);border-radius:12px;padding:8px 12px;margin-bottom:6px}
+.gl-ex li::before{content:"✏️ "}
+.gl-rel{display:flex;flex-wrap:wrap;gap:8px}
+/* Помощь в задании: «Объяснение» и «Подсказка» в одном поле; вторая стадия объяснения — надпись справа. */
+.help-field{display:flex;flex-wrap:wrap;gap:8px}
+.xp-more-link{display:block;margin:6px 0 0 auto;background:none;border:0;padding:8px 2px;color:var(--subj);font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.xp-more-link:hover{text-decoration-style:wavy}
+.xp-btns .xp-more-link{flex:1 1 100%;text-align:right}
+.xp-short{background:#F3F7FA;border-left:4px solid var(--subj);border-radius:10px;padding:12px 14px;margin:10px 0}
+.xp-short .mascot.small{float:right;margin-left:8px}
+.xp-short .lvl{font-weight:800;color:var(--subj);margin-bottom:6px}
+.xp-short-say{font-size:18px}
+.hint-more{display:block;margin:10px 0 0 auto;background:none;border:0;color:#9A6A12;font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.hint-cost{display:inline-block;background:#FFF1C9;border-radius:999px;padding:0 8px;font-size:14px;text-decoration:none}
+.hint-expanded{border-left-color:#C77D1A}
+.hint-sub{margin:10px 0 6px}
+.hint-links{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:6px}
+.hint-links a{display:block;background:#fff;border:2px solid #F0DDB0;border-radius:12px;padding:8px 12px;text-decoration:none;color:var(--text)}
+.hint-ladder{margin:0 0 8px;padding-left:22px}
+.hint-ladder li{margin-bottom:6px}
+.hint-ladder-now{color:#9A6A12}
+.hint-rule summary{cursor:pointer;font-weight:700;color:var(--subj)}
+.solved-card .mascot{margin-top:12px}
