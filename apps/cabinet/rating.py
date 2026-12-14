@@ -200,3 +200,15 @@ def redo_queue(child, skill, limit: int = 8) -> list[dict]:
         for i in Exercise.objects.filter(skill=skill, status="published").exclude(id__in=finals | set(ids)).order_by("difficulty", "id").values_list("id", flat=True)[: 3 - len(ids)]:
             ids.append(i)
     return [{"t": "ex", "id": i, "stage": "solo"} for i in ids]
+
+
+def suggestion(child, today):
+    """Что предложить повторить на главной. Чем ниже оценка темы, тем чаще: 1–2★ — каждый день,
+    3★ — через день, 4★ — раз в три дня. Подобные задания — те, где был плохой балл или пропуск."""
+    rated = sorted((t for t in collect(child) if t.stars and t.stars < 5 and t.weak_exercises),
+                   key=lambda t: (t.stars, t.score))
+    every = {1: 1, 2: 1, 3: 2, 4: 3}
+    for t in rated:
+        if today.toordinal() % every[t.stars] == 0:
+            return t
+    return None

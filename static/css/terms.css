@@ -50,3 +50,7 @@ details.gl-details>summary::-webkit-details-marker{display:none}
 .hint-ladder-now{color:#9A6A12}
 .hint-rule summary{cursor:pointer;font-weight:700;color:var(--subj)}
 .solved-card .mascot{margin-top:12px}
+.repeat-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px solid #F0DDB0}
+.repeat-card>div{flex:1;min-width:180px}
+.repeat-card form{margin:0}
+.rate-stars-mini{color:#F5B301;letter-spacing:1px;white-space:nowrap}

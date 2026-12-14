@@ -82,7 +82,16 @@ def home(request):
         "current": current,
         "progress_pct": int(100 * done_s / total_s),
         "left_min": max(0, (total_s - done_s) // 60),
+        "repeat": _repeat_suggestion(child, today),
     })
+
+
+def _repeat_suggestion(child, today):
+    try:
+        from apps.cabinet.rating import suggestion
+        return suggestion(child, today)
+    except Exception:  # подсказка на главной не должна ломать главную
+        return None
 
 
 @child_required

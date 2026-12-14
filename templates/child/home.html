@@ -49,6 +49,13 @@
     {% endif %}
   {% endif %}
 </div>
+{% if repeat %}
+<div class="card repeat-card">
+  {% include "partials/mascot.html" with state="hint" size="small" %}
+  <div><b>Мася предлагает повторить</b><br>«{{ repeat.title }}» — пока <span class="rate-stars-mini">{% for i in "12345" %}{% if forloop.counter <= repeat.stars %}★{% else %}☆{% endif %}{% endfor %}</span>. Пройдём задания, где было трудно?</div>
+  <form method="post" action="{% url 'cabinet_redo' repeat.skill_id %}">{% csrf_token %}<button class="btn small">Повторить</button></form>
+</div>
+{% endif %}
 <h2 class="section-title">Разделы</h2>
 <section class="tiles">
   <a class="tile" href="{% url 'map' 'math' %}"><span class="ico">{% include "partials/icon.html" with n="map" %}</span><span>Математика<small class="muted">Острова тем</small></span></a>
@@ -60,6 +67,8 @@
   {% include "ai/_home_tile.html" %}
   <a class="tile" href="{% url 'offline_library' %}" data-offline-tile><span class="ico gray">{% include "partials/icon.html" with n="book" %}</span><span>Все уроки без интернета<small class="muted">Скачать и заниматься офлайн</small></span></a>
   <a class="tile" href="{% url 'rewards' %}"><span class="ico">{% include "partials/icon.html" with n="medal" %}</span><span>Награды<small class="muted">Значки и серия</small></span></a>
+  <a class="tile" href="{% url 'term_list' %}"><span class="ico">📘</span><span>Словарик терминов<small class="muted">Что значит слово?</small></span></a>
+  <a class="tile" href="{% url 'messages' %}"><span class="ico coral">✉️</span><span>Сообщения{% if unread_messages %} ({{ unread_messages }}){% endif %}<small class="muted">Написать другу</small></span></a>
   <a class="tile" href="{% url 'homework' %}"><span class="ico">{% include "partials/icon.html" with n="pencil" %}</span><span>Домашка<small class="muted">Что задали?</small></span></a>
 </section>
 {% endblock %}
