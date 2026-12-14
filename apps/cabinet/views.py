@@ -7,13 +7,33 @@ from django.views.decorators.http import require_POST
 from apps.accounts.models import AVATARS
 from apps.accounts.utils import child_required
 
-from . import stats
+from . import rating, stats
 from .avatar import AvatarError, process_upload
 
 
 @child_required
 def cabinet(request):
-    return render(request, "child/cabinet.html", {"s": stats.build(request.child)})
+    return render(request, "child/cabinet.html", {"s": stats.build(request.child), "rating": rating.build(request.child)})
+
+
+@child_required
+@require_POST
+def redo_topic(request, skill_id):
+    """«Пройти заново»: задания темы, которые формировали оценку (плохой балл или пропущенные)."""
+    from django.shortcuts import get_object_or_404
+
+    from apps.content.models import Skill
+    from apps.learning.models import Block
+
+    skill = get_object_or_404(Skill, pk=skill_id, status="published")
+    queue = rating.redo_queue(request.child, skill)
+    if not queue:
+        return redirect("cabinet")
+    block = Block.objects.create(
+        child=request.child, kind="free", title=f"Повторяем: {skill.title}"[:120], skill=skill,
+        subject_code=skill.topic.unit.subject.code, queue=queue, meta={"level": 1, "redo": True},
+    )
+    return redirect("play_block", block_id=block.id)
 
 
 def _drop_old_file(child):

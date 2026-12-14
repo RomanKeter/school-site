@@ -37,3 +37,45 @@
 .cab-file{display:block;width:100%;margin:8px 0 12px;font-size:16px}
 .cab-err{background:#F4E4DD;color:#7A3A26;padding:10px 14px;border-radius:14px;font-weight:700}
 @media (min-width:560px){.cab-grid{grid-template-columns:repeat(4,1fr)}.cab-stats{grid-template-columns:repeat(4,1fr)}}
+
+/* Успеваемость звёздочками: ряды 5★…1★ раскрываются (ТЗ «Личный кабинет»). */
+.rate{position:relative}
+.rate .mascot.small{float:right;margin:0 0 6px 10px}
+.rate-lead{margin:0 0 10px}
+.rate-avg{color:#C98A00}
+.rate-row{border-top:1px solid var(--line);clear:both}
+.rate-row summary{display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;list-style:none;border-radius:12px;transition:background .15s}
+.rate-row summary::-webkit-details-marker{display:none}
+.rate-row summary:hover,.rate-row summary:focus-visible{background:var(--bg)}
+.rate-row.empty summary{cursor:default;opacity:.55}
+.rate-stars{display:inline-flex;gap:1px;font-size:22px;line-height:1;flex:none;min-width:118px}
+.rate-stars i{font-style:normal;color:#D9D9D9}
+.rate-stars i.on{color:#F5B301;text-shadow:0 1px 0 #C98A00}
+.rate-bar{flex:1;height:10px;background:var(--bg);border-radius:6px;overflow:hidden;min-width:40px}
+.rate-bar span{display:block;height:100%;background:#F5B301;border-radius:6px}
+.rate-n{flex:none;min-width:22px;text-align:right}
+.rate-chev{flex:none;font-size:22px;color:var(--muted);transition:transform .2s}
+.rate-row[open] .rate-chev{transform:rotate(90deg)}
+.rate-pending summary>span:first-child{flex:1;font-weight:700}
+.rate-body{padding:4px 8px 14px;position:relative;overflow:hidden}
+.rate-reasons{margin:4px 0 8px;padding-left:20px}
+.rate-reasons li+li{margin-top:4px}
+.rate-guess{background:#FFF6DC;border-radius:14px;padding:10px 12px}
+.rate-support{font-weight:700;color:var(--lime-d)}
+.rate-redo{display:flex;flex-wrap:wrap;gap:8px}
+.rate-redo form{margin:0}
+.rate-row[open] .rate-stars i.on{animation:rate-pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.rate-row[open] .rate-stars i.on:nth-child(2){animation-delay:.06s}
+.rate-row[open] .rate-stars i.on:nth-child(3){animation-delay:.12s}
+.rate-row[open] .rate-stars i.on:nth-child(4){animation-delay:.18s}
+.rate-row[open] .rate-stars i.on:nth-child(5){animation-delay:.24s}
+@keyframes rate-pop{0%{transform:scale(.3) rotate(-30deg);opacity:.2}100%{transform:none;opacity:1}}
+.rate-confetti{position:absolute;inset:0;pointer-events:none}
+.rate-confetti i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;background:#F5B301;animation:rate-fall 1.8s ease-in forwards}
+.rate-confetti i:nth-child(1){left:8%;background:#FF7A59}.rate-confetti i:nth-child(2){left:20%;animation-delay:.2s}
+.rate-confetti i:nth-child(3){left:33%;background:#5AA9E6;animation-delay:.1s}.rate-confetti i:nth-child(4){left:47%;animation-delay:.35s}
+.rate-confetti i:nth-child(5){left:60%;background:#7BC67E;animation-delay:.15s}.rate-confetti i:nth-child(6){left:72%;animation-delay:.3s}
+.rate-confetti i:nth-child(7){left:84%;background:#FF7A59;animation-delay:.05s}.rate-confetti i:nth-child(8){left:93%;background:#5AA9E6;animation-delay:.25s}
+@keyframes rate-fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(260px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rate-row[open] .rate-stars i.on,.rate-confetti i{animation:none}.rate-confetti{display:none}}
+

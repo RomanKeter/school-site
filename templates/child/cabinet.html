@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}Мой кабинет{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'css/cabinet.css' %}?v=1">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/cabinet.css' %}?v=2">{% endblock %}
 {% block content %}
 <section class="cab">
   <div class="cab-hero card">
@@ -17,6 +17,47 @@
     <div class="cab-stat"><b>{% include "partials/icon.html" with n="flame" %} {{ s.streak }}</b><span>дней подряд{% if s.best > s.streak %} · рекорд {{ s.best }}{% endif %}</span></div>
     <div class="cab-stat"><b>{% include "partials/icon.html" with n="rocket" %} {{ s.missions_done }}</b><span>миссий пройдено</span></div>
     <div class="cab-stat"><b>{% include "partials/icon.html" with n="trophy" %} {{ s.skills_mastered }}</b><span>тем освоено</span></div>
+  </div>
+
+<h2>Моя успеваемость</h2>
+  <div class="card rate" data-rating>
+    {% include "partials/mascot.html" with state="hello" size="small" %}
+    <p class="rate-lead">{% if rating.avg %}Средняя оценка по темам: <b class="rate-avg">{{ rating.avg }} ★</b>. Нажми на ряд звёздочек — Мася расскажет подробнее.{% else %}Оценка по теме появится, когда решишь в ней хотя бы {{ rating.min_evidence }} заданий. Одно задание — ещё не оценка!{% endif %}</p>
+    {% for row in rating.rows %}
+    <details class="rate-row{% if not row.count %} empty{% endif %}"{% if not row.count %} aria-disabled="true"{% endif %}>
+      <summary>
+        <span class="rate-stars s{{ row.stars }}" aria-label="{{ row.stars }} из 5">{% for i in "12345" %}<i class="{% if forloop.counter <= row.stars %}on{% endif %}">★</i>{% endfor %}</span>
+        <span class="rate-bar" aria-hidden="true"><span style="width:{{ row.pct }}%"></span></span>
+        <b class="rate-n">{{ row.count }}</b>
+        <span class="rate-chev" aria-hidden="true">›</span>
+      </summary>
+      {% if row.count %}
+      <div class="rate-body">
+        {% if row.stars == 5 %}
+          <div class="rate-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p><b>Темы на пять звёзд:</b> {% for t in row.topics %}«{{ t.title }}»{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+          <p>{{ row.praise }}</p>
+          {% include "partials/fenya.html" with size="small" say=row.elite %}
+        {% else %}
+          <p><b>Почему здесь {{ row.stars }} ★:</b></p>
+          <ul class="rate-reasons">{% for line in row.reasons %}<li>{{ line }}</li>{% endfor %}</ul>
+          <p class="rate-guess">🤔 {{ row.guess }}</p>
+          <p class="rate-support">{{ row.support }}</p>
+          <p class="muted">Пройди по новой задания, которые сформировали оценку:</p>
+          <div class="rate-redo">{% for t in row.topics %}
+            <form method="post" action="{% url 'cabinet_redo' t.skill_id %}">{% csrf_token %}<button class="btn secondary small">↻ {{ t.title|truncatechars:38 }}</button></form>
+          {% endfor %}</div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </details>
+    {% endfor %}
+    {% if rating.pending %}
+    <details class="rate-row rate-pending">
+      <summary><span>⏳ Ещё мало заданий для оценки</span><b class="rate-n">{{ rating.pending|length }}</b><span class="rate-chev" aria-hidden="true">›</span></summary>
+      <div class="rate-body"><ul class="rate-reasons">{% for t in rating.pending %}<li>«{{ t.title }}» — решено {{ t.solved }}, нужно ещё {{ t.need }}</li>{% endfor %}</ul></div>
+    </details>
+    {% endif %}
   </div>
 
   <h2>Мои предметы</h2>
