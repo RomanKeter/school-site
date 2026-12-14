@@ -95,13 +95,15 @@
   <h2>Вход и безопасность</h2>
   <div class="card cab-sound">
     <span>Логин: <b>{{ current_child.user.username }}</b><br><small class="muted">Почта: {% if current_child.email %}<b>{{ current_child.email }}</b>{% else %}не привязана{% endif %} · Телефон: {% if current_child.phone %}<b>{{ current_child.phone }}</b>{% else %}не привязан{% endif %}</small></span>
-    <a class="btn secondary small" href="{% url 'cabinet_account' %}">Почта, телефон, пароль</a>
+    <a class="btn secondary small" href="{% url 'cabinet_account' %}">Имя, логин, почта, пароль</a>
   </div>
   <h2>Настройки</h2>
   <form class="card cab-sound" method="post" action="{% url 'sound_toggle' %}">{% csrf_token %}
     <span>Звук кнопок: <b>{% if current_child.sound_on %}включён{% else %}выключен{% endif %}</b></span>
     <button class="btn secondary small" name="on" value="{% if current_child.sound_on %}0{% else %}1{% endif %}" data-sound-toggle>{% if current_child.sound_on %}Выключить{% else %}Включить{% endif %}</button>
   </form>
-  <p class="center"><a class="btn secondary small" href="{% url 'rewards' %}">Мои награды</a></p>
+  <p class="center cab-links"><a class="btn secondary small" href="{% url 'rewards' %}">Мои награды</a>
+    <a class="btn secondary small" href="{% url 'messages' %}">✉️ Сообщения{% if unread_messages %} ({{ unread_messages }}){% endif %}</a>
+    <a class="btn secondary small" href="{% url 'term_list' %}">📘 Словарик терминов</a></p>
 </section>
 {% endblock %}

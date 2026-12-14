@@ -23,6 +23,7 @@ urlpatterns = [
     path("", include("apps.ai.urls")),
     path("", include("apps.homework.urls")),
     path("", include("apps.glossary.urls")),
+    path("", include("apps.messaging.urls")),
 ]
 
 if settings.DEBUG:  # в проде /media/ отдаёт nginx (см. deploy/nginx.conf)

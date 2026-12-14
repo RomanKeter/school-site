@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="{% static 'css/app.css' %}?v=13">
 <link rel="stylesheet" href="{% static 'css/pop.css' %}?v=1">
 <link rel="stylesheet" href="{% static 'css/terms.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/messages.css' %}?v=1">
 <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#4C6A85">
@@ -27,6 +28,7 @@
   <div class="stat stat-flame" title="Серия дней подряд">{% include "partials/icon.html" with n="flame" %} {{ streak_current }}</div>
   {% if streak_freezes %}<div class="stat" title="Заморозки: можно пропустить день и сохранить серию">❄ {{ streak_freezes }}</div>{% endif %}
   <div class="spacer"></div>
+  <a class="iconbtn msg-ico" href="{% url 'messages' %}" aria-label="Сообщения{% if unread_messages %}: новых {{ unread_messages }}{% endif %}"><span aria-hidden="true">✉️</span>{% if unread_messages %}<span class="msg-dot">{{ unread_messages }}</span>{% endif %}</a>
   <a class="iconbtn" href="{% url 'home' %}" aria-label="Домой">{% include "partials/icon.html" with n="home" %}</a>
   <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="iconbtn" aria-label="Выйти">{% include "partials/icon.html" with n="logout" %}</button></form>
 </header>

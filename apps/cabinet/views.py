@@ -110,6 +110,24 @@ def account(request):
                 val = set_contact(child, field, request.POST.get(field, ""))
                 ctx["ok"] = (f"Почта {val} привязана. Теперь можно входить по ней вместо логина." if field == "email"
                              else f"Телефон {val} привязан. Теперь можно входить по нему вместо логина.")
+            elif action == "set_name":
+                name = " ".join(request.POST.get("display_name", "").split())[:20]
+                ctx["vals"]["display_name"] = name
+                if not name:
+                    raise ContactError("Напиши имя или прозвище.")
+                child.display_name = name
+                child.save(update_fields=["display_name"])
+                ctx["ok"] = f"Теперь тебя зовут {name}!"
+            elif action == "set_login":
+                from apps.accounts.identity import validate_login
+
+                ctx["vals"]["login"] = request.POST.get("login", "")
+                if not child.check_secret(request.POST.get("pw", "")):
+                    raise ContactError("Пароль не подошёл.")
+                new = validate_login(request.POST.get("login", ""))
+                child.user.username = new
+                child.user.save(update_fields=["username"])
+                ctx["ok"] = f"Логин изменён на {new}. Входи теперь с ним."
             elif action in ("remove_email", "remove_phone"):
                 field = action[7:]
                 clear_contact(child, field)
@@ -129,7 +147,8 @@ def account(request):
             else:
                 ctx["err"]["form"] = "Неизвестное действие."
         except ContactError as e:
-            key = {"set_email": "email", "set_phone": "phone", "password": "password"}.get(action, "form")
+            key = {"set_email": "email", "set_phone": "phone", "password": "password",
+                   "set_name": "name", "set_login": "login"}.get(action, "form")
             ctx["err"][key] = str(e)
         child.refresh_from_db()
         request.child = child

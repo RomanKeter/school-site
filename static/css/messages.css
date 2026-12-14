@@ -1,0 +1,27 @@
+/* Сообщения участников */
+.msg{max-width:720px;margin:0 auto}
+.msg-head{display:flex;align-items:center;gap:14px}
+.msg-head .mascot.small img{width:72px;height:72px}
+.msg h2{font-size:20px;margin:18px 0 8px}
+.msg-new label{display:block;font-weight:700;margin-bottom:10px}
+.msg-new input,.msg-new textarea,.msg-send textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:18px;resize:vertical}
+.msg-conv{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px;text-decoration:none;color:var(--text)}
+.msg-conv.unread{border:2px solid var(--blue)}
+.msg-conv-body{flex:1;min-width:0}
+.msg-conv-body b,.msg-conv-body small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-ava{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;background:var(--bg)}
+.msg-badge{flex:none;min-width:28px;height:28px;border-radius:14px;background:var(--coral);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.msg-thread-head{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.msg-thread-head>div{flex:1;min-width:0}
+.msg-thread-head form{margin:0}
+.msg-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.msg-bubble{max-width:80%;background:var(--card);box-shadow:var(--shadow);border-radius:18px 18px 18px 4px;padding:8px 14px;align-self:flex-start}
+.msg-bubble.mine{align-self:flex-end;background:#E7EDF2;border-radius:18px 18px 4px 18px}
+.msg-bubble p{margin:0;overflow-wrap:anywhere}
+.msg-bubble time{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.msg-send{position:sticky;bottom:8px;display:flex;gap:8px;align-items:flex-end;padding:10px}
+.msg-send textarea{margin:0;flex:1}
+.msg-send .cab-err{flex-basis:100%}
+.topbar .msg-ico{position:relative;font-size:22px;text-decoration:none}
+.topbar .msg-ico .msg-dot{position:absolute;top:2px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--coral);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.msg-send .btn{flex:none}

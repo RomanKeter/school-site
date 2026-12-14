@@ -79,3 +79,4 @@
 @keyframes rate-fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(260px) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rate-row[open] .rate-stars i.on,.rate-confetti i{animation:none}.rate-confetti{display:none}}
 
+.cab-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}

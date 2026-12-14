@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ other.display_name }} — сообщения{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/messages.css' %}?v=1">{% endblock %}
+{% block bodyclass %}has-back-fixed{% endblock %}
+{% block content %}
+<a class="back-fixed" href="{% url 'messages' %}" aria-label="Ко всем сообщениям">←</a>
+<section class="msg">
+  <div class="msg-thread-head card">
+    <img class="msg-ava" src="{{ other.avatar_url }}" alt="" data-fallback="{{ other.avatar }}">
+    <div><b>{{ other.display_name }}</b><br><small class="muted">@{{ other.user.username }}</small></div>
+    <form method="post" action="{% url 'message_block' other.user.username %}">{% csrf_token %}
+      <button class="btn secondary small">{% if blocked %}Разблокировать{% else %}Заблокировать{% endif %}</button></form>
+  </div>
+  {% if blocked %}<p class="muted">Ты заблокировал(а) этого участника: его новые сообщения тебе не приходят.</p>{% endif %}
+  <div class="msg-list" role="log" aria-live="polite">
+    {% for m in msgs %}
+      <div class="msg-bubble{% if m.sender_id == current_child.pk %} mine{% endif %}"{% if forloop.last %} id="last"{% endif %}>
+        <p>{{ m.text|linebreaksbr }}</p><time>{{ m.created_at|date:"j E, H:i" }}{% if m.sender_id == current_child.pk and m.read_at %} · прочитано{% endif %}</time>
+      </div>
+    {% empty %}
+      <p class="muted center">Сообщений пока нет. Напиши первым!</p>
+    {% endfor %}
+  </div>
+  <form class="msg-send card" method="post">{% csrf_token %}
+    {% if err %}<p class="cab-err" role="alert">{{ err }}</p>{% endif %}
+    <textarea name="text" maxlength="{{ max_len }}" rows="2" required placeholder="Напиши сообщение…" aria-label="Сообщение"></textarea>
+    <button class="btn">Отправить</button>
+  </form>
+</section>
+{% endblock %}

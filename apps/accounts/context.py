@@ -13,6 +13,11 @@ def child_context(request):
     streak = Streak.objects.filter(child=child).first()
     today = local_today(child.family)
     week_done, week_goal = week_progress(child, today)
+    try:
+        from apps.messaging.services import unread_count
+        unread = unread_count(child)
+    except Exception:  # таблицы сообщений ещё нет (до миграции)
+        unread = 0
     return {
         "current_child": child,
         "star_balance": balance(child),
@@ -22,5 +27,6 @@ def child_context(request):
         "week_goal": week_goal,
         "week_good": week_done >= 5,
         "family_prize": family_prize(child),
+        "unread_messages": unread,
         "welcome_back": bool(streak and streak.welcome_date == today),
     }

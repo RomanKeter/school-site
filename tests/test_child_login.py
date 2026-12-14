@@ -51,7 +51,7 @@ def test_bind_email_phone_in_cabinet_and_login_by_them_on_site(kids):
     c = Client()
     assert login(c, "anya", "pass1").status_code == 302
     page = c.get(reverse("cabinet")).content.decode()
-    assert "Почта, телефон, пароль" in page and "anya" in page
+    assert "Имя, логин, почта, пароль" in page and "anya" in page
     acc = c.get(reverse("cabinet_account")).content.decode()
     assert "Привязать" in acc and "подтвер" not in acc.lower()   # не обещаем подтверждение кодом
     r = c.post(reverse("cabinet_account"), {"action": "set_email", "email": "Anya@Mail.ru"})
