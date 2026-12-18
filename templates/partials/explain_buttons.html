@@ -1,6 +1,0 @@
-{# D-904 + ТЗ: «Понятнее» и вторая стадия объяснения — надпись «Объяснить подробнее ↓» справа внизу. #}
-<div class="xp-btns" role="group" aria-label="Объяснить по-другому">
-  {% if skill.worked_example.simpler %}<button type="button" class="btn secondary small xp-btn xp-btn-simpler" hx-get="{% url 'explain' skill.id 'simpler' %}" hx-target="#xp-{{ skill.id }}{{ slot }}" hx-swap="innerHTML">💡 Понятнее</button>{% endif %}
-  <button type="button" class="xp-more-link xp-btn-more" hx-get="{% url 'explain' skill.id 'more' %}" hx-target="#xp-{{ skill.id }}{{ slot }}" hx-swap="innerHTML">Объяснить подробнее <span aria-hidden="true">↓</span></button>
-</div>
-<div id="xp-{{ skill.id }}{{ slot }}" class="xp-slot" aria-live="polite"></div>
