@@ -198,3 +198,124 @@ function Exercise(){
  <div className="sequence">{queue.map((j,i)=><button key={j} className={j===n?'current':user.data[key(t,j)]?.last?.ok?'right':''} onClick={()=>switchTask(j)}>{i+1}</button>)}<small>{tr('Тренировка Маси','Трэніроўка Масі','Practice with Masya')}</small></div>
  </main>
 }
+function Report({topic:t}){
+ const {user}=useApp(),a=stats(t,user.data),be=t.lang==='be'
+ const title=['сыщиков пропавших чисел','ловцов английских слов','книжных следопытов','знатоков слова','знаўцаў кніг','майстроў слова','даследчыкаў планеты','знаўцаў гісторыі','знаўцаў мастацтва','мастеров на все руки'][t.subject]
+ const all=a.history.join(','),bad=a.weak.join(',')
+ return <div className="award"><div className="awardHead"><Masya pose={a.stars===5?3:1} celebrate={a.stars===5}/><div><b>{titles[t.subject]} · {t.title}</b>
+ <h2>{a.stars===5?(be?'Вось гэта дакладнасць!':'Вот это точность!'):a.stars?(be?'Разбяром вынік':'Разберём результат'):(be?'Збіраем вынікі':'Собираем результаты')}</h2></div></div>
+ <p>{be?'Правільна':'Верно'} · {a.ok} / {a.count} &nbsp; {be?'Балы':'Баллы'} · {a.points} / {a.count*10}</p>
+ {a.stars?<><Stars count={a.stars}/><p>{a.stars===5?be?'Ты ўважліва чытаеш умовы і знаходзіш рашэнне. Вітаю ў клубе '+title+'!':'Ты внимательно читаешь условия и находишь решение. Принимаю тебя в клуб '+title+'!':be?'Заданняў для паўтору — '+a.weak.length+'. Магчыма, дэталь схавалася ў апошнім радку. У мяне там нават хвост часам хаваецца! Давай праверым разам.':'Для повтора осталось заданий — '+a.weak.length+'. Может, в последней строчке спряталась важная деталь? У меня там иногда целый хвост прячется. Давай поищем вместе.'}</p></>:<p>{be?'Для зорак патрэбна пяць розных заданняў.':'Для звёзд нужно пять разных заданий. Повторы одного примера не считаются.'}</p>}
+ {bad&&<a className="primary" href={'#review/'+t.id+'/'+bad+'/'+a.weak[0]}>{be?'Папрацаваць над цяжкасцямі':'Разобрать трудные задания'}</a>}
+ {all&&<a className={bad?'link':'primary'} href={'#review/'+t.id+'/'+all+'/'+a.history[0]}>{be?'Паўтарыць заданні':'Повторить задания'} <RotateCcw size={18}/></a>}
+ {a.count<t.tasks.length&&<a className="link" href={'#task/'+t.id+'/'+next(t,user.data)}>{be?'Працягнуць урок':'Продолжить урок'}</a>}</div>
+}
+function Profile(){
+ const {user,topics}=useApp(),groups=[[],[],[],[],[],[]]
+ for(const t of topics){const a=stats(t,user.data);if(a.count)groups[a.stars].push(t)}
+ const [selected,select]=useState([5,4,3,2,1,0].find(x=>groups[x].length)??5)
+ const show=i=>groups[i]?.length?groups[i].map(t=><Report key={t.id} topic={t}/>):<div className="award emptyAward"><Masya pose={1}/><h2>Здесь будут твои темы</h2><p>Звёзды появятся после пяти разных заданий одной темы. Пробуй в своём темпе.</p><a href="#home" className="primary">Выбрать предмет</a></div>
+ return <main className="wrap profile"><div className="bar"><h1><span className="initial">{user.name[0]}</span>{user.name}</h1><a href="#settings">Настройки <Pencil size={18}/></a></div>
+ <section className="paper rates"><div><h2>Мои звёзды</h2><div className="scales">{[5,4,3,2,1,0].map(i=><React.Fragment key={i}>{(i>0||groups[0].length>0)&&<button className={selected===i?'chosen':''} aria-expanded={selected===i} onClick={()=>select(selected===i?-1:i)}>{i?<Stars count={i}/>:<b>В работе</b>}<span>{groups[i].length} {groups[i].length===1?'тема':groups[i].length>1&&groups[i].length<5?'темы':'тем'}</span><ChevronDown size={19}/></button>}{selected===i&&<div className="mobileReport">{show(i)}</div>}</React.Fragment>)}</div></div>
+ <div className="wideReport">{selected>=0?show(selected):<p>Выбери ряд со звёздами.</p>}</div></section>
+ <details className="paper"><summary>Как считаются звёзды</summary><p>За верное решение можно набрать 10 баллов. Каждая из первых трёх ошибок уменьшает результат на два балла. Развёрнутая подсказка стоит 2 балла один раз за попытку. За пропуск начисляется 0. Объяснение и первые две подсказки бесплатны.</p><p>Учитывается последняя завершённая попытка каждого задания. Пять звёзд — от 95%, четыре — от 80%, три — от 60%, две — от 40%. Ниже 40% — одна звезда.</p></details>
+ <a className="link" href="#book/11"><LibraryBig/> Дополнительное чтение · ОБЖ, 5–6 классы</a></main>
+}
+function Settings(){
+ const {user,call,switchProfile,reload}=useApp(),[msg,show]=useState(''),[type,setType]=useState('email'),[stage,setStage]=useState(''),[loading,setLoading]=useState(false)
+ async function submit(e,action){
+  e.preventDefault();const f=e.currentTarget,values=Object.fromEntries(new FormData(f));setLoading(true);show('')
+  try{
+   const r=await call({action,...values,type})
+   if(r.stage){setStage(r.stage);if(f.elements.code)f.elements.code.value=''}
+   else{if(r.token)sessionStorage.setItem('masya-token',r.token);await reload();setStage('');show('Изменения сохранены.');if(action==='password')f.reset()}
+  }catch(e){show(e.message)}finally{setLoading(false)}
+ }
+ return <main className="wrap compact"><Back to="profile">Профиль</Back><h1>Настройки</h1>
+ <div role="status" className={msg?'notice':''}>{msg}</div><fieldset disabled={loading}>
+ <form className="paper" onSubmit={e=>submit(e,'rename')}><h2>Имя в приложении</h2><input required name="name" aria-label="Имя" defaultValue={user.name} maxLength={22}/><button className="primary">Сохранить имя</button></form>
+ <form className="paper" onSubmit={e=>submit(e,'password')}><h2>Пароль профиля</h2>{user.protected&&<input type="password" required name="password" placeholder="Текущий пароль" autoComplete="current-password"/>}<input type="password" required name="newPassword" minLength={8} maxLength={100} placeholder="Новый пароль, от 8 символов" autoComplete="new-password"/><button className="secondary">{user.protected?'Сменить пароль':'Задать пароль'}</button></form>
+ <form className="paper" onSubmit={e=>submit(e,stage?'code':'contact')}><h2>Почта и телефон</h2><p>{user.email||'Почта не указана'} · {user.phone||'Телефон не указан'}</p>
+ {user.mail?<><select aria-label="Контакт" disabled={!!stage} value={type} onChange={e=>setType(e.target.value)}><option value="email">Почта</option><option value="phone">Телефон</option></select><input required type={type==='email'?'email':'tel'} name="value" placeholder="Новый контакт" readOnly={!!stage}/>{stage&&<><p>{stage}</p><input name="code" required placeholder="Код из письма" inputMode="numeric"/><button type="button" className="link" onClick={()=>setStage('')}>Отменить</button></>}<button className="secondary">{stage?'Подтвердить':'Получить код'}</button></>:<small>Для изменения контактов нужен код из письма. Отправка почты пока не подключена.</small>}</form>
+ <button className="secondary" onClick={switchProfile}>Сменить ученика</button></fieldset></main>
+}
+function Login({profiles,load}){
+ const [id,set]=useState(''),[error,warn]=useState('')
+ return <main className="wrap compact"><section className="paper login"><Masya/><h1>Кто занимается?</h1>
+ {profiles.map(p=><button key={p.id} className="secondary" onClick={()=>p.locked?set(p.id):load({action:'init',id:p.id}).catch(e=>warn(e.message))}>{p.name} {!!p.locked&&<LockKeyhole size={18}/>}</button>)}
+ {id&&<form onSubmit={async e=>{e.preventDefault();try{const r=await post({action:'login',id,password:e.currentTarget.password.value});sessionStorage.setItem('masya-token',r.token);await load({action:'init',id})}catch(e){warn(e.message)}}}><input required type="password" name="password" placeholder="Пароль ученика"/><button className="primary">Войти</button></form>}
+ <details><summary>Новый ученик</summary><form onSubmit={e=>{e.preventDefault();load({action:'create',name:e.currentTarget.elements.namedItem('student').value}).catch(e=>warn(e.message))}}><input name="student" placeholder="Имя ученика" required maxLength={22}/><button className="primary">Создать профиль</button></form></details><p role="alert">{error}</p></section></main>
+}
+function Chat(){
+ const {t,s,n,user,topics,call,chat}=useApp()
+ const tr=(ru,b,en)=>val(t?.lang||(bel(s)?'be':'ru'),ru,b,en),store=chat.current,ctx=t?.id||'s'+s
+ const [msgs,set]=useState(store[ctx]?.msgs||[]),[input,write]=useState(store[ctx]?.text||''),[busy,wait]=useState(false),feed=useRef()
+ useEffect(()=>{store[ctx]={msgs,text:input};if(feed.current)feed.current.scrollTop=feed.current.scrollHeight},[msgs,input])
+ async function ask(raw){
+  const query=raw.trim();if(!query||busy)return
+  const step=msgs.filter(x=>!x.mine).length
+  const offline=helper(query,t,topics.filter(x=>!bel(s)||x.lang==='be'),bel(s)||t?.lang==='be',step)
+  wait(true);write('')
+  const mine=offline.private?msgs:[...msgs,{mine:true,text:query}]
+  set(mine)
+  const result=offline.private||!user.ai?offline:await call({action:'chat',query,topic:t?.id,n,subject:s,step}).catch(()=>({...offline,local:true}))
+  set([...mine,result].slice(-30));wait(false)
+ }
+ return <main className="wrap chat"><aside><div><h1>Чат с Масей</h1><p>{t?t.title:titles[s]||'Учимся вместе'}</p></div><Masya pose={2}/><Back>{t?'К заданию':'Назад'}</Back></aside>
+ <div className="dialog"><div className="messages" ref={feed} aria-live="polite"><div className="bubble">{tr('Я Мася, твоя цифровая помощница. Что разберём?','Я Мася, твая лічбавая памочніца. Што разбяром?','I’m Masya, your digital helper. What would you like to try?')}</div>
+ {msgs.map((m,i)=><React.Fragment key={i}><div className={'bubble '+(m.mine?'mine':'')}>{m.text}{m.topic&&!t&&<a href={'#task/'+m.topic+'/0'} className="link">{topics.find(x=>x.id===m.topic)?.title}</a>}</div>{!m.mine&&m.text.includes('пиццу')&&<span className="pizza" aria-label="Пицца из четырёх частей"/>}</React.Fragment>)}{busy&&<small>…</small>}</div>
+ <div className="chips">{(t?[tr('Объясни тему','Растлумач тэму','Explain'),tr('Дай пример','Дай прыклад','Example'),tr('Я поняла','Зразумела','Thanks')]:topics.filter(x=>s==null||x.subject===s).slice(0,3).map(x=>x.title)).map(x=><button key={x} disabled={busy} onClick={()=>ask(x)}>{x}</button>)}</div>
+ <form className="writebox" onSubmit={e=>{e.preventDefault();ask(input)}}><input aria-label="Сообщение" value={input} onChange={e=>write(e.target.value)} placeholder={tr('Спроси Масю…','Спытай Масю…','Ask Masya…')} maxLength={480}/><button className="primary" disabled={busy||!input.trim()} aria-label="Отправить"><Send size={22}/></button></form>
+ <small>{user.ai?tr('Не отправляй личные данные.','Не дасылай асабістыя звесткі.','Keep personal information private.'):tr('Отвечаю по материалам уроков на этом устройстве.','Адказваю паводле матэрыялаў урокаў на гэтай прыладзе.','I use the lessons on this device.')}</small></div></main>
+}
+export default function App(){
+ const [user,set]=useState(null),[profiles,login]=useState(),[error,warn]=useState(''),[path,nav]=useState('home'),[stack,modals]=useState([]),chat=useRef({}),scrolls=useRef({}),prev=useRef('home')
+ const go=p=>{if(p==='chat'&&path==='chat')return;location.hash=p}
+ async function load(args){
+  const u=await post({...args,token:sessionStorage.getItem('masya-token')})
+  if(u.profiles){login(u.profiles);set(null);return}
+  sessionStorage.setItem('masya-id',u.id);login(null);set(u);warn('')
+ }
+ useEffect(()=>{
+  let current=location.hash.slice(1)||'home'
+  prev.current=sessionStorage.getItem('masya-back')||'home'
+  nav(current)
+  const id=sessionStorage.getItem('masya-id')
+  load(id==='out'?{action:'list'}:{action:'init',id:id||'default'}).catch(e=>warn(e.message))
+  function update(){
+   scrolls.current[current]=window.scrollY
+   const dest=location.hash.slice(1)||'home'
+   if(dest==='chat'){prev.current=current;sessionStorage.setItem('masya-back',current)}
+   const y=current==='chat'?scrolls.current[dest]||0:0
+   current=dest;modals([]);nav(dest);requestAnimationFrame(()=>window.scrollTo(0,y))
+  }
+  window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update)
+ },[])
+ if(profiles)return <Login profiles={profiles} load={load}/>
+ if(!user)return <div className="loading"><img src="/favicon.svg" alt=""/><h2>Учимся с Масей</h2>{error?<><p>{error}</p><button className="primary" onClick={()=>{sessionStorage.removeItem('masya-id');location.reload()}}>Попробовать снова</button></>:<span>Открываю учебники…</span>}</div>
+ const route=path.split('/')[0],parts=(route==='chat'?prev.current:path).split('/'),topics=user.lessons
+ const t=topics.find(x=>x.id===parts[1]),n=Number(parts.at(-1)),s=t?.subject??(parts[0]==='book'?books.findIndex(x=>x.includes(+parts[1])):parts[1]!=null?+parts[1]:null)
+ const prefix='masya:'+user.ownerKey+':'+user.id+':'
+ async function call(b){
+  const x=await post({...b,id:user.id,token:sessionStorage.getItem('masya-token')})
+  if(x.locked){login(x.profiles);set(null);throw Error('Войди заново.')}
+  return x
+ }
+ const refresh=x=>set(old=>old&&old.id===user.id&&old.v<=x.v?{...old,data:x.data,v:x.v}:old)
+ async function switchProfile(){
+  try{
+   const r=await call({action:'logout'})
+   sessionStorage.removeItem('masya-token');sessionStorage.setItem('masya-id','out');sessionStorage.removeItem('masya-back')
+   chat.current={};prev.current='home';go('home');login(r.profiles);set(null)
+  }catch{warn('Не удалось выйти. Проверь подключение.')}
+ }
+ const back=()=>go(prev.current==='chat'?'home':prev.current)
+ const ctx={t,s,n,user,topics,route,parts,call,refresh,go,back,prefix,chat,switchProfile,reload:()=>load({action:'init',id:user.id}),open:x=>modals(old=>[...old,x])}
+ const current=user.data[t&&key(t,n)]
+ const page=route==='subject'&&titles[s]?<Subject/>:route==='words'&&titles[s]?<Words/>:
+ route==='chat'?<Chat/>:route==='profile'?<Profile/>:route==='settings'?<Settings/>:
+ route==='book'&&labels[parts[1]]?<Reader key={path} ctx={ctx} />:
+ route==='summary'&&t?<main className="wrap compact"><Back to={'subject/'+s}>{titles[s]}</Back><div className="paper"><Report topic={t}/></div></main>:
+ (route==='task'||route==='review')&&t?.tasks[n]?<Exercise key={path+':'+(current?.round||0)}/>:<Home/>
+ return <C.Provider value={ctx}><Header/>{error&&<p role="alert">{error}</p>}{page}{t&&stack.length>0&&<Overlay key={stack.length} stack={stack} close={all=>modals(old=>all?[]:old.slice(0,-1))}/>}</C.Provider>
+}
