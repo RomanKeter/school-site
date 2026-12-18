@@ -12,7 +12,12 @@ function PDF({i,p,mark,b}){
   async function render(){
    state(0)
    const source='/pdf/pdf.min.mjs'
-   const pdf=await import(/* @vite-ignore */ source)
+   if(!globalThis.pdfjsLib)await new Promise((resolve,reject)=>{
+    const script=document.createElement('script')
+    script.type='module';script.src=source;script.onload=resolve;script.onerror=reject
+    document.head.append(script)
+   })
+   const pdf=globalThis.pdfjsLib
    if(cancel)return
    pdf.GlobalWorkerOptions.workerSrc='/pdf/pdf.worker.min.mjs'
    loader=pdf.getDocument({url,standardFontDataUrl:'/pdf/standard_fonts/',wasmUrl:'/pdf/wasm/',isEvalSupported:false})
@@ -60,7 +65,7 @@ export default function Reader({ctx}){
   })
  }
  const entries=num?results:toc.filter(x=>!part||pages[x[0]-1].part===part)
- const near=topics.filter(t=>t.book===i&&t.page<=p).sort((a,b)=>b.page-a.page)[0]
+ const near=topics.filter(t=>t.book===i&&t.page<=p&&section(t.page)===section(p)&&pages[t.page-1]?.part===page.part).sort((a,b)=>b.page-a.page)[0]
  async function send(){
   try{const x=await call({action:'note',page:i+'/'+p,note,op:crypto.randomUUID()});refresh(x);save(local,null);show(tr('Сохранено в профиле','Захавана ў профілі'))}catch{show(tr('Черновик на устройстве','Чарнавік на прыладзе'))}
  }
