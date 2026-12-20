@@ -1,7 +1,7 @@
 'use client'
 import React,{useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ChevronLeft,ChevronRight,ZoomIn,ZoomOut,Bookmark,BookOpen} from 'lucide-react'
-import {labels,titles,books,bel,norm,relevant} from '../lib/learn/model'
+import {operationId,labels,titles,books,bel,norm,relevant} from '../lib/learn/model'
 const get=k=>{try{return localStorage.getItem(k)}catch{}}
 const save=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}}
 function PDF({i,p,mark,b}){
@@ -67,7 +67,7 @@ export default function Reader({ctx}){
  const entries=num?results:toc.filter(x=>!part||pages[x[0]-1].part===part)
  const near=topics.filter(t=>t.book===i&&t.page<=p&&section(t.page)===section(p)&&pages[t.page-1]?.part===page.part).sort((a,b)=>b.page-a.page)[0]
  async function send(){
-  try{const x=await call({action:'note',page:i+'/'+p,note,op:crypto.randomUUID()});refresh(x);save(local,null);show(tr('Сохранено в профиле','Захавана ў профілі'))}catch{show(tr('Черновик на устройстве','Чарнавік на прыладзе'))}
+  try{const x=await call({action:'note',page:i+'/'+p,note,op:operationId()});refresh(x);save(local,null);show(tr('Сохранено в профиле','Захавана ў профілі'))}catch{show(tr('Черновик на устройстве','Чарнавік на прыладзе'))}
  }
  return <main className="wrap reader">{back}<div className="title"><h1>{labels[i]}</h1></div>
  <div className="readerGrid"><section className="paper finder">

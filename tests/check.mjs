@@ -3,7 +3,7 @@ import {DatabaseSync} from 'node:sqlite'
 import {pathToFileURL} from 'node:url'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
-import {check,stats,key,initial,advance,helper} from '../lib/learn/model.js'
+import {operationId,check,stats,key,initial,advance,helper} from '../lib/learn/model.js'
 const lessons=JSON.parse(file('lib/learn/content.json'))
 let total=0
 for(const t of lessons){
@@ -33,13 +33,33 @@ async function api(action,body={},id='test'){
 const u=await api('init')
 assert.equal(u.lessons[0].tasks[0].a,undefined)
 assert.equal(u.lessons[0].tasks[0].why,undefined)
-assert.equal(lessons.filter(t=>t.subject===0).length,278)
+assert.equal(lessons.filter(t=>t.subject===0).length,299)
 const rows=JSON.parse(file('public/b03.json'))
-assert.equal(rows.length,1308)
-assert.equal(rows.reduce((n,r)=>n+r.parts.length,0),3477)
+assert.equal(rows.length,1310)
+assert.equal(rows.reduce((n,r)=>n+r.parts.length,0),3481)
 const links=new Set(lessons.filter(t=>t.subject===0).flatMap(t=>t.tasks.map((_,n)=>'#task/'+t.id+'/'+n)))
 for(const row of rows)for(const p of row.parts)if(p.href)assert(links.delete(p.href))
 assert.equal(links.size,0)
+const entries=rows.flatMap(r=>r.parts)
+assert.equal(entries.filter(x=>x.href).length,2585)
+assert.equal(entries.filter(x=>x.hint).length,9)
+assert.equal(entries.filter(x=>!x.href&&!x.hint).length,887)
+for(const t of u.lessons)for(const q of t.tasks)for(const k of ['a','accept','why','values'])assert(!(k in q))
+const mixed=lessons.find(t=>t.id==='b03_review_475')
+assert.equal(check(mixed.tasks[0],'4 2/5; 1 5/7; 6,6'),'ok')
+assert.equal(check(mixed.tasks[0],'22 / 5; 24/14; 66/10'),'ok')
+assert.equal(check(mixed.tasks[0],'22/5;33/5;12/7'),'wrong')
+for(const v of ['', '22/5;12/7', '4 2/5; 12/0; 33/5', '1 9/2;12/7;33/5','22/5;;33/5','22/5;12/7;33/5;'])assert.equal(check(mixed.tasks[0],v),'format')
+assert.equal(check({answerCount:1,a:'1/3'},'0.33333333333333333333333333333'),'wrong')
+assert.equal(check({answerCount:1,a:'0'},'0/7'),'ok')
+assert.equal(check({a:'1/2'},'2/4'),'wrong')
+const oldCrypto=Object.getOwnPropertyDescriptor(globalThis,'crypto')
+try{
+ Object.defineProperty(globalThis,'crypto',{value:{getRandomValues:crypto.getRandomValues.bind(crypto)},configurable:true})
+ const ids=Array.from({length:32},operationId)
+ assert.equal(new Set(ids).size,32)
+ for(const id of ids)assert.match(id,/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+}finally{Object.defineProperty(globalThis,'crypto',oldCrypto)}
 assert.equal(u.ai,false)
 const t=lessons[0], k=key(t,0)
 const task={topic:t.id,n:0,round:0,answer:'3/',op:crypto.randomUUID(),help:'second',stamp:0}

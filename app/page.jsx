@@ -1,7 +1,7 @@
 'use client'
 import React,{useEffect,useRef,useState,useContext,createContext} from 'react'
 import {House,UserRound,PawPrint,Pointer,ArrowLeft,BookOpen,Lightbulb,Check,ChevronDown,ChevronRight,Star,Pencil,RotateCcw,Send,Search,X,LibraryBig,BookMarked,ArrowRight,LockKeyhole} from 'lucide-react'
-import {titles,books,labels,bel,key,stats,initial,norm,helper} from '../lib/learn/model'
+import {operationId,titles,books,labels,bel,key,stats,initial,norm,helper} from '../lib/learn/model'
 import Reader from './reader'
 const C=createContext(null),useApp=()=>useContext(C)
 const val=(lang,ru,be,en)=>lang==='be'?be:lang==='en'&&en?en:ru
@@ -58,10 +58,15 @@ function Workbook(){
  <input type="number" min="1" max="152" inputMode="numeric" value={printed} aria-label="Печатная страница" placeholder="Страница учебника (необязательно)" onChange={e=>{setPrinted(e.target.value);more(20)}}/>
  <p role="status">{rows===null?'Загрузка…':rows===false?'Не удалось загрузить задания. Обнови страницу.':list.length?'Найдено · '+list.length:'Нет совпадений. Попробуй другой номер или часть.'}</p>
  {list.slice(0,limit).map(x=><details key={x.id+'-'+(list.length===1)} open={list.length===1}>
- <summary>№ {x.number} · Часть {x.part_estimate} · {x.printed_page?'стр. '+x.printed_page:'PDF '+x.pdf}<br/><small>{x.section}</small></summary>
+ <summary>{x.number?'№ '+x.number:'Заданне'} · Часть {x.part_estimate} · {x.printed_page?'стр. '+x.printed_page:'PDF '+x.pdf}<br/><small>{x.section}</small></summary>
  <a className="link" href={'#book/3/'+x.pdf}>Оригинал учебника</a>
  <p className="condition">{x.context}</p>
- {x.parts.map(p=>p.href?<a key={p.label} className="topic" href={p.href}><span>{p.label&&<strong>{p.label} · </strong>}{p.q}</span></a>:<p key={p.label}>{p.label&&<b>{p.label} · </b>}{p.q}<br/><small>Самостоятельно в тетради · без оценки</small></p>)}
+ {x.parts.map(p=>p.href?<a key={p.label} className="topic" href={p.href}><span>{p.label&&<strong>{p.label} · </strong>}{p.q}</span></a>:p.hint?<div className="selfReview" key={p.label}>
+ <p>{p.label&&<strong>{p.label} · </strong>}{p.q}</p>
+ {p.pdf&&<a className="link" href={'#book/3/'+p.pdf}>Працяг на наступнай старонцы</a>}
+ <details><summary>Падказка</summary><p>{p.hint}</p></details>
+ <details><summary>Правер сябе · без адзнакі</summary><p className="condition">{p.why}</p></details>
+ </div>:<p key={p.label}>{p.label&&<b>{p.label} · </b>}{p.q}<br/><small>Самостоятельно в тетради · без оценки</small></p>)}
  </details>)}
  {limit<list.length&&<button className="secondary" onClick={()=>more(limit+20)}>Ещё задания</button>}</section></main>
 }
@@ -79,8 +84,8 @@ function Subject(){
  <div className="subjectLayout"><section className="paper shelfActions">
  <Masya pose={1}/><h2>{recent?recent.t.title:list[0].title}</h2>
  <a className="primary" href={link}>{be?(recent?'Працягнуць урок':'Пачаць урок'):recent?'Продолжить урок':'Начать урок'}</a>
- <a className="secondary" href={s===0?'#workbook/0':'#book/'+books[s][0]}><Search size={19}/>{be?'Знайсці дамашняе заданне':'Найти домашнее задание'}</a>
- {s===0&&<a className="link" href="#book/3"><BookOpen size={18}/>Открыть учебник</a>}
+ <a className="secondary" href={s===0?'#workbook/0':'#book/'+books[s][0]}><Search size={19}/>{s===0?'Найти домашнее задание по номеру':be?'Знайсці дамашняе заданне':'Найти домашнее задание'}</a>
+ {s===0&&<><a className="link" href="#workbook/0/209/140">Дроби · задание № 140</a><a className="link" href="#book/3"><BookOpen size={18}/>Открыть учебник</a></>}
  {repeat&&day%Math.max(1,repeat.stars-1)===0&&<a className="link" href={'#review/'+repeat.t.id+'/'+repeat.weak.join(',')+'/'+repeat.weak[0]}>{be?'Паўтарыць':'Повторить'} · {repeat.t.title}</a>}
  <a className="link" href={'#words/'+s}><BookMarked size={18}/>{be?'Слоўнік':'Словарик'}</a></section>
  <section className="paper topics"><h2>{be?'Тэмы ўрокаў':'Темы уроков'}</h2><input type="search" aria-label="Поиск темы" value={query} onChange={e=>set(e.target.value)} placeholder={be?'Пошук па тэмах':'Поиск по темам'}/>
@@ -130,7 +135,7 @@ function Exercise(){
  const start=useRef(st.stars)
  const paid=item.level===3||help==='guide'
  function action(kind,state){
-  const message={action:kind,answer:state.value,help:state.help,topic:t.id,n,round:item.round,op:crypto.randomUUID()}
+  const message={action:kind,answer:state.value,help:state.help,topic:t.id,n,round:item.round,op:operationId()}
   const job=chain.current.then(async()=>{
    const r=await call({...message,stamp:ref.current.stamp})
    refresh(r)
@@ -196,7 +201,7 @@ function Exercise(){
  <form className="answer" onSubmit={e=>{e.preventDefault();doIt('check')}}>
  <fieldset disabled={busy||!!conflict}>
  {bracelet?<Fraction value={answer} set={change}/>:q.options?<div className="options">{q.options.map(x=><button type="button" key={x} aria-pressed={answer===x} onClick={()=>change(x)}>{x}</button>)}</div>:
- <label>{tr('Твой ответ','Твой адказ','Your answer')}<input autoComplete="off" value={answer} maxLength={260} onChange={e=>change(e.target.value)}/></label>}
+ <label>{tr('Твой ответ','Твой адказ','Your answer')}{q.answerCount&&<small className="answerFormat">Можна ўвесці 1/2, 0,5 ці змешаны лік 1 2/3.{q.answerCount>1&&' Колькасць адказаў — '+q.answerCount+'. Падзялі іх знакам «;».'}</small>}<input autoComplete="off" value={answer} maxLength={260} onChange={e=>change(e.target.value)}/></label>}
  {warning&&<p className="warn" role="status">{warning}</p>}
  <button className="primary" disabled={busy}>{tr('Проверить','Праверыць','Check')} <Check size={23}/></button>
  <button type="button" className="link quiet" onClick={()=>doIt('skip')}>{tr('Пропустить','Прапусціць','Skip')}</button></fieldset>

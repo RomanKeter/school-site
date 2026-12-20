@@ -86,3 +86,7 @@ nav a.on{color:#145c51;border:2px solid #398477;background:var(--mint);box-shado
 .workbook .topic span{white-space:normal;overflow-wrap:anywhere}
 .workbook input,.workbook select{width:100%;min-width:0;box-sizing:border-box}
 .path{flex-wrap:wrap}
+.answerFormat{display:block;font-weight:400;line-height:1.4;margin:8px 0}
+.selfReview{padding:12px 0;border-top:1px solid #d4e7e3}
+.selfReview details{border:none}
+.selfReview summary{font-weight:600;color:#17584e}
