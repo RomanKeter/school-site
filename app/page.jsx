@@ -44,6 +44,28 @@ function TopicCard({t}){
  return <a className="topic" href={'#task/'+t.id+'/'+next(t,user.data)}><span><strong>{t.title}</strong><small>{a.count} / {t.tasks.length} · {labels[t.book]}</small></span>{a.stars>0&&<b className="medal">{a.stars} ★</b>}<ChevronRight/></a>
 }
 function next(t,data){const i=t.tasks.findIndex((q,n)=>!data[key(t,n)]?.done);return i<0?0:i}
+function Workbook(){
+ const {parts}=useApp()
+ const [rows,set]=useState(null),[query,search]=useState(parts[3]?decodeURIComponent(parts[3]):''),[part,choose]=useState(''),[printed,setPrinted]=useState(''),[limit,more]=useState(20)
+ useEffect(()=>{fetch('/b03.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{if(!Array.isArray(r))throw Error();return r}).then(set).catch(()=>set(false))},[])
+ const page=Number(parts[2]),word=norm(query.replace(/^№\s*/,''))
+ const list=(rows||[]).filter(x=>(!page||x.pdf===page)&&(!part||x.part_estimate===+part)&&(!printed||x.printed_page===+printed)&&(!word||(/^\d+$/.test(word)?x.number===word:norm(x.number+' '+x.section+' '+x.context).includes(word))))
+ return <main className="wrap compact"><Back to="subject/0">Математика</Back>
+ <section className="paper topics workbook"><h1>Матэматыка · 5 клас</h1>
+ {page>0&&<a className="link" href="#workbook/0">Показать задания всех страниц</a>}
+ <input type="search" value={query} aria-label="Номер упражнения" placeholder="Номер упражнения или слова" onChange={e=>{search(e.target.value);more(20)}}/>
+ <select value={part} aria-label="Часть" onChange={e=>{choose(e.target.value);more(20)}}><option value="">Обе части</option><option value="1">Часть 1</option><option value="2">Часть 2</option></select>
+ <input type="number" min="1" max="152" inputMode="numeric" value={printed} aria-label="Печатная страница" placeholder="Страница учебника (необязательно)" onChange={e=>{setPrinted(e.target.value);more(20)}}/>
+ <p role="status">{rows===null?'Загрузка…':rows===false?'Не удалось загрузить задания. Обнови страницу.':list.length?'Найдено · '+list.length:'Нет совпадений. Попробуй другой номер или часть.'}</p>
+ {list.slice(0,limit).map(x=><details key={x.id+'-'+(list.length===1)} open={list.length===1}>
+ <summary>№ {x.number} · Часть {x.part_estimate} · {x.printed_page?'стр. '+x.printed_page:'PDF '+x.pdf}<br/><small>{x.section}</small></summary>
+ <a className="link" href={'#book/3/'+x.pdf}>Оригинал учебника</a>
+ <p className="condition">{x.context}</p>
+ {x.parts.map(p=>p.href?<a key={p.label} className="topic" href={p.href}><span>{p.label&&<strong>{p.label} · </strong>}{p.q}</span></a>:<p key={p.label}>{p.label&&<b>{p.label} · </b>}{p.q}<br/><small>Самостоятельно в тетради · без оценки</small></p>)}
+ </details>)}
+ {limit<list.length&&<button className="secondary" onClick={()=>more(limit+20)}>Ещё задания</button>}</section></main>
+}
+
 function Subject(){
  const {s,user,topics}=useApp(),[query,set]=useState(''),be=bel(s)
  const list=topics.filter(t=>t.subject===s),matching=list.filter(t=>norm(t.title+' '+t.term+' '+labels[t.book]).includes(norm(query)))
@@ -57,7 +79,8 @@ function Subject(){
  <div className="subjectLayout"><section className="paper shelfActions">
  <Masya pose={1}/><h2>{recent?recent.t.title:list[0].title}</h2>
  <a className="primary" href={link}>{be?(recent?'Працягнуць урок':'Пачаць урок'):recent?'Продолжить урок':'Начать урок'}</a>
- <a className="secondary" href={'#book/'+books[s][0]}><Search size={19}/>{be?'Знайсці дамашняе заданне':'Найти домашнее задание'}</a>
+ <a className="secondary" href={s===0?'#workbook/0':'#book/'+books[s][0]}><Search size={19}/>{be?'Знайсці дамашняе заданне':'Найти домашнее задание'}</a>
+ {s===0&&<a className="link" href="#book/3"><BookOpen size={18}/>Открыть учебник</a>}
  {repeat&&day%Math.max(1,repeat.stars-1)===0&&<a className="link" href={'#review/'+repeat.t.id+'/'+repeat.weak.join(',')+'/'+repeat.weak[0]}>{be?'Паўтарыць':'Повторить'} · {repeat.t.title}</a>}
  <a className="link" href={'#words/'+s}><BookMarked size={18}/>{be?'Слоўнік':'Словарик'}</a></section>
  <section className="paper topics"><h2>{be?'Тэмы ўрокаў':'Темы уроков'}</h2><input type="search" aria-label="Поиск темы" value={query} onChange={e=>set(e.target.value)} placeholder={be?'Пошук па тэмах':'Поиск по темам'}/>
@@ -160,13 +183,13 @@ function Exercise(){
  const follow=()=>nextNo!==undefined?switchTask(nextNo):go('summary/'+t.id)
  return <main className="wrap exercise" lang={t.lang}>
  <div className="path"><Back to={'subject/'+s}>{titles[s]}</Back><span>{bracelet?'Дроби':tr('Задание','Заданне','Task')} · {idx+1} / {queue.length}</span>
- <a className="source" href={'#book/'+t.book+'/'+(q.page||t.page)}><BookOpen size={18}/>{tr('Учебник','Падручнік','Book')}</a></div>
+ <a className="source" href={'#book/'+t.book+'/'+(q.page||t.page)}><BookOpen size={18}/>{tr('Учебник','Падручнік','Book')}</a>{q.context&&<a className="source" href={'#workbook/0/'+q.page}>{tr('Задания страницы','Заданні старонкі','Page exercises')}</a>}</div>
  <section className="paper question">
- <div className="ask"><h1>{bracelet?'Браслет для подруги':t.title}</h1><p>{q.q}</p>
+ <div className="ask"><h1>{bracelet?'Браслет для подруги':t.title}</h1>{q.context&&<details open><summary>Умова з падручніка</summary><div className="condition">{q.context}</div></details>}<p>{q.q}</p>
  {bracelet&&<div className="beads" role="img" aria-label="Восемь бусин, три жёлтые со звёздочкой">{Array.from({length:8},(_,i)=><i className={i%3?'blue':'gold'} key={i}>{i%3===0&&<Star fill="white" color="white"/>}</i>)}</div>}
  </div>
  {done?<div className="answer success" role="status"><h2>{item.last.ok?tr('Верно!','Правільна!','Correct!'):tr('Можно вернуться позже','Можна вярнуцца пазней','You can come back later.')}</h2>
- {item.last.ok&&<strong>{answer} · +{item.last.points}</strong>}
+ {item.last.ok&&item.last.why&&<p className="condition">{item.last.why}</p>}{item.last.ok&&<strong>{answer} · +{item.last.points}</strong>}
  {st.stars===5&&start.current!==5&&<div className="cheer"><Stars count={5}/><Masya pose={3} celebrate/></div>}
  <button className="primary" onClick={follow}>{nextNo!==undefined?tr('Дальше','Далей','Next'):tr('Итоги','Вынікі','Results')}</button>
  <button className="link" onClick={()=>doIt('repeat')} disabled={busy}>{tr('Решить заново','Рашыць нанова','Try again')}</button></div>:
@@ -205,7 +228,7 @@ function Report({topic:t}){
  return <div className="award"><div className="awardHead"><Masya pose={a.stars===5?3:1} celebrate={a.stars===5}/><div><b>{titles[t.subject]} · {t.title}</b>
  <h2>{a.stars===5?(be?'Вось гэта дакладнасць!':'Вот это точность!'):a.stars?(be?'Разбяром вынік':'Разберём результат'):(be?'Збіраем вынікі':'Собираем результаты')}</h2></div></div>
  <p>{be?'Правільна':'Верно'} · {a.ok} / {a.count} &nbsp; {be?'Балы':'Баллы'} · {a.points} / {a.count*10}</p>
- {a.stars?<><Stars count={a.stars}/><p>{a.stars===5?be?'Ты ўважліва чытаеш умовы і знаходзіш рашэнне. Вітаю ў клубе '+title+'!':'Ты внимательно читаешь условия и находишь решение. Принимаю тебя в клуб '+title+'!':be?'Заданняў для паўтору — '+a.weak.length+'. Магчыма, дэталь схавалася ў апошнім радку. У мяне там нават хвост часам хаваецца! Давай праверым разам.':'Для повтора осталось заданий — '+a.weak.length+'. Может, в последней строчке спряталась важная деталь? У меня там иногда целый хвост прячется. Давай поищем вместе.'}</p></>:<p>{be?'Для зорак патрэбна пяць розных заданняў.':'Для звёзд нужно пять разных заданий. Повторы одного примера не считаются.'}</p>}
+ {a.stars?<><Stars count={a.stars}/><p>{a.stars===5?be?'Ты ўважліва чытаеш умовы і знаходзіш рашэнне. Вітаю ў клубе '+title+'!':'Ты внимательно читаешь условия и находишь решение. Принимаю тебя в клуб '+title+'!':be?'Заданняў для паўтору — '+a.weak.length+'. Магчыма, дэталь схавалася ў апошнім радку. У мяне там нават хвост часам хаваецца! Давай праверым разам.':'Для повтора осталось заданий — '+a.weak.length+'. Может, в последней строчке спряталась важная деталь? У меня там иногда целый хвост прячется. Давай поищем вместе.'}</p></>:<p>{t.tasks.length<5?'Завяршы ўсе заданні гэтай тэмы, каб атрымаць зоркі.':be?'Для зорак патрэбна пяць розных заданняў.':'Для звёзд нужно пять разных заданий. Повторы одного примера не считаются.'}</p>}
  {bad&&<a className="primary" href={'#review/'+t.id+'/'+bad+'/'+a.weak[0]}>{be?'Папрацаваць над цяжкасцямі':'Разобрать трудные задания'}</a>}
  {all&&<a className={bad?'link':'primary'} href={'#review/'+t.id+'/'+all+'/'+a.history[0]}>{be?'Паўтарыць заданні':'Повторить задания'} <RotateCcw size={18}/></a>}
  {a.count<t.tasks.length&&<a className="link" href={'#task/'+t.id+'/'+next(t,user.data)}>{be?'Працягнуць урок':'Продолжить урок'}</a>}</div>
@@ -214,7 +237,7 @@ function Profile(){
  const {user,topics}=useApp(),groups=[[],[],[],[],[],[]]
  for(const t of topics){const a=stats(t,user.data);if(a.count)groups[a.stars].push(t)}
  const [selected,select]=useState([5,4,3,2,1,0].find(x=>groups[x].length)??5)
- const show=i=>groups[i]?.length?groups[i].map(t=><Report key={t.id} topic={t}/>):<div className="award emptyAward"><Masya pose={1}/><h2>Здесь будут твои темы</h2><p>Звёзды появятся после пяти разных заданий одной темы. Пробуй в своём темпе.</p><a href="#home" className="primary">Выбрать предмет</a></div>
+ const show=i=>groups[i]?.length?groups[i].map(t=><Report key={t.id} topic={t}/>):<div className="award emptyAward"><Masya pose={1}/><h2>Здесь будут твои темы</h2><p>Звёзды появятся после пяти разных заданий одной темы или всех заданий короткой темы. Пробуй в своём темпе.</p><a href="#home" className="primary">Выбрать предмет</a></div>
  return <main className="wrap profile"><div className="bar"><h1><span className="initial">{user.name[0]}</span>{user.name}</h1><a href="#settings">Настройки <Pencil size={18}/></a></div>
  <section className="paper rates"><div><h2>Мои звёзды</h2><div className="scales">{[5,4,3,2,1,0].map(i=><React.Fragment key={i}>{(i>0||groups[0].length>0)&&<button className={selected===i?'chosen':''} aria-expanded={selected===i} onClick={()=>select(selected===i?-1:i)}>{i?<Stars count={i}/>:<b>В работе</b>}<span>{groups[i].length} {groups[i].length===1?'тема':groups[i].length>1&&groups[i].length<5?'темы':'тем'}</span><ChevronDown size={19}/></button>}{selected===i&&<div className="mobileReport">{show(i)}</div>}</React.Fragment>)}</div></div>
  <div className="wideReport">{selected>=0?show(selected):<p>Выбери ряд со звёздами.</p>}</div></section>
@@ -314,7 +337,7 @@ export default function App(){
  const current=user.data[t&&key(t,n)]
  const page=route==='subject'&&titles[s]?<Subject/>:route==='words'&&titles[s]?<Words/>:
  route==='chat'?<Chat/>:route==='profile'?<Profile/>:route==='settings'?<Settings/>:
- route==='book'&&labels[parts[1]]?<Reader key={path} ctx={ctx} />:
+ route==='workbook'?<Workbook key={path}/>:route==='book'&&labels[parts[1]]?<Reader key={path} ctx={ctx} />:
  route==='summary'&&t?<main className="wrap compact"><Back to={'subject/'+s}>{titles[s]}</Back><div className="paper"><Report topic={t}/></div></main>:
  (route==='task'||route==='review')&&t?.tasks[n]?<Exercise key={path+':'+(current?.round||0)}/>:<Home/>
  return <C.Provider value={ctx}><Header/>{error&&<p role="alert">{error}</p>}{page}{t&&stack.length>0&&<Overlay key={stack.length} stack={stack} close={all=>modals(old=>all?[]:old.slice(0,-1))}/>}</C.Provider>

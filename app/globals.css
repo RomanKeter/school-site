@@ -77,3 +77,12 @@ nav a.on{color:#145c51;border:2px solid #398477;background:var(--mint);box-shado
 @media(max-width:365px){nav a{padding:0 5px;font-size:13px}.subjects{inset:205px 9px auto}.obj{width:28px}.subjects a{padding:0 4px;gap:3px}.home{min-height:740px}.top{padding:0 6px}.help{display:block}.help .pet{width:70px;margin:auto}}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}.reaction{opacity:1}}
 
+
+.workbook details,.condition{overflow-wrap:anywhere;min-width:0}
+.workbook summary,.workbook select{padding:14px 8px;cursor:pointer;font:inherit;color:inherit}
+.workbook select{background:white;border:1px solid #bddbd6;border-radius:16px}
+.workbook details{border-top:1px solid #d4e7e3}
+.condition{white-space:pre-line;background:#eff9f6;padding:12px;border-radius:16px;font-size:16px;line-height:1.5}
+.workbook .topic span{white-space:normal;overflow-wrap:anywhere}
+.workbook input,.workbook select{width:100%;min-width:0;box-sizing:border-box}
+.path{flex-wrap:wrap}

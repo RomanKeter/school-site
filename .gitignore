@@ -44,8 +44,20 @@ yarn-error.log*
 # OS metadata
 .DS_Store
 
-/public/shelf/
-/public/pdf/
-/public/art/sitting.webp
-/lib/learn/content.json
 /private/
+# B03 and family data stay outside the shared repository
+/lib/learn/content.json
+/public/b03.json
+/public/shelf/
+/public/art/
+/public/pdf/
+/books/
+/latest/
+/review/
+/mobile/out/
+*.apk
+*.p12
+*.pass
+*.jks
+*.keystore
+*.zip

@@ -9,7 +9,7 @@ const bytes=x=>new TextEncoder().encode(x)
 const hex=x=>Array.from(new Uint8Array(x),c=>c.toString(16).padStart(2,'0')).join('')
 const sha=async x=>hex(await crypto.subtle.digest('SHA-256',bytes(x)))
 const hash=async (pass,salt)=>hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes(salt),iterations:100000},await crypto.subtle.importKey('raw',bytes(pass),'PBKDF2',false,['deriveBits']),256))
-const catalog=lessons.map(({tasks,...t})=>({...t,tasks:tasks.map(({a,accept,...q})=>q)}))
+const catalog=lessons.map(({tasks,...t})=>({...t,tasks:tasks.map(({a,accept,why,...q})=>q)}))
 const uid=()=>crypto.randomUUID()
 const enabled=()=>!!env.MASYA_API_KEY&&env.MASYA_CHAT_ENABLED==='yes'&&!!env.MASYA_MODEL
 async function mail(b,p,stmt){

@@ -76,7 +76,7 @@ export default function Reader({ctx}){
  {dual&&<select value={part} aria-label="Часть" onChange={e=>choose(+e.target.value)}><option value="0">{tr('Обе части','Абедзве часткі')}</option><option value="1">{tr('Часть 1','Частка 1')}</option><option value="2">{tr('Часть 2','Частка 2')}</option></select>}
  <div className="tabs"><button className={mode==='find'?'selected':''} onClick={()=>chooseMode('find')}>{tr('№ или текст','№ або тэкст')}</button><button className={mode==='page'?'selected':''} onClick={()=>chooseMode('page')}>{tr('Страница','Старонка')}</button></div>
  <input aria-label="Поиск по книге" type="search" value={search} onChange={e=>{query(e.target.value);more(25)}} placeholder={mode==='page'?tr('Номер на странице','Нумар старонкі'):tr('Например, 198 или слово','Напрыклад, 198 ці слова')}/>
- {near&&<a href={'#task/'+near.id+'/0'} className="link">{tr('Тренировка','Трэніроўка')} · {near.title}</a>}
+ {i===3?<a className="link" href={"#workbook/0/"+p+(match?"/"+encodeURIComponent(match[0]):"")}>Задания на странице</a>:near&&<a href={'#task/'+near.id+'/0'} className="link">{tr('Тренировка','Трэніроўка')} · {near.title}</a>}
  <details open={!!num||undefined} key={!!num?'found':'toc'}><summary>{num?tr('Найдено','Знойдзена')+' · '+results.length:tr('Оглавление','Змест')}</summary>
  {num&&!entries.length&&<p>{tr('Попробуй часть слова или номер печатной страницы.','Паспрабуй частку слова або нумар старонкі.')}</p>}
  <div className="entries">{entries.slice(0,amount).map(([j,text,id],a)=><a key={a} href={link(j,id)}>{text}<small>{name(j)}</small></a>)}
